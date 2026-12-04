@@ -160,6 +160,8 @@ Where nothing gives the call an expected type, such as a local `val`, name them:
 
 IMPORTANT: Each call returns a middleware that serves exactly one ViewModel.
 Build the list once per ViewModel, and never share it, as a dependency-injection singleton for instance.
+A shared middleware throws an `IllegalStateException` when a second ViewModel is built with it.
+The middleware returned while the probe does not run never does: a shared list goes unnoticed in a build that does not start the probe.
 
 
 [#serializable]
