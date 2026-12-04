@@ -241,8 +241,9 @@ The probe never collects the signal flow itself, which would steal Effects from 
 
 A probe installed last in `middlewares` reports intents as the view posted them, and signals as the ViewModel emitted them, before any other middleware filters or transforms them.
 
-The probe never throws into the application.
+A failure of the probe never reaches the application.
 An object it fails to describe is still reported, without its JSON.
+The one thing the probe throws is a mistake of the application's: a middleware shared between ViewModels (see xref:setup.adoc#middleware[Installing the middleware]).
 
 
 [#truncated]
