@@ -1,7 +1,8 @@
 package org.kodein.arch.vie.timemachine.client.connection
 
 import io.ktor.client.engine.HttpClientEngineFactory
-import io.ktor.client.engine.darwin.Darwin
+import io.ktor.client.engine.cio.CIO
 
 
-internal actual val timeMachineEngine: HttpClientEngineFactory<*> get() = Darwin
+// jvm, android and ios share no parent source set: this duplicates the jvm actual.
+internal actual val timeMachineEngine: HttpClientEngineFactory<*> get() = CIO

@@ -40,12 +40,13 @@ kotlin {
             api(projects.vieMvi)
 
             // Core holds the WebSockets plugin and the Js engine, which the web targets use:
-            // ktor-client-websockets and ktor-client-js are empty shims.
+            // ktor-client-websockets and ktor-client-js are empty shims. CIO has no JS target, so the
+            // web is the one place where the engine is a specific one.
             //
-            // The other platforms each add an engine below, and every platform names its own
+            // Every other platform uses CIO, added below. Every platform names its engine
             // (timeMachineEngine): ktor would otherwise discover the host app's, whatever its WebSocket
             // support. An engine dependency also registers itself for the host app's own HttpClient(),
-            // so each platform takes the one least likely to change that app's default.
+            // and CIO's priority (0.0) is below every other engine's: it never replaces the app's default.
             implementation(libs.ktor.client.core)
 
             implementation(libs.kotlinx.serialization.json)
@@ -57,7 +58,6 @@ kotlin {
             implementation(projects.vieTest)
         }
         jvmMain.dependencies {
-            // CIO's priority (0.0) is below every other engine's.
             implementation(libs.ktor.client.cio)
         }
         jvmTest.dependencies {
@@ -65,13 +65,10 @@ kotlin {
             implementation(libs.ktor.server.websockets)
         }
         androidMain.dependencies {
-            // CIO, as on the jvm.
             implementation(libs.ktor.client.cio)
         }
         iosMain.dependencies {
-            // Darwin, which an iOS app most likely ships already: every native engine registers at
-            // the same priority, so any other one would tie with the app's.
-            implementation(libs.ktor.client.darwin)
+            implementation(libs.ktor.client.cio)
         }
     }
 
