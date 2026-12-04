@@ -5,7 +5,7 @@ import kotlin.test.assertNotSame
 
 /**
  * The module builds the middlewares where each ViewModel is built: a TimeMachine middleware serves exactly one
- * ViewModel, so lists bound as singletons would have the second ViewModel drive the first (ADR 0002).
+ * ViewModel, so lists bound as singletons would make building the second ViewModel throw (ADR 0002).
  */
 class AppModuleTest {
 
