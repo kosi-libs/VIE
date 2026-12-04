@@ -4,6 +4,7 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import androidx.lifecycle.ViewModelStore
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -36,7 +37,6 @@ import org.kodein.arch.vie.VIE
 import org.kodein.arch.vie.VIEMiddleware
 import org.kodein.arch.vie.VIEViewModel
 import org.kodein.arch.vie.test.runVMTest
-import org.kodein.arch.vie.timemachine.client.ProbeLog
 import org.kodein.arch.vie.timemachine.client.fixtures.objectType
 import org.kodein.arch.vie.timemachine.client.fixtures.testLog
 import org.kodein.arch.vie.timemachine.client.type.VIEObjectType
@@ -134,7 +134,7 @@ private inline fun <reified M : VIE.Model> probe(sink: TimeMachineSink) =
     TimeMachineMiddleware(objectType<M>(), objectType<ProbeIntent>(), objectType<ProbeSignal>(), sink)
 
 /** A sink that describes each entry as soon as it is reported, on the reporting thread. */
-private fun recordingSink(messages: MutableList<TimeMachineTimelineMessage>, log: ProbeLog = testLog) = TimeMachineSink(log) { messages += it.describe(TimeMachineSequence(messages.size.toLong())) }
+private fun recordingSink(messages: MutableList<TimeMachineTimelineMessage>) = TimeMachineSink(testLog) { messages += it.describe(TimeMachineSequence(messages.size.toLong())) }
 
 private val List<TimeMachineTimelineMessage>.observations: List<VIEObservation>
     get() = filterIsInstance<TimeMachineClientMessage.Observed>().map { it.observation }
@@ -349,18 +349,19 @@ class TimeMachineMiddlewareTest {
     fun anObjectReachingAnInterceptOnceClearedIsNotReported() = runTest {
         val messages = mutableListOf<TimeMachineTimelineMessage>()
         val probe = probe<CountModel>(recordingSink(messages))
-        // Intercepted before the ViewModel is built: the probe observes this flow, and lets the
-        // ViewModel's own model flow through. Collected once cleared, it stands for a collector that
-        // has not reached its cancellation point yet, as on a multi-threaded dispatcher.
+        // A flow of the test's own, intercepted beside the ViewModel's. Collected once cleared, it
+        // stands for a collector that has not reached its cancellation point yet, as on a
+        // multi-threaded dispatcher.
         val models = probe.interceptModels(flowOf(CountModel(7)))
+        fun reported() = messages.observations.count { it.asString == CountModel(7).toString() }
         withoutView({ ProbeVM(CountModel(0), { copy(count = count + 1) }, listOf(probe)) }) {
             models.collect()
-            assertEquals(listOf(CountModel(7).toString()), messages.observations.map { it.asString })
+            assertEquals(1, reported())
         }
 
         models.collect()
 
-        assertEquals(listOf(CountModel(7).toString()), messages.observations.map { it.asString })
+        assertEquals(1, reported())
         assertIs<TimeMachineClientMessage.ViewModelClosed>(messages.last())
     }
 
@@ -643,32 +644,27 @@ class TimeMachineMiddlewareTest {
     }
 
     @Test
-    fun aMiddlewareAttachedToASecondViewModelLeavesItAlone() = runTest {
+    fun aMiddlewareAttachedToASecondViewModelFailsFast() = runTest {
         val messages = mutableListOf<TimeMachineTimelineMessage>()
-        val printed = mutableListOf<String>()
-        val probe = probe<CountModel>(recordingSink(messages, ProbeLog { printed += it }))
-        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
-        try {
-            // One after the other on a single-threaded dispatcher: the only case where the second
-            // ViewModel's objects are sure to be ignored.
-            val first = ProbeVM(CountModel(0), { copy(count = count + 1) }, listOf(probe))
-            val second = ProbeVM(CountModel(10), { copy(count = count + 1) }, listOf(probe))
-            val store = ViewModelStore().apply { put("first", first); put("second", second) }
-            second.post(ProbeIntent.Increment)
+        val probe = probe<CountModel>(recordingSink(messages))
+        withoutView({ ProbeVM(CountModel(0), { copy(count = count + 1) }, listOf(probe)) }) { first ->
+            val failure = assertFailsWith<IllegalStateException> {
+                ProbeVM(CountModel(10), { copy(count = count + 1) }, listOf(probe))
+            }
+            assertTrue("ProbeVM" in failure.message.orEmpty(), failure.message)
+
+            // The first ViewModel is still served.
+            first.post(ProbeIntent.Increment)
             advanceUntilIdle()
-            assertEquals(1, second.processed)
-            store.clear()
-            advanceUntilIdle()
-        } finally {
-            Dispatchers.resetMain()
         }
 
         assertEquals(listOf(probe.viewModelId), messages.filterIsInstance<TimeMachineClientMessage.ViewModelStarted>().map { it.info.id })
-        // Nothing of the second ViewModel is reported: only the first's first model.
-        assertEquals(listOf(CountModel(0).toString()), messages.observations.map { it.asString })
+        // Nothing of the second ViewModel is reported: its first model would be `CountModel(10)`.
+        assertEquals(
+            listOf(CountModel(0), ProbeIntent.Increment, CountModel(1), ProbeSignal.Incremented).map { it.toString() },
+            messages.observations.map { it.asString },
+        )
         assertEquals(1, messages.count { it is TimeMachineClientMessage.ViewModelClosed })
-        // Said once, where the probe says everything: the middleware knows its log through its sink.
-        assertTrue("already attached to a ViewModel" in printed.single(), printed.toString())
     }
 
     @Test

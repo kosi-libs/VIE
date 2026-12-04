@@ -57,17 +57,12 @@ import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
  * drops is still reported, though `process()` never receives it.
  *
  * As [VIEMiddleware.onAttached] requires, an instance serves exactly one ViewModel: the first it is
- * attached to. Attached to another one too (e.g. as a DI singleton), it prints a notice, and neither
- * reports that ViewModel's start and close nor injects anything into it. It ignores that ViewModel's models,
- * intents and signals too, but only when the two are built one after the other on a single-threaded
- * dispatcher, such as `Dispatchers.Main`: the intercepts are not told which ViewModel calls them, and
- * the first call of each wins. A ViewModel calls [interceptModels] from the coroutine that collects
- * its models, which on a multi-threaded dispatcher can run after the next ViewModel's; and two
- * ViewModels built concurrently can call any intercept in either order. The second ViewModel's
- * objects are then reported under the first one's identifier, in place of the first one's.
+ * attached to. Attached to another one too (e.g. as a DI singleton), it throws an
+ * `IllegalStateException` in that ViewModel's constructor, and goes on serving the first one.
  *
- * Never throws into the host app: a failure to report an object is printed and swallowed, an `Error`
- * included. Nor does
+ * That is the one thing it throws into the host app, for a mistake in how the app installs it. A
+ * failure of its own never reaches the app: a failure to report an object is printed and swallowed,
+ * an `Error` included. Nor does
  * it describe objects on the ViewModel's dispatcher: [sink] defers that (see [TimeMachineSink]).
  *
  * It outlives its probe, since it stays installed in its ViewModel: once the probe stops, [sink] is
@@ -84,15 +79,8 @@ internal class TimeMachineMiddleware<Model : VIE.Model, Intent : VIE.Intent, Sig
 
     private val closed = AtomicBoolean(false)
 
-    // One per hook, which a ViewModel calls once each: only the first call takes effect. A ViewModel
-    // calls `onAttached` first, `interceptIntents` and `interceptSignals` from its constructor, and
-    // `interceptModels` from the coroutine that collects its models, whenever that starts. So the
-    // first ViewModel makes every first call only when the next one is built after it on a
-    // single-threaded dispatcher (see the class KDoc).
+    // Atomic: two ViewModels can be built on two threads at once.
     private val attached = AtomicBoolean(false)
-    private val modelsIntercepted = AtomicBoolean(false)
-    private val intentsIntercepted = AtomicBoolean(false)
-    private val signalsIntercepted = AtomicBoolean(false)
 
     // Injected objects on their way into the ViewModel, by the intervention request they answer. Touched by the
     // injector's `entering` callbacks and by observation: several of `viewModelScope`'s coroutines,
@@ -103,21 +91,17 @@ internal class TimeMachineMiddleware<Model : VIE.Model, Intent : VIE.Intent, Sig
     private val injectedSignals = InjectedQueue<Signal>()
 
     override fun interceptModels(flow: Flow<Model>): Flow<Model> =
-        if (!modelsIntercepted.compareAndSet(expectedValue = false, newValue = true)) flow
-        else flow.onEach { observe(VIEObjectKind.Model, modelType, it, injectedModels.take(it)) }
+        flow.onEach { observe(VIEObjectKind.Model, modelType, it, injectedModels.take(it)) }
 
     override fun interceptIntents(flow: Flow<Intent>): Flow<Intent> =
-        if (!intentsIntercepted.compareAndSet(expectedValue = false, newValue = true)) flow
-        else flow.onEach { observe(VIEObjectKind.Intent, intentType, it, injectedIntents.take(it)) }
+        flow.onEach { observe(VIEObjectKind.Intent, intentType, it, injectedIntents.take(it)) }
 
     override fun interceptSignals(flow: Flow<Signal>): Flow<Signal> =
-        if (!signalsIntercepted.compareAndSet(expectedValue = false, newValue = true)) flow
-        else flow.onEach { observe(VIEObjectKind.Signal, signalType, it, injectedSignals.take(it)) }
+        flow.onEach { observe(VIEObjectKind.Signal, signalType, it, injectedSignals.take(it)) }
 
     override fun onAttached(vm: VIEViewModel<Model, Intent, Signal>) {
-        if (!attached.compareAndSet(expectedValue = false, newValue = true)) {
-            sink.log.notice("TimeMachine: the middleware $viewModelId is already attached to a ViewModel, and cannot also report this ${vm.typeName}: its objects may even be reported as the other one's. Build one per ViewModel, and never share it (e.g. as a DI singleton).")
-            return
+        check(attached.compareAndSet(expectedValue = false, newValue = true)) {
+            "TimeMachine: this middleware already serves a ViewModel, and cannot also be attached to this ${vm.typeName}. Call TimeMachine.middleware() once per ViewModel, and never share what it returns (e.g. as a DI singleton)."
         }
         // The probe stopped since it provided this middleware: nothing to report, nor to hold on to.
         if (sink.isClosed) return

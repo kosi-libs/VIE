@@ -121,7 +121,10 @@ public object TimeMachine {
      * them. Models are reported as `update {}` produced them, wherever it sits.
      *
      * Build the list once per ViewModel, and never share it (e.g. as a DI singleton): while the probe
-     * runs, each call returns a new middleware, and an instance serves exactly one ViewModel.
+     * runs, each call returns a new middleware, and an instance serves exactly one ViewModel. Attached
+     * to a second one, it throws an `IllegalStateException` in that ViewModel's constructor. The
+     * middleware that does nothing, returned while the probe does not run, serves any number of them:
+     * a shared list goes unnoticed wherever the probe is not started, a release build typically.
      *
      * The probe does not keep an observed ViewModel alive: one that is never cleared — built by hand,
      * or dropped by a scope that does not clear it — is still garbage-collected, and the inspector
