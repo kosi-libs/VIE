@@ -3,7 +3,7 @@ package org.kodein.arch.vie.timemachine.server.transport
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import org.kodein.arch.vie.timemachine.server.store.seq
+import org.kodein.arch.vie.timemachine.server.fixtures.seq
 
 
 class SequenceInTest {

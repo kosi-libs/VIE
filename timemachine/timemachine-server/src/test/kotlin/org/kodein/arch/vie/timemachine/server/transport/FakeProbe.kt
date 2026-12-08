@@ -20,6 +20,7 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineJson
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
+import org.kodein.arch.vie.timemachine.server.fixtures.receive
 
 
 /** A hand-rolled probe on a raw ktor client: sends exactly what a test says, and nothing else. */

@@ -28,20 +28,21 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineJson
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
-import org.kodein.arch.vie.timemachine.server.store.DefaultMaxChars
-import org.kodein.arch.vie.timemachine.server.store.InterventionStatus
-import org.kodein.arch.vie.timemachine.server.store.ListenerState
-import org.kodein.arch.vie.timemachine.server.store.SequenceLedger
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.fixtures.dropped
+import org.kodein.arch.vie.timemachine.server.fixtures.observed
+import org.kodein.arch.vie.timemachine.server.fixtures.receive
+import org.kodein.arch.vie.timemachine.server.fixtures.seq
+import org.kodein.arch.vie.timemachine.server.fixtures.seqs
+import org.kodein.arch.vie.timemachine.server.fixtures.started
+import org.kodein.arch.vie.timemachine.server.fixtures.vmInfo
+import org.kodein.arch.vie.timemachine.server.model.DefaultMaxChars
+import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
+import org.kodein.arch.vie.timemachine.server.model.ListenerState
+import org.kodein.arch.vie.timemachine.server.model.SequenceLedger
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
-import org.kodein.arch.vie.timemachine.server.store.TimelineEntry
-import org.kodein.arch.vie.timemachine.server.store.dropped
-import org.kodein.arch.vie.timemachine.server.store.observed
-import org.kodein.arch.vie.timemachine.server.store.seq
-import org.kodein.arch.vie.timemachine.server.store.seqs
-import org.kodein.arch.vie.timemachine.server.store.started
-import org.kodein.arch.vie.timemachine.server.store.timeline
-import org.kodein.arch.vie.timemachine.server.store.vmInfo
+import org.kodein.arch.vie.timemachine.server.view.TimelineEntry
+import org.kodein.arch.vie.timemachine.server.view.timeline
 
 
 private class Inspector(val store: TimeMachineStore, val server: TimeMachineServer, val probe: FakeProbe) {

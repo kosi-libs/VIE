@@ -9,9 +9,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineJson
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
-import org.kodein.arch.vie.timemachine.server.store.Command
-import org.kodein.arch.vie.timemachine.server.store.ConnectionId
-import org.kodein.arch.vie.timemachine.server.store.TransportCommand
+import org.kodein.arch.vie.timemachine.server.core.Command
+import org.kodein.arch.vie.timemachine.server.model.ConnectionId
+import org.kodein.arch.vie.timemachine.server.core.TransportCommand
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds

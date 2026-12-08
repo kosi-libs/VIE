@@ -29,10 +29,11 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineClientMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineJson
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
-import org.kodein.arch.vie.timemachine.server.store.ConnectionId
-import org.kodein.arch.vie.timemachine.server.store.DefaultMaxChars
-import org.kodein.arch.vie.timemachine.server.store.ListenerState
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.model.ConnectionId
+import org.kodein.arch.vie.timemachine.server.model.DefaultMaxChars
+import org.kodein.arch.vie.timemachine.server.model.Limits
+import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.time.Clock
@@ -57,7 +58,7 @@ import kotlin.time.Duration.Companion.seconds
  *
  * A frame larger than [maxFrameSize] bytes, first or later, closes the connection before it is read:
  * the probe is told it was too big, and the closing is printed. The default, [DefaultMaxChars], is
- * also the default of [org.kodein.arch.vie.timemachine.server.store.Limits.maxChars], which counts
+ * also the default of [org.kodein.arch.vie.timemachine.server.model.Limits.maxChars], which counts
  * characters where the cap counts UTF-8 bytes: a frame the cap lets through holds at most that many
  * characters, so it is never too heavy for a timeline with the default limits. The converse does not
  * hold: a frame of multi-byte characters can be refused though a timeline would keep it, such as
