@@ -25,6 +25,17 @@ jobs:
       - name: Build
         run: ./gradlew --stacktrace --scan build
         shell: bash
+      # Gradle's console tells a failing browser test by its type only ("Error"): the reports tell why.
+      - name: Keep the test reports of a failed build
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            **/build/reports/tests/
+            **/build/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
       # The Swift helpers need a Swift 6.2 toolchain (Xcode 26): the log says which one compiled them.
       - name: Show the Xcode version
         run: xcodebuild -version
