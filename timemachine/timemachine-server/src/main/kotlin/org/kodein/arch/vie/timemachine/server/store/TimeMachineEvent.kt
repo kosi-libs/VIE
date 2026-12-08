@@ -1,20 +1,13 @@
 package org.kodein.arch.vie.timemachine.server.store
 
-import kotlinx.serialization.json.JsonElement
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineClientMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
+import kotlinx.serialization.json.JsonElement
 
-
-/**
- * Identifies one WebSocket connection. Opaque to the store: the transport assigns it, and it never
- * outlives the transport's process.
- */
-@JvmInline
-value class ConnectionId(val value: Long)
 
 /**
  * Every input of the store. Each one that depends on the clock carries the time it happened at as
@@ -88,25 +81,3 @@ sealed interface TimeMachineEvent {
     /** The WebSocket listener changed state. */
     data class ListenerChanged(val listener: ListenerState) : TimeMachineEvent
 }
-
-/** What the core asks for: a [TransportCommand], or a deadline the store runs itself. */
-sealed interface Command {
-
-    /** Sends [message] on [connection], after everything sent on it before. */
-    data class Send(val connection: ConnectionId, val message: TimeMachineServerMessage) : TransportCommand
-
-    /** Closes [connection], after everything sent on it before. */
-    data class Close(val connection: ConnectionId) : TransportCommand
-
-    /**
-     * Starts the deadline of intervention [requestId]: once the store's intervention timeout has
-     * passed, it posts a [TimeMachineEvent.DeadlinePassed].
-     */
-    data class StartDeadline(val requestId: Uuid) : Command
-}
-
-/** What the store hands the transport to do. */
-sealed interface TransportCommand : Command
-
-/** The outcome of an event: the next state, and the commands to execute, in order. */
-data class Transition(val state: TimeMachineState, val commands: List<Command> = emptyList())

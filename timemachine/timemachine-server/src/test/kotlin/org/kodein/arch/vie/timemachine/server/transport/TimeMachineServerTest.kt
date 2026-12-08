@@ -40,6 +40,7 @@ import org.kodein.arch.vie.timemachine.server.store.observed
 import org.kodein.arch.vie.timemachine.server.store.seq
 import org.kodein.arch.vie.timemachine.server.store.seqs
 import org.kodein.arch.vie.timemachine.server.store.started
+import org.kodein.arch.vie.timemachine.server.store.timeline
 import org.kodein.arch.vie.timemachine.server.store.vmInfo
 
 

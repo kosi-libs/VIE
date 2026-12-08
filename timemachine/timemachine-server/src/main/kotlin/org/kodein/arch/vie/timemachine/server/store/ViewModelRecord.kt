@@ -1,45 +1,21 @@
 package org.kodein.arch.vie.timemachine.server.store
 
-import kotlinx.serialization.json.JsonElement
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineClientMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
-import org.kodein.arch.vie.timemachine.protocol.TimeMachineTimelineMessage
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.protocol.VIESignalDelivery
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
+import kotlinx.serialization.json.JsonElement
 
-
-/** The default of [Limits.maxChars]: 32 Mi characters. */
-const val DefaultMaxChars: Long = 32L * 1024 * 1024
-
-/**
- * How much timeline each ViewModel keeps: [maxRows] rows or [maxChars] characters of frame
- * text, whichever comes first. A row weighs its frame's length in characters.
- */
-data class Limits(val maxRows: Int = 1_000, val maxChars: Long = DefaultMaxChars)
-
-/**
- * A timeline message placed in its ViewModel's timeline, and the length, in characters, of the
- * frame that carried it.
- */
-data class Row(val message: TimeMachineTimelineMessage, val length: Int) {
-    val sequence: TimeMachineSequence get() = message.sequence
-}
 
 /** Before every sequence: what an end that is not known yet counts as. */
 private val NoSequence = TimeMachineSequence(Long.MIN_VALUE)
 
 /** After every sequence: the end of a ViewModel that is not closed. */
 private val EndOfTime = TimeMachineSequence(Long.MAX_VALUE)
-
-/** The last value of something, kept with the sequence it came from: only a newer one replaces it. */
-data class Latest<out T>(val sequence: TimeMachineSequence, val value: T)
-
-/** An observed object's type, as the latest JSON per type is indexed. */
-data class TypeKey(val kind: VIEObjectKind, val typeName: String)
 
 /**
  * A ViewModel of a session, as the inspector knows it.
@@ -185,21 +161,3 @@ data class ViewModelRecord(
 
 private fun <T> Latest<T>?.newer(sequence: TimeMachineSequence, value: T): Latest<T> =
     if (this != null && this.sequence > sequence) this else Latest(sequence, value)
-
-/** The message's display time. */
-val TimeMachineTimelineMessage.at: Instant
-    get() = when (this) {
-        is TimeMachineClientMessage.ViewModelStarted -> at
-        is TimeMachineClientMessage.ViewModelClosed -> at
-        is TimeMachineClientMessage.Observed -> observation.at
-        is TimeMachineClientMessage.ObservationsDropped -> at
-    }
-
-/** The ViewModel the message is about. */
-val TimeMachineTimelineMessage.viewModelId: Uuid
-    get() = when (this) {
-        is TimeMachineClientMessage.ViewModelStarted -> info.id
-        is TimeMachineClientMessage.ViewModelClosed -> viewModelId
-        is TimeMachineClientMessage.Observed -> observation.viewModelId
-        is TimeMachineClientMessage.ObservationsDropped -> viewModelId
-    }
