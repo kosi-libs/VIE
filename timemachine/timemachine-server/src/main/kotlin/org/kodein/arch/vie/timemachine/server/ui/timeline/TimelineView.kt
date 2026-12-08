@@ -78,8 +78,6 @@ import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.protocol.VIETypeInfo
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
-import org.kodein.arch.vie.timemachine.server.store.SessionTimelineEntry
-import org.kodein.arch.vie.timemachine.server.store.TimelineEntry
 import org.kodein.arch.vie.timemachine.server.ui.common.DiffText
 import org.kodein.arch.vie.timemachine.server.ui.common.EdgeScrollbar
 import org.kodein.arch.vie.timemachine.server.ui.common.KindBadge
@@ -89,9 +87,9 @@ import org.kodein.arch.vie.timemachine.server.ui.common.clock
 import org.kodein.arch.vie.timemachine.server.ui.common.formatTime
 import org.kodein.arch.vie.timemachine.server.ui.common.pretty
 import org.kodein.arch.vie.timemachine.server.ui.common.rememberJsonLines
-import org.kodein.arch.vie.timemachine.server.ui.common.type
 import org.kodein.arch.vie.timemachine.server.ui.common.splitSerialName
 import org.kodein.arch.vie.timemachine.server.ui.common.style
+import org.kodein.arch.vie.timemachine.server.ui.common.type
 import org.kodein.arch.vie.timemachine.server.ui.common.viewModelName
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorPane
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
@@ -118,6 +116,8 @@ import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorDimens
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorPillShape
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme
 import org.kodein.arch.vie.timemachine.server.ui.theme.Symbol
+import org.kodein.arch.vie.timemachine.server.view.SessionTimelineEntry
+import org.kodein.arch.vie.timemachine.server.view.TimelineEntry
 
 
 /** What the glyphs of the timeline say they are. */

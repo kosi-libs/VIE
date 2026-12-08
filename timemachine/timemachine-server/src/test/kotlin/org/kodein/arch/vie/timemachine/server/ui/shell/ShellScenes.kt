@@ -14,12 +14,12 @@ import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.server.InspectorWindow
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.fixtures.Demo
 import org.kodein.arch.vie.timemachine.server.fixtures.ScenarioData
 import org.kodein.arch.vie.timemachine.server.fixtures.inspectorTest
 import org.kodein.arch.vie.timemachine.server.fixtures.until
-import org.kodein.arch.vie.timemachine.server.store.ListenerState
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorSelection
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState

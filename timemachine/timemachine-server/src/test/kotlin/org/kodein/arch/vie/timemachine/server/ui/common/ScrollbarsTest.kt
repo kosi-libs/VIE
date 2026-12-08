@@ -24,7 +24,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.paneTest
 import org.kodein.arch.vie.timemachine.server.fixtures.state
 import org.kodein.arch.vie.timemachine.server.fixtures.until
-import org.kodein.arch.vie.timemachine.server.store.Row
+import org.kodein.arch.vie.timemachine.server.model.Row
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.core.Selection
 import org.kodein.arch.vie.timemachine.server.ui.core.viewModel

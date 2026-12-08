@@ -9,9 +9,9 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 import kotlinx.serialization.json.JsonNull
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
-import org.kodein.arch.vie.timemachine.server.store.Intervention
-import org.kodein.arch.vie.timemachine.server.store.ViewModelRecord
-import org.kodein.arch.vie.timemachine.server.store.t0
+import org.kodein.arch.vie.timemachine.server.fixtures.t0
+import org.kodein.arch.vie.timemachine.server.model.Intervention
+import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
 
 
 class DisplayTest {

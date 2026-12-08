@@ -4,18 +4,18 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.uuid.Uuid
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
-import org.kodein.arch.vie.timemachine.server.store.ConnectionId
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineEvent
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
-import org.kodein.arch.vie.timemachine.server.store.after
-import org.kodein.arch.vie.timemachine.server.store.closed
-import org.kodein.arch.vie.timemachine.server.store.hello
-import org.kodein.arch.vie.timemachine.server.store.observed
-import org.kodein.arch.vie.timemachine.server.store.receive
-import org.kodein.arch.vie.timemachine.server.store.session
-import org.kodein.arch.vie.timemachine.server.store.started
-import org.kodein.arch.vie.timemachine.server.store.t0
-import org.kodein.arch.vie.timemachine.server.store.vm
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.fixtures.after
+import org.kodein.arch.vie.timemachine.server.fixtures.closed
+import org.kodein.arch.vie.timemachine.server.fixtures.hello
+import org.kodein.arch.vie.timemachine.server.fixtures.observed
+import org.kodein.arch.vie.timemachine.server.fixtures.receive
+import org.kodein.arch.vie.timemachine.server.fixtures.session
+import org.kodein.arch.vie.timemachine.server.fixtures.started
+import org.kodein.arch.vie.timemachine.server.fixtures.t0
+import org.kodein.arch.vie.timemachine.server.fixtures.vm
+import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.ui.common.clock
 
 

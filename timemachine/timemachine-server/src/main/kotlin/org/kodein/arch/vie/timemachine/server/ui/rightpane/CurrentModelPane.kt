@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.JsonElement
 import org.kodein.arch.vie.VIE
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.ui.common.IdentityMemo
 import org.kodein.arch.vie.timemachine.server.ui.common.JsonPath
 import org.kodein.arch.vie.timemachine.server.ui.common.JsonViewControls

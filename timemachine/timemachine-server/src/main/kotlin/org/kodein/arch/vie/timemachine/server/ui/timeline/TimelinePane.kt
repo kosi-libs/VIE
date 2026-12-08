@@ -10,14 +10,10 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
-import org.kodein.arch.vie.timemachine.server.store.Row
-import org.kodein.arch.vie.timemachine.server.store.SessionRecord
-import org.kodein.arch.vie.timemachine.server.store.SessionTimelineEntry
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
-import org.kodein.arch.vie.timemachine.server.store.TimelineEntry
-import org.kodein.arch.vie.timemachine.server.store.ViewModelRecord
-import org.kodein.arch.vie.timemachine.server.store.sessionTimeline
-import org.kodein.arch.vie.timemachine.server.store.timelineEntry
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.model.Row
+import org.kodein.arch.vie.timemachine.server.model.SessionRecord
+import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiff
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.common.interventionNumber
@@ -34,6 +30,11 @@ import org.kodein.arch.vie.timemachine.server.ui.core.key
 import org.kodein.arch.vie.timemachine.server.ui.core.viewModelStatus
 import org.kodein.arch.vie.timemachine.server.ui.core.whileShown
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.canIntervene
+import org.kodein.arch.vie.timemachine.server.view.SessionTimelineEntry
+import org.kodein.arch.vie.timemachine.server.view.TimelineEntry
+import org.kodein.arch.vie.timemachine.server.view.sessionTimeline
+import org.kodein.arch.vie.timemachine.server.view.timeline
+import org.kodein.arch.vie.timemachine.server.view.timelineEntry
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 

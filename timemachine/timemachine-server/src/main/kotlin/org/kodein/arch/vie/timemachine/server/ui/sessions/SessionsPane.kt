@@ -10,11 +10,11 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.kodein.arch.vie.VIE
-import org.kodein.arch.vie.timemachine.server.store.ActivityBucketMillis
-import org.kodein.arch.vie.timemachine.server.store.SessionRecord
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineEvent
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
-import org.kodein.arch.vie.timemachine.server.store.ViewModelRecord
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.model.ActivityBucketMillis
+import org.kodein.arch.vie.timemachine.server.model.SessionRecord
+import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
 import org.kodein.arch.vie.timemachine.server.ui.common.shortSessionId
 import org.kodein.arch.vie.timemachine.server.ui.common.shortViewModelId
 import org.kodein.arch.vie.timemachine.server.ui.core.Inspector

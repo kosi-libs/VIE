@@ -8,8 +8,8 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
-import org.kodein.arch.vie.timemachine.server.store.Limits
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.model.Limits
 import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
 

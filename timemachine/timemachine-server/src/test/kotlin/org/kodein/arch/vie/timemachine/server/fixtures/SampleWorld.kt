@@ -12,12 +12,12 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIESignalDelivery
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.fixtures.Demo.Builder
-import org.kodein.arch.vie.timemachine.server.store.ConnectionId
-import org.kodein.arch.vie.timemachine.server.store.Limits
-import org.kodein.arch.vie.timemachine.server.store.ListenerState
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineEvent
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.model.ConnectionId
+import org.kodein.arch.vie.timemachine.server.model.Limits
+import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
 
 

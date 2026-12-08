@@ -3,8 +3,8 @@ package org.kodein.arch.vie.timemachine.server.ui.timeline
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineClientMessage
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
-import org.kodein.arch.vie.timemachine.server.store.Row
-import org.kodein.arch.vie.timemachine.server.store.TimelineEntry
+import org.kodein.arch.vie.timemachine.server.model.Row
+import org.kodein.arch.vie.timemachine.server.view.TimelineEntry
 
 
 /**

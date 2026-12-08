@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 import org.kodein.arch.vie.timemachine.server.fixtures.KeptClipboard
 import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.shown
-import org.kodein.arch.vie.timemachine.server.store.ListenerState
+import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 
 

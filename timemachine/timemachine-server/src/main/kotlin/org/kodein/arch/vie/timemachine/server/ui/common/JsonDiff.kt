@@ -5,9 +5,9 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineClientMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
-import org.kodein.arch.vie.timemachine.server.store.Row
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
-import org.kodein.arch.vie.timemachine.server.store.ViewModelRecord
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.model.Row
+import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentSkipListMap
 import kotlin.uuid.Uuid

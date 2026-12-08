@@ -1,7 +1,7 @@
 package org.kodein.arch.vie.timemachine.server.ui.core
 
-import org.kodein.arch.vie.timemachine.server.store.SessionRecord
-import org.kodein.arch.vie.timemachine.server.store.ViewModelRecord
+import org.kodein.arch.vie.timemachine.server.model.SessionRecord
+import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
 import org.kodein.arch.vie.timemachine.server.ui.common.clock
 import kotlin.time.Instant
 

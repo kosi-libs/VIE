@@ -1,6 +1,6 @@
 package org.kodein.arch.vie.timemachine.server.ui.common
 
-import org.kodein.arch.vie.timemachine.server.store.ViewModelRecord
+import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlin.time.Duration

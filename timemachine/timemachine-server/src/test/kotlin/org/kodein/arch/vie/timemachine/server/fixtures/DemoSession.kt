@@ -20,8 +20,8 @@ import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.protocol.VIESignalDelivery
 import org.kodein.arch.vie.timemachine.protocol.VIETypeInfo
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
-import org.kodein.arch.vie.timemachine.server.store.ConnectionId
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 
 
 /**

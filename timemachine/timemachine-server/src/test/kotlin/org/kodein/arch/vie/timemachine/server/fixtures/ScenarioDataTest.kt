@@ -6,8 +6,9 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
-import org.kodein.arch.vie.timemachine.server.store.InterventionStatus
-import org.kodein.arch.vie.timemachine.server.store.TimelineEntry
+import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
+import org.kodein.arch.vie.timemachine.server.view.TimelineEntry
+import org.kodein.arch.vie.timemachine.server.view.timeline
 
 
 class ScenarioDataTest {

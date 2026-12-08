@@ -28,7 +28,7 @@ import org.kodein.arch.vie.VIE
 import org.kodein.arch.vie.VIEViewModel
 import org.kodein.arch.vie.VIEViewScope
 import org.kodein.arch.vie.compose.VIEView
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
 import kotlin.time.Clock

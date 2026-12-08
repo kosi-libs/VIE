@@ -16,7 +16,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.SampleWorld
 import org.kodein.arch.vie.timemachine.server.fixtures.ScenarioData
 import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.countingRecompositions
-import org.kodein.arch.vie.timemachine.server.store.ConnectionId
+import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
 
 

@@ -2,7 +2,7 @@ package org.kodein.arch.vie.timemachine.server.ui.rightpane
 
 import kotlinx.coroutines.flow.combine
 import org.kodein.arch.vie.VIE
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.core.Pane

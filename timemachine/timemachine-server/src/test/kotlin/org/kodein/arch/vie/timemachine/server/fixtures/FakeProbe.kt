@@ -15,11 +15,11 @@ import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.protocol.VIESignalDelivery
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineTimelineMessage
-import org.kodein.arch.vie.timemachine.server.store.Command
-import org.kodein.arch.vie.timemachine.server.store.ConnectionId
-import org.kodein.arch.vie.timemachine.server.store.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.core.Command
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.core.TransportCommand
+import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
-import org.kodein.arch.vie.timemachine.server.store.TransportCommand
 
 
 /** What a probe is asked for by an intervention. */
