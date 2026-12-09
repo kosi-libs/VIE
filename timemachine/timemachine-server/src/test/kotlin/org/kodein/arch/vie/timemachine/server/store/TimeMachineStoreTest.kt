@@ -102,70 +102,78 @@ class TimeMachineStoreTest {
 
     @Test
     fun aThrowingExecuteStopsNeitherItsBatchNorTheWriter() = runTest {
-        val executed = mutableListOf<TransportCommand>()
-        val store = TimeMachineStore(backgroundScope) { command ->
-            if (command is Command.Send && command.message == TimeMachineServerMessage.Welcome) error("injected")
-            executed += command
-        }
-        val a = Uuid.random()
-        val b = Uuid.random()
-        // One batch: the failed Welcome comes before the acknowledgement.
-        store.post(hello(c1, session))
-        store.post(receive(c1, observed(a, 0)))
-        runCurrent()
-        store.post(receive(c1, observed(b, 1)))
-        runCurrent()
+        // An exception, and an error such as an AssertionError: the writer survives both.
+        listOf<() -> Throwable>({ IllegalStateException("injected") }, { AssertionError("injected") }).forEach { failure ->
+            val executed = mutableListOf<TransportCommand>()
+            val store = TimeMachineStore(backgroundScope) { command ->
+                if (command is Command.Send && command.message == TimeMachineServerMessage.Welcome) throw failure()
+                executed += command
+            }
+            val a = Uuid.random()
+            val b = Uuid.random()
+            // One batch: the failed Welcome comes before the acknowledgement.
+            store.post(hello(c1, session))
+            store.post(receive(c1, observed(a, 0)))
+            runCurrent()
+            store.post(receive(c1, observed(b, 1)))
+            runCurrent()
 
-        assertEquals(listOf(a, b), store.state.value.session(session.id).viewModels.keys.toList())
-        assertEquals(
-            listOf(TimeMachineServerMessage.Received(seq(0)), TimeMachineServerMessage.Received(seq(1))),
-            executed.filterIsInstance<Command.Send>().map { it.message }.filterIsInstance<TimeMachineServerMessage.Received>(),
-        )
+            assertEquals(listOf(a, b), store.state.value.session(session.id).viewModels.keys.toList())
+            assertEquals(
+                listOf(TimeMachineServerMessage.Received(seq(0)), TimeMachineServerMessage.Received(seq(1))),
+                executed.filterIsInstance<Command.Send>().map { it.message }.filterIsInstance<TimeMachineServerMessage.Received>(),
+            )
+            assertEquals(WriterState.Running, store.state.value.writer)
+        }
     }
 
     @Test
     fun anEventTheCoreThrowsOnIsSkippedAndTheRestOfItsBatchAppliedAndAcknowledged() = runTest {
-        val poison = Uuid.random()
-        val executed = mutableListOf<TransportCommand>()
-        val store = TimeMachineStore(
-            backgroundScope,
-            reduce = throwingOn(poison),
-        ) { executed += it }
-        val a = Uuid.random()
-        val b = Uuid.random()
-        val c = Uuid.random()
-        store.post(hello(c1, session))
-        store.post(receive(c1, observed(a, 0)))
-        store.post(receive(c1, observed(poison, 1)))
-        store.post(receive(c1, observed(b, 2)))
-        runCurrent()
+        // An exception, and an error such as TODO(): the writer survives both.
+        listOf<() -> Throwable>({ IllegalStateException("injected") }, { NotImplementedError("injected") }).forEach { failure ->
+            val poison = Uuid.random()
+            val executed = mutableListOf<TransportCommand>()
+            val store = TimeMachineStore(
+                backgroundScope,
+                reduce = throwingOn(poison, failure),
+            ) { executed += it }
+            val a = Uuid.random()
+            val b = Uuid.random()
+            val c = Uuid.random()
+            store.post(hello(c1, session))
+            store.post(receive(c1, observed(a, 0)))
+            store.post(receive(c1, observed(poison, 1)))
+            store.post(receive(c1, observed(b, 2)))
+            runCurrent()
 
-        val record = store.state.value.session(session.id)
-        assertEquals(listOf(a, b), record.viewModels.keys.toList())
-        assertEquals(SequenceLedger(floor = seq(0), highest = seq(2), missing = listOf(seqs(1, 1))), record.sequences)
-        // Each frame is acknowledged on its own, right after its commands.
-        assertSends(
-            c1,
-            listOf(
-                TimeMachineServerMessage.Welcome,
-                TimeMachineServerMessage.RequestViewModelInfo(a),
-                TimeMachineServerMessage.Received(seq(0)),
-                TimeMachineServerMessage.Received(seq(1)),
-                TimeMachineServerMessage.RequestViewModelInfo(b),
-                TimeMachineServerMessage.Received(seq(2)),
-            ),
-            executed,
-        )
+            val record = store.state.value.session(session.id)
+            assertEquals(listOf(a, b), record.viewModels.keys.toList())
+            assertEquals(SequenceLedger(floor = seq(0), highest = seq(2), missing = listOf(seqs(1, 1))), record.sequences)
+            // Each frame is acknowledged on its own, right after its commands.
+            assertSends(
+                c1,
+                listOf(
+                    TimeMachineServerMessage.Welcome,
+                    TimeMachineServerMessage.RequestViewModelInfo(a),
+                    TimeMachineServerMessage.Received(seq(0)),
+                    TimeMachineServerMessage.Received(seq(1)),
+                    TimeMachineServerMessage.RequestViewModelInfo(b),
+                    TimeMachineServerMessage.Received(seq(2)),
+                ),
+                executed,
+            )
+            assertEquals(WriterState.Running, store.state.value.writer)
 
-        store.post(receive(c1, observed(c, 3)))
-        runCurrent()
-        assertEquals(listOf(a, b, c), store.state.value.session(session.id).viewModels.keys.toList())
-        assertFalse(poison in store.state.value.session(session.id).viewModels)
-        assertSends(
-            c1,
-            listOf(TimeMachineServerMessage.RequestViewModelInfo(c), TimeMachineServerMessage.Received(seq(3))),
-            executed.drop(6),
-        )
+            store.post(receive(c1, observed(c, 3)))
+            runCurrent()
+            assertEquals(listOf(a, b, c), store.state.value.session(session.id).viewModels.keys.toList())
+            assertFalse(poison in store.state.value.session(session.id).viewModels)
+            assertSends(
+                c1,
+                listOf(TimeMachineServerMessage.RequestViewModelInfo(c), TimeMachineServerMessage.Received(seq(3))),
+                executed.drop(6),
+            )
+        }
     }
 
     @Test
@@ -236,63 +244,6 @@ class TimeMachineStoreTest {
 
         assertEquals(listOf(request), deadlines)
         assertEquals(InterventionStatus.TimedOut, store.state.value.vm(session.id, a).interventions.getValue(request).status)
-    }
-
-    @Test
-    fun anErrorTheCoreThrowsStopsNeitherItsBatchNorTheWriter() = runTest {
-        val poison = Uuid.random()
-        val executed = mutableListOf<TransportCommand>()
-        val store = TimeMachineStore(
-            backgroundScope,
-            reduce = throwingOn(poison) { NotImplementedError("injected") },
-        ) { executed += it }
-        val a = Uuid.random()
-        val b = Uuid.random()
-        store.post(hello(c1, session))
-        store.post(receive(c1, observed(a, 0)))
-        store.post(receive(c1, observed(poison, 1)))
-        store.post(receive(c1, observed(b, 2)))
-        runCurrent()
-
-        val record = store.state.value.session(session.id)
-        assertEquals(listOf(a, b), record.viewModels.keys.toList())
-        assertEquals(SequenceLedger(floor = seq(0), highest = seq(2), missing = listOf(seqs(1, 1))), record.sequences)
-        assertSends(
-            c1,
-            listOf(
-                TimeMachineServerMessage.Welcome,
-                TimeMachineServerMessage.RequestViewModelInfo(a),
-                TimeMachineServerMessage.Received(seq(0)),
-                TimeMachineServerMessage.Received(seq(1)),
-                TimeMachineServerMessage.RequestViewModelInfo(b),
-                TimeMachineServerMessage.Received(seq(2)),
-            ),
-            executed,
-        )
-        assertEquals(WriterState.Running, store.state.value.writer)
-    }
-
-    @Test
-    fun anErrorExecuteThrowsStopsNeitherItsBatchNorTheWriter() = runTest {
-        val executed = mutableListOf<TransportCommand>()
-        val store = TimeMachineStore(backgroundScope) { command ->
-            if (command is Command.Send && command.message == TimeMachineServerMessage.Welcome) throw AssertionError("injected")
-            executed += command
-        }
-        val a = Uuid.random()
-        val b = Uuid.random()
-        store.post(hello(c1, session))
-        store.post(receive(c1, observed(a, 0)))
-        runCurrent()
-        store.post(receive(c1, observed(b, 1)))
-        runCurrent()
-
-        assertEquals(listOf(a, b), store.state.value.session(session.id).viewModels.keys.toList())
-        assertEquals(
-            listOf(TimeMachineServerMessage.Received(seq(0)), TimeMachineServerMessage.Received(seq(1))),
-            executed.filterIsInstance<Command.Send>().map { it.message }.filterIsInstance<TimeMachineServerMessage.Received>(),
-        )
-        assertEquals(WriterState.Running, store.state.value.writer)
     }
 
     // backgroundScope would fail the test on the failure of any child: the scope is a dedicated one, as the application's.
