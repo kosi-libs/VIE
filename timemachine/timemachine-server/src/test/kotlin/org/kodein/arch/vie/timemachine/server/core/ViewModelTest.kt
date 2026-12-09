@@ -49,7 +49,7 @@ class ViewModelTest {
         )
 
         val record = state.vm(session.id, vm)
-        assertEquals(listOf(3L), record.rows.map { it.sequence.value })
+        assertEquals(listOf(3L), state.sequencesOf(session.id, vm))
         assertEquals(mapOf("GoBack" to VIESignalDelivery.Effect, "Saved" to VIESignalDelivery.Event), record.signalDelivery)
     }
 

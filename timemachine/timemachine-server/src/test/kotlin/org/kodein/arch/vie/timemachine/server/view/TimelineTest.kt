@@ -146,7 +146,7 @@ class TimelineTest {
         val (state) = connected(Limits(maxRows = 3)).after(*Array(5) { receive(c1, observed(vm, it.toLong())) })
 
         val record = state.vm(session.id, vm)
-        assertEquals(listOf(2L, 3L, 4L), record.rows.map { it.sequence.value })
+        assertEquals(listOf(2L, 3L, 4L), state.sequencesOf(session.id, vm))
         assertEquals(2, record.evictedCount)
         assertEquals(5, record.rowCount)
     }
@@ -160,7 +160,7 @@ class TimelineTest {
         )
 
         val record = state.vm(session.id, vm)
-        assertEquals(listOf(1L, 2L), record.rows.map { it.sequence.value })
+        assertEquals(listOf(1L, 2L), state.sequencesOf(session.id, vm))
         assertEquals(20L, record.retainedChars)
         assertEquals(1, record.evictedCount)
     }
@@ -174,7 +174,7 @@ class TimelineTest {
         )
 
         val record = state.vm(session.id, vm)
-        assertEquals(listOf(0L, 1L), record.rows.map { it.sequence.value })
+        assertEquals(listOf(0L, 1L), state.sequencesOf(session.id, vm))
         assertEquals(20L, record.retainedChars)
         assertEquals(1, record.evictedCount)
         assertEquals(3, record.rowCount)
@@ -191,7 +191,7 @@ class TimelineTest {
         )
 
         val record = state.vm(session.id, vm)
-        assertEquals(listOf(5L, 6L), record.rows.map { it.sequence.value })
+        assertEquals(listOf(5L, 6L), state.sequencesOf(session.id, vm))
         assertEquals(2, record.evictedCount)
     }
 
@@ -213,7 +213,7 @@ class TimelineTest {
         )
 
         val record = state.vm(session.id, vm)
-        assertEquals(listOf(3L), record.rows.map { it.sequence.value })
+        assertEquals(listOf(3L), state.sequencesOf(session.id, vm))
         assertEquals(
             mapOf(TypeKey(VIEObjectKind.Intent, "I") to Latest(seq(0), json(0)), TypeKey(VIEObjectKind.Model, "M") to Latest(seq(2), json(2))),
             record.latestJson,

@@ -178,7 +178,7 @@ class HandshakeTest {
         )
 
         val record = state.vm(session.id, vm)
-        assertEquals(listOf(0L, 1L, 2L), record.rows.map { it.sequence.value })
+        assertEquals(listOf(0L, 1L, 2L), state.sequencesOf(session.id, vm))
         assertEquals(3, record.rowCount)
         assertEquals(SequenceLedger(floor = seq(0), highest = seq(2)), state.session(session.id).sequences)
         assertEquals(Command.Send(c2, TimeMachineServerMessage.Received(seq(2))), commands.last())

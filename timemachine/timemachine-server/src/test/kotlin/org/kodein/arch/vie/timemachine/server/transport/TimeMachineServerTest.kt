@@ -34,6 +34,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.observed
 import org.kodein.arch.vie.timemachine.server.fixtures.receive
 import org.kodein.arch.vie.timemachine.server.fixtures.seq
 import org.kodein.arch.vie.timemachine.server.fixtures.seqs
+import org.kodein.arch.vie.timemachine.server.fixtures.sequencesOf
 import org.kodein.arch.vie.timemachine.server.fixtures.started
 import org.kodein.arch.vie.timemachine.server.fixtures.vmInfo
 import org.kodein.arch.vie.timemachine.server.model.DefaultMaxChars
@@ -230,7 +231,7 @@ class TimeMachineServerTest {
 
         assertTrue(connection.closeReason().orEmpty().startsWith("Frame is too big"))
         val state = until { it.sessions[session.id]?.isConnected == false }
-        assertEquals(listOf(0L), state.sessions.getValue(session.id).viewModels.getValue(vm).rows.map { it.sequence.value })
+        assertEquals(listOf(0L), state.sequencesOf(session.id, vm))
     }
 
     @Test
@@ -270,7 +271,7 @@ class TimeMachineServerTest {
         assertEquals(1, state.sessions.size)
         val record = state.sessions.getValue(session.id).viewModels
         assertEquals(listOf(vm), record.keys.toList())
-        assertEquals(listOf(0L, 1L, 2L), record.getValue(vm).rows.map { it.sequence.value })
+        assertEquals(listOf(0L, 1L, 2L), state.sequencesOf(session.id, vm))
         assertEquals(3, record.getValue(vm).rowCount)
     }
 
@@ -337,7 +338,7 @@ class TimeMachineServerTest {
 
         connection.send(observed(vm, 1)) // a resend
         assertEquals(TimeMachineServerMessage.Received(seq(1)), connection.receive())
-        assertEquals(listOf(0L, 1L, 2L), store.state.value.sessions.getValue(session.id).viewModels.getValue(vm).rows.map { it.sequence.value })
+        assertEquals(listOf(0L, 1L, 2L), store.state.value.sequencesOf(session.id, vm))
     }
 
     @Test
