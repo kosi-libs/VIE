@@ -6,6 +6,8 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineInterventionResult
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.core.Transition
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
 
 
@@ -20,6 +22,7 @@ import org.kodein.arch.vie.timemachine.server.model.ListenerState
  * @property probe How the probe answers an intervention, and a request for a ViewModel's description.
  * @property maxRows The store's bound on each ViewModel's rows: low, so the base data evicts some.
  * @property interventionTimeout How long an intervention waits before its deadline.
+ * @property reduce The store's core: [TimeMachineState.on], unless the scenario fails it as a bug would: see [throwingOn].
  */
 internal class ScenarioData(
     val id: String,
@@ -28,7 +31,23 @@ internal class ScenarioData(
     val maxRows: Int = BaseMaxRows,
     val interventionTimeout: Duration = 5.seconds,
     val now: Instant = Demo.now,
+    val reduce: TimeMachineState.(List<TimeMachineEvent>) -> Transition = { on(it) },
 ) {
+
+    /**
+     * This scenario with a core that throws, as a bug would, on a batch holding an event [poison] picks.
+     * The scenario's own [events] are never picked: they are the ground the test stands on. The store skips
+     * the event it throws on, and reports it.
+     */
+    fun throwingOn(poison: (TimeMachineEvent) -> Boolean): ScenarioData {
+        val own = events.toHashSet()
+        val inner = reduce
+        return ScenarioData(id, events, probe, maxRows, interventionTimeout, now) { batch ->
+            if (batch.any { poison(it) && it !in own }) error("injected")
+            inner(batch)
+        }
+    }
+
     companion object {
 
         const val BaseMaxRows: Int = SampleWorld.BaseMaxRows

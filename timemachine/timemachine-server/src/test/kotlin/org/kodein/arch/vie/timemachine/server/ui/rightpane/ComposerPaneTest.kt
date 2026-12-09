@@ -9,7 +9,9 @@ import org.kodein.arch.vie.test.VMTestScope
 import org.kodein.arch.vie.test.runVMTest
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.fixtures.Demo
+import org.kodein.arch.vie.timemachine.server.fixtures.ScenarioData
 import org.kodein.arch.vie.timemachine.server.fixtures.inspector
 import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
 import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
@@ -32,12 +34,13 @@ class ComposerPaneTest {
         scenario: String = "main",
         viewModelId: kotlin.uuid.Uuid = Demo.taskList,
         shown: Boolean = true,
+        data: ScenarioData = ScenarioData.of(scenario),
         block: suspend VMTestScope<ComposerVIE.Model, ComposerVIE.Intent, VIE.NoSignal>.(Inspector) -> Unit,
     ): TestResult {
         lateinit var inspector: Inspector
         return runVMTest(
             newVM = {
-                inspector = inspector(scenario)
+                inspector = inspector(scenario, data)
                 if (shown) inspector.visibility.show(ComposerVM.key(viewModelId))
                 ComposerVM(inspector, Demo.session.id, viewModelId)
             },
@@ -373,6 +376,69 @@ class ComposerPaneTest {
         runCurrent()
         assertEquals(6, model.projection.history.size)
     }
+
+    @Test
+    fun `a request the store never records frees Send a second after its deadline`() =
+        composer(data = ScenarioData.of("main").throwingOn { it is TimeMachineEvent.Intervene }) {
+            post(ComposerVIE.Intent.Send)
+            runCurrent()
+            val sent = assertNotNull(model.controls.requestId)
+            assertNull(model.projection.current, "the store never recorded it")
+            assertTrue(model.projection.sending)
+            assertTrue(!model.projection.canSend)
+
+            advanceTimeBy(6.seconds)
+            assertTrue(!model.projection.canSend, "the composer waits for the deadline, and a second more")
+
+            runCurrent()
+            assertTrue(!model.projection.sending)
+            assertTrue(model.projection.canSend)
+
+            post(ComposerVIE.Intent.Send)
+            runCurrent()
+            assertTrue(model.controls.requestId != sent, "Send goes again")
+        }
+
+    @Test
+    fun `the composer gives up on a request only once the store had its deadline`() = composer("compTimeout") {
+        post(ComposerVIE.Intent.Send)
+        runCurrent()
+        val sent = model.controls.requestId
+
+        advanceTimeBy(6.seconds)
+        assertEquals(InterventionStatus.TimedOut, model.projection.current?.status, "the store's deadline came first")
+        assertEquals(sent, model.controls.sending, "the composer was still waiting")
+
+        runCurrent()
+        assertNull(model.controls.sending)
+    }
+
+    @Test
+    fun `giving up on a request leaves a later one waiting`() =
+        composer("compFailure", data = ScenarioData.of("compFailure").throwingOn { it is TimeMachineEvent.Intervene && it.kind == VIEObjectKind.Intent }) {
+            // Refused by the probe, so recorded and settled at once: its give-up, at 6 s, is still to come.
+            post(ComposerVIE.Intent.Send)
+            runCurrent()
+            assertTrue(model.projection.canSend)
+
+            advanceTimeBy(3.seconds)
+            post(ComposerVIE.Intent.SetKind(VIEObjectKind.Intent))
+            post(ComposerVIE.Intent.SetText("{}"))
+            runCurrent()
+            post(ComposerVIE.Intent.Send)
+            runCurrent()
+            val second = assertNotNull(model.controls.sending, "the second request is not recorded: it waits")
+
+            advanceTimeBy(3.seconds)
+            runCurrent()
+            assertEquals(second, model.controls.sending, "the first request's give-up leaves it alone")
+            assertTrue(!model.projection.canSend)
+
+            advanceTimeBy(3.seconds)
+            runCurrent()
+            assertNull(model.controls.sending, "its own give-up frees Send")
+            assertTrue(model.projection.canSend)
+        }
 
     @Test
     fun `showing the result of an older intervention does not free Send`() = composer("compPending") {

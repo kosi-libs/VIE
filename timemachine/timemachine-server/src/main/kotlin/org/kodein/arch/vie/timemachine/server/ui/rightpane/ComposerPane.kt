@@ -2,6 +2,7 @@ package org.kodein.arch.vie.timemachine.server.ui.rightpane
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
@@ -33,6 +34,7 @@ import org.kodein.arch.vie.timemachine.server.ui.core.Selection
 import org.kodein.arch.vie.timemachine.server.ui.core.current
 import org.kodein.arch.vie.timemachine.server.ui.core.whileShown
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -50,7 +52,7 @@ internal interface ComposerVIE : VIE<ComposerVIE.Model, ComposerVIE.Intent, VIE.
      * @property requestId The intervention whose result the card shows: the latest sent from here, until
      *   another is asked for.
      * @property sending The latest intervention sent from here, whatever the card shows. Send waits for its
-     *   answer: see [isSending].
+     *   answer: see [isSending], until the composer gives up on it [GiveUpMargin] past the store's deadline.
      */
     data class Controls(
         val kind: VIEObjectKind = VIEObjectKind.Model,
@@ -99,7 +101,7 @@ internal interface ComposerVIE : VIE<ComposerVIE.Model, ComposerVIE.Intent, VIE.
  * @property invalid What the parser rejects in the text the editor had when this was projected, `null` when it parses. The parsed
  *   tree is not kept: the projection is compared at every keystroke, and a large document would be compared in full each time.
  * @property canSend Whether Send is enabled: the text parses, nothing blocks, and no intervention sent from here is awaiting its answer.
- * @property sending Whether the latest intervention sent from here is awaiting its answer.
+ * @property sending Whether the latest intervention sent from here is awaiting its answer: not for longer than [GiveUpMargin] past the store's deadline.
  * @property current The intervention sent from here last.
  * @property history The [MaxRecentInterventions] latest interventions asked of the ViewModel, newest first.
  * @property olderInterventions How many interventions it was asked before those of [history].
@@ -206,12 +208,22 @@ private fun composerProjection(
  * store records it as [InterventionStatus.Pending], and while it records nothing yet: [org.kodein.arch.vie.timemachine.server.store.TimeMachineStore.intervene]
  * only queues the request. It does not once the store no longer holds the ViewModel, since the request is
  * then dropped and its identifier never shows in the state: waiting for it would never end.
+ *
+ * The store may keep a request pending or unrecorded without it ever ending: the core threw on the request,
+ * so it is not recorded, or on its deadline, which leaves it pending, or the writer stopped. The composer
+ * gives up on it then, which clears [id]: see [ComposerVM.giveUpLater].
  */
 private fun isSending(vm: ViewModelRecord?, id: Uuid?): Boolean {
     if (id == null || vm == null) return false
     val intervention = vm.interventions[id] ?: return true
     return intervention.status == InterventionStatus.Pending
 }
+
+/**
+ * How long past the store's deadline the composer stops waiting for its latest request. The store starts the
+ * deadline when its writer applies the request, and settles the request on a later pass, both well within it.
+ */
+private val GiveUpMargin = 1.seconds
 
 private fun blockText(session: SessionRecord?, vm: ViewModelRecord?, block: ComposerBlock?): String? {
     if (block == null || session == null || vm == null) return null
@@ -326,6 +338,19 @@ internal class ComposerVM(
         if (!target.canSend(parse)) return
         val requestId = inspector.store.intervene(sessionId, viewModelId, target.kind, target.type!!, (parse as JsonParse.Valid).element)
         controls { copy(requestId = requestId, sending = requestId) }
+        giveUpLater(requestId)
+    }
+
+    /**
+     * Stops waiting for [sent] once [GiveUpMargin] has passed the store's deadline: by then the store settled
+     * it, unless it never will (see [isSending]). Only if it is still the one awaited: a later request is left
+     * alone. The ViewModel's end cancels this.
+     */
+    private fun giveUpLater(sent: Uuid) {
+        viewModelScope.launch {
+            delay(inspector.store.interventionTimeout + GiveUpMargin)
+            controls { if (sending == sent) copy(sending = null) else this }
+        }
     }
 
     /**

@@ -20,7 +20,7 @@ internal class FixedClock(private val instant: Instant) : Clock {
 /**
  * An [Inspector] over a new store that goes through this scenario's [ScenarioData.events], with the
  * scripted probe as its `execute` and a clock frozen at [ScenarioData.now]. The store applies the
- * events on [scope], so they are in once its writer has run.
+ * events on [scope], so they are in once its writer has run. Its core is [ScenarioData.reduce].
  */
 internal fun ScenarioData.newInspector(
     scope: CoroutineScope,
@@ -29,7 +29,7 @@ internal fun ScenarioData.newInspector(
     retry: () -> Unit = {},
 ): Inspector {
     val probe = FakeProbe(this, scope)
-    val store = TimeMachineStore(scope, Limits(maxRows = maxRows), interventionTimeout = interventionTimeout, execute = probe::execute)
+    val store = TimeMachineStore(scope, Limits(maxRows = maxRows), interventionTimeout = interventionTimeout, reduce = reduce, execute = probe::execute)
     probe.attach(store)
     events.forEach(store::post)
     return Inspector(store, InspectorSelection(), PaneVisibility(), InspectorViewModels(), compute, clock, retry)

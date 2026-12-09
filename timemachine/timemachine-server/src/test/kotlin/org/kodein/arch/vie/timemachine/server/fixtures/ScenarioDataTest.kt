@@ -1,11 +1,17 @@
+@file:OptIn(ExperimentalCoroutinesApi::class)
+
 package org.kodein.arch.vie.timemachine.server.fixtures
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
+import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
 import org.kodein.arch.vie.timemachine.server.view.TimelineEntry
 import org.kodein.arch.vie.timemachine.server.view.timeline
@@ -82,6 +88,17 @@ class ScenarioDataTest {
 
         assertTrue(identifying.isUnknown && !identifying.closed)
         assertTrue(closed.isUnknown && closed.closed)
+    }
+
+    @Test
+    fun `a scenario whose core throws on an event leaves that event out, and its own events in`() = runTest {
+        val store = inspector("main", ScenarioData.of("main").throwingOn { it is TimeMachineEvent.Intervene }).store
+        val request = store.intervene(Demo.session.id, Demo.taskList, VIEObjectKind.Intent, Demo.DeleteTask, Demo.deleteTask(Demo.Milk))
+        runCurrent()
+
+        val interventions = store.state.value.sessions.getValue(Demo.session.id).viewModels.getValue(Demo.taskList).interventions
+        assertTrue(request !in interventions, "the core threw on it, so the store skipped it")
+        assertEquals(4, interventions.size, "the scenario's own interventions are in")
     }
 
     @Test
