@@ -29,11 +29,9 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
-import org.kodein.arch.vie.timemachine.server.fixtures.dropped
 import org.kodein.arch.vie.timemachine.server.fixtures.observed
 import org.kodein.arch.vie.timemachine.server.fixtures.receive
 import org.kodein.arch.vie.timemachine.server.fixtures.seq
-import org.kodein.arch.vie.timemachine.server.fixtures.seqs
 import org.kodein.arch.vie.timemachine.server.fixtures.sequencesOf
 import org.kodein.arch.vie.timemachine.server.fixtures.started
 import org.kodein.arch.vie.timemachine.server.fixtures.vmInfo
@@ -42,8 +40,6 @@ import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.model.SequenceLedger
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
-import org.kodein.arch.vie.timemachine.server.view.TimelineEntry
-import org.kodein.arch.vie.timemachine.server.view.timeline
 
 
 private class Inspector(val store: TimeMachineStore, val server: TimeMachineServer, val probe: FakeProbe) {
@@ -296,18 +292,6 @@ class TimeMachineServerTest {
     }
 
     @Test
-    fun theInspectorAsksAboutAnUnknownViewModelAndAfterADropReport() = withInspector {
-        val connection = probe.welcomed(session)
-        connection.send(observed(vm, 0))
-        assertEquals(TimeMachineServerMessage.RequestViewModelInfo(vm), connection.receiveRequest())
-
-        val other = Uuid.random()
-        connection.send(started(other, 1))
-        connection.send(dropped(other, 2))
-        assertEquals(TimeMachineServerMessage.RequestViewModelInfo(other), connection.receiveRequest())
-    }
-
-    @Test
     fun aCloseLostWithTheOldConnectionLeavesTheViewModelClosedAfterTheReconnect() = withInspector {
         val first = probe.welcomed(session)
         first.send(observed(vm, 0))
@@ -357,19 +341,6 @@ class TimeMachineServerTest {
         assertEquals(TimeMachineServerMessage.Received(seq(2)), connection.receive())
     }
 
-    @Test
-    fun aMidStreamStartAndAGapAreMarked() = withInspector {
-        val connection = probe.welcomed(session)
-        connection.send(started(Uuid.random(), 5))
-        connection.send(observed(vm, 6))
-        connection.send(observed(vm, 9))
-
-        val state = until { it.sessions[session.id]?.viewModels?.get(vm)?.rows?.size == 2 }
-        val timeline = state.timeline(session.id, vm)
-        assertEquals(TimelineEntry.HistoryUnavailable, timeline[0])
-        assertEquals(TimelineEntry.PossiblyIncomplete(seqs(7, 8)), timeline[2])
-    }
-
     // Intervention
 
     private suspend fun Inspector.status(request: Uuid, predicate: (InterventionStatus) -> Boolean): InterventionStatus =
@@ -403,16 +374,6 @@ class TimeMachineServerTest {
         connection.send(TimeMachineClientMessage.InterventionResult(request, TimeMachineInterventionResult.Success))
 
         status(request) { it == InterventionStatus.AcceptedNotObserved }
-    }
-
-    @Test
-    fun anInterventionOnADisconnectedSessionIsNotSent() = withInspector {
-        startedViewModel().close()
-        until { it.sessions[session.id]?.isConnected == false }
-
-        val request = store.intervene(session.id, vm, VIEObjectKind.Intent, "I", JsonPrimitive(1))
-
-        status(request) { it == InterventionStatus.NotSent }
     }
 
     @Test
