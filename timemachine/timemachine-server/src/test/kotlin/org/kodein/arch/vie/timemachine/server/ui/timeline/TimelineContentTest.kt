@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
@@ -253,6 +254,46 @@ class TimelineContentTest {
         contentTest(height = 1200, content = { whole.Rendered { TimelineContent(taskList, it, selectedRow = { null }) } }) {
             assertEquals(38, jsonKeyLines())
             assertEquals(emptyList(), moreLines())
+        }
+    }
+
+    /**
+     * A session whose TaskListVM has one Model row per element of [models], from #0: a Model whose one field
+     * `n` is that element, or, for `null`, one that came without its JSON.
+     */
+    private fun modelsOf(vararg models: Int?) = ScenarioData(
+        "models",
+        Demo.Builder(Demo.connection).apply {
+            hello(Demo.session, Demo.at(0))
+            models.forEachIndexed { index, n ->
+                observed(Demo.taskList, index.toLong(), Demo.at(100L + index), VIEObjectKind.Model, Demo.TaskListModel, n?.let { buildJsonObject { put("n", JsonPrimitive(it)) } })
+            }
+        }.events,
+    )
+
+    /** The row of the observation at [sequence], with what its chips and its texts say. */
+    private fun DesktopComposeUiTest.row(sequence: Long) = onNode(hasClickAction() and hasText("#$sequence"))
+
+    @Test
+    fun `a Model equal to the one before it says so in its row, and one that was not compared does not`() {
+        // #1 equals #0. #2 came without its JSON, so neither it nor #3, which follows it, was compared. #4 differs from #3.
+        val vie = mock(timeline(taskList, modelsOf(1, 1, null, 1, 2)))
+        contentTest(content = { vie.Rendered { TimelineContent(taskList, it, selectedRow = { null }) } }) {
+            row(0).assert(hasText("initial"))
+            row(1).assert(hasText("unchanged"))
+            for (sequence in listOf(0L, 2L, 3L, 4L)) row(sequence).assert(!hasText("unchanged"))
+        }
+    }
+
+    @Test
+    fun `a search keeps the mark of a Model equal to the one before it, which is not the row above it`() {
+        // The search hides #2, which came without its JSON, and #4: #3 is then under #1, which it equals, but the Model before it is still #2.
+        val controls = TimelineVIE.Controls(filter = TimelineFilter(query = "\"n\":1"))
+        val vie = mock(timeline(taskList, modelsOf(1, 1, null, 1, 2), controls))
+        contentTest(content = { vie.Rendered { TimelineContent(taskList, it, selectedRow = { null }) } }) {
+            assertEquals(listOf(0L, 1L, 3L), wholeRows().map { it.value })
+            row(1).assert(hasText("unchanged"))
+            for (sequence in listOf(0L, 3L)) row(sequence).assert(!hasText("unchanged"))
         }
     }
 

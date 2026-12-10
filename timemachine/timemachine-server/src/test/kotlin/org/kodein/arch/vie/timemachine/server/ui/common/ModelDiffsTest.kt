@@ -50,6 +50,26 @@ class ModelDiffsTest {
     }
 
     @Test
+    fun `a Model equal to the one before it is unchanged, and one that differs is not`() {
+        val state = connected().after(model(0, 1), model(1, 1), model(2, 2)).state
+        val same = modelDiff(state.record(), seq(1))
+        assertEquals(ModelDiff(seq(0), emptyList()), same)
+        assertEquals(true, same?.unchanged)
+        assertEquals(false, modelDiff(state.record(), seq(2))?.unchanged)
+    }
+
+    @Test
+    fun `a Model is not compared with one that came without its JSON, whichever of the two it is, and is not unchanged`() {
+        val withoutJson = receive(c1, observed(vm, 1, VIEObjectKind.Model))
+        val state = connected().after(model(0, 1), withoutJson, model(2, 1)).state
+        for ((sequence, previous) in listOf(1L to 0L, 2L to 1L)) {
+            val diff = modelDiff(state.record(), seq(sequence))
+            assertEquals(ModelDiff(seq(previous), emptyList(), compared = false), diff, "the diff of #$sequence")
+            assertEquals(false, diff?.unchanged, "#$sequence lists no difference, yet nothing says it equals #$previous")
+        }
+    }
+
+    @Test
     fun `the pinned Model's diff is the current Model's, even when its row was never placed for being too heavy`() {
         val state = connected(Limits(maxChars = 50)).after(model(0, 0), model(1, 1, length = 100)).state
         assertNull(state.record().row(seq(1)))

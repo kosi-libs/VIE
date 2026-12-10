@@ -695,6 +695,8 @@ private fun ObservationRow(
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 val diff = item.diff
                 if (observation.kind == VIEObjectKind.Model && diff == null) Chip("initial", ChipTone.Neutral)
+                // A Model equal to the one before it has no difference to list: unmarked, its row would read as a row shown twice.
+                if (diff?.unchanged == true) Chip("unchanged", ChipTone.Neutral)
                 if (diff != null && query.isEmpty()) diff.ops.take(MaxDiffOps).forEach { DiffText(it) }
                 if (diff == null || query.isNotEmpty()) {
                     Text(

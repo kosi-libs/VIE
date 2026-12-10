@@ -74,14 +74,29 @@ fun JsonElement.nearestNodePath(path: JsonPath): JsonPath {
     return walked
 }
 
-/** What a Model row shows as `Δ`: the differences from the Model observed [previous]. */
-internal data class ModelDiff(val previous: TimeMachineSequence, val ops: List<DiffOp>)
+/**
+ * What a Model row shows as `Δ`: the differences from the Model observed [previous]. [compared] is
+ * `false` when either of the two came without its JSON: [ops] is then empty for want of two documents
+ * to compare, which says nothing of the two Models.
+ */
+internal data class ModelDiff(val previous: TimeMachineSequence, val ops: List<DiffOp>, val compared: Boolean = true) {
+
+    /**
+     * The two Models were compared and are equal. With nothing lost between them, an `update {}` gave the
+     * ViewModel the Model it already had: the probe reports it, as it reports every Model, while the view
+     * never sees it, since the ViewModel's model flow conflates. [previous] is only the Model before this
+     * one among the rows retained, though: where observations were dropped or are missing between the
+     * two, a Model that differed may lie there.
+     */
+    val unchanged: Boolean get() = compared && ops.isEmpty()
+}
 
 /**
  * The differences of the Model observed at [sequence] in [vm] from the Model observed before it, among
  * the rows [vm] retains: `null` when there is none, because none was observed or it was evicted. It has
- * no op when either of the two came without its JSON. The Model at [sequence] is its row, or
- * [ViewModelRecord.currentModel] when that one was never placed for being too heavy.
+ * no op, and was not [compared][ModelDiff.compared], when either of the two came without its JSON. The
+ * Model at [sequence] is its row, or [ViewModelRecord.currentModel] when that one was never placed for
+ * being too heavy.
  */
 internal fun modelDiff(vm: ViewModelRecord, sequence: TimeMachineSequence): ModelDiff? =
     vm.previousModel(sequence)?.let { diffFrom(vm, it, sequence) }
@@ -89,7 +104,8 @@ internal fun modelDiff(vm: ViewModelRecord, sequence: TimeMachineSequence): Mode
 private fun diffFrom(vm: ViewModelRecord, previous: Row, sequence: TimeMachineSequence): ModelDiff {
     val old = previous.observation?.asJson
     val new = (vm.row(sequence)?.observation ?: vm.currentModel?.takeIf { it.sequence == sequence }?.value)?.asJson
-    return ModelDiff(previous.sequence, if (old != null && new != null) diffJson(old, new) else emptyList())
+    return if (old != null && new != null) ModelDiff(previous.sequence, diffJson(old, new))
+    else ModelDiff(previous.sequence, emptyList(), compared = false)
 }
 
 private val Row.observation get() = (message as? TimeMachineClientMessage.Observed)?.observation
