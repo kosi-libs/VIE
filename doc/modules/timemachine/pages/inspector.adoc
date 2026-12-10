@@ -21,6 +21,18 @@ The inspector keeps everything it hears in memory: closing it forgets every sess
 Compose's `package…` tasks, such as `packageDmg`, build an installer.
 
 
+[#timeline]
+== Reading a timeline
+
+A ViewModel's timeline lists the Models, Intents and Signals its probe reported.
+The row of a Model shows what changed from the Model before it.
+Two Models are compared by their JSON: when either came without it, the row shows the Model's `toString()` instead.
+
+A row marked `unchanged` is a Model equal to the one before it.
+The probe reports every Model an `update { }` applies, equal ones included, while the view never receives that one: `modelFlow` is a `StateFlow`, which drops a value equal to the one it holds.
+It most often means that two `update { }` calls wrote the same change, such as the collector of a repository's flow and a write by hand after the call that changed the repository.
+
+
 [#intervening]
 == Intervening
 
