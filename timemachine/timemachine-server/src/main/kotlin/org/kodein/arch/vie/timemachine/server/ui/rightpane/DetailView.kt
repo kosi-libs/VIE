@@ -96,7 +96,7 @@ private fun DetailContent(
         contentPadding = PaddingValues(start = InspectorDimens.paneHorizontalPadding, end = InspectorDimens.paneHorizontalPadding, top = 12.dp, bottom = 16.dp),
     ) { rawSwitch ->
         item(key = "header", contentType = "header") { DetailHeader(observation, sequence, projection, post) }
-        projection.diff?.let { diff -> item(key = "changes", contentType = "changes") { DetailChanges(diff, Modifier.padding(top = SectionGap)) } }
+        projection.diff?.let { diff -> item(key = "changes", contentType = "changes") { DetailChanges(diff, hasJson = json != null, Modifier.padding(top = SectionGap)) } }
         item(key = "toString", contentType = "toString") {
             Column(Modifier.padding(top = SectionGap), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 SectionLabel("TOSTRING")
@@ -166,9 +166,12 @@ private fun DetailHeader(observation: VIEObservation, sequence: TimeMachineSeque
     }
 }
 
-/** What differs from the Model observed before. */
+/**
+ * What differs from the Model observed before. Two Models are compared by their JSON: [hasJson] is whether
+ * the selected one came with its own, which tells, when the two were not compared, which of them had none.
+ */
 @Composable
-private fun DetailChanges(diff: ModelDiff, modifier: Modifier = Modifier) {
+private fun DetailChanges(diff: ModelDiff, hasJson: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         SectionLabel("CHANGES VS #${diff.previous}")
@@ -176,7 +179,14 @@ private fun DetailChanges(diff: ModelDiff, modifier: Modifier = Modifier) {
             Modifier.fillMaxWidth().background(scheme.surfaceContainer, RoundedCornerShape(8.dp))
                 .border(1.dp, scheme.outlineVariant, RoundedCornerShape(8.dp)).padding(vertical = 6.dp),
         ) {
-            if (diff.ops.isEmpty()) Text("No differences.", style = InspectorTheme.text.body, color = scheme.outline, modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp))
+            // No difference listed is not no difference: only two Models that were compared can be said equal.
+            val note = when {
+                diff.unchanged -> "No differences."
+                diff.compared -> null
+                hasJson -> "Not compared — the app sent #${diff.previous} without its JSON."
+                else -> "Not compared — the app sent this Model without its JSON."
+            }
+            if (note != null) Text(note, style = InspectorTheme.text.body, color = scheme.outline, modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp))
             diff.ops.take(MaxDetailDiffOps).forEach { Box(Modifier.padding(horizontal = 10.dp, vertical = 3.dp)) { DiffText(it) } }
             val more = diff.ops.size - MaxDetailDiffOps
             if (more > 0) {

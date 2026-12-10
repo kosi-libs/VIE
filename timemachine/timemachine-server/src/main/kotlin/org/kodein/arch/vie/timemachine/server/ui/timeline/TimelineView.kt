@@ -697,8 +697,9 @@ private fun ObservationRow(
                 if (observation.kind == VIEObjectKind.Model && diff == null) Chip("initial", ChipTone.Neutral)
                 // A Model equal to the one before it has no difference to list: unmarked, its row would read as a row shown twice.
                 if (diff?.unchanged == true) Chip("unchanged", ChipTone.Neutral)
-                if (diff != null && query.isEmpty()) diff.ops.take(MaxDiffOps).forEach { DiffText(it) }
-                if (diff == null || query.isNotEmpty()) {
+                // Two Models that were not compared have no difference to list either, and nothing says they are equal: the row then says what the Model is.
+                if (diff != null && diff.compared && query.isEmpty()) diff.ops.take(MaxDiffOps).forEach { DiffText(it) }
+                else {
                     Text(
                         highlight(item.snippet ?: observation.asString, query, scheme.onPrimaryContainer, scheme.primaryContainer),
                         style = InspectorTheme.text.codeRow, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),

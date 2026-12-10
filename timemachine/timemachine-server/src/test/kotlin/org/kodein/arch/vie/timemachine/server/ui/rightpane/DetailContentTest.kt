@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import kotlin.test.Test
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -84,6 +85,46 @@ class DetailContentTest {
             onNodeWithText("Edit & intervene").performClick()
 
             assertEquals(listOf<DetailVIE.Intent>(DetailVIE.Intent.EditAndIntervene), vie.pendingIntents())
+        }
+    }
+
+    /**
+     * The Detail of row [sequence] of a TaskListVM whose Model rows, from #1, are [models]: a Model whose one
+     * field `n` is that element, or, for `null`, one that came without its JSON.
+     */
+    private fun detailOf(sequence: Long, vararg models: Int?): MockVIE<DetailVIE.Model, DetailVIE.Intent, NoSignal> {
+        val b = Demo.Builder(Demo.connection)
+        b.hello(Demo.session, Demo.at(0))
+        b.started(Demo.taskListInfo, 0, Demo.at(10))
+        models.forEachIndexed { index, n ->
+            b.observed(Demo.taskList, index + 1L, Demo.at(20L + index), VIEObjectKind.Model, Demo.TaskListModel, json = n?.let { buildJsonObject { put("n", JsonPrimitive(it)) } })
+        }
+        val selection = Selection(scope = taskListScope, row = TimeMachineSequence(sequence))
+        return MockVIE(DetailVIE.Model(projection = detailProjection(SampleWorld.state(b.events), selection, raw = false, ModelDiffs())))
+    }
+
+    @Test
+    fun `a Model equal to the one before it says that it has no differences`() {
+        val vie = detailOf(2, 1, 1)
+        contentTest(width = 420, height = 900, content = { vie.Rendered { DetailPaneContent(it) } }) {
+            assertTrue(shown("CHANGES VS #1"))
+            assertTrue(shown("No differences."))
+        }
+    }
+
+    @Test
+    fun `a Model that was not compared says which of the two came without its JSON, not that they do not differ`() {
+        val withoutJson = detailOf(2, 1, null, 1)
+        contentTest(width = 420, height = 900, content = { withoutJson.Rendered { DetailPaneContent(it) } }) {
+            assertTrue(shown("CHANGES VS #1"))
+            assertTrue(shown("Not compared — the app sent this Model without its JSON."))
+            assertFalse(shown("No differences."))
+        }
+        val afterIt = detailOf(3, 1, null, 1)
+        contentTest(width = 420, height = 900, content = { afterIt.Rendered { DetailPaneContent(it) } }) {
+            assertTrue(shown("CHANGES VS #2"))
+            assertTrue(shown("Not compared — the app sent #2 without its JSON."))
+            assertFalse(shown("No differences."))
         }
     }
 

@@ -257,16 +257,21 @@ class TimelineContentTest {
         }
     }
 
+    /** The `toString` of a Model that came without its JSON: not "Model", which its row's badge says too. */
+    private val opaqueModel = "Model(opaque)"
+
     /**
      * A session whose TaskListVM has one Model row per element of [models], from #0: a Model whose one field
-     * `n` is that element, or, for `null`, one that came without its JSON.
+     * `n` is that element, or, for `null`, one that came without its JSON, and prints as [opaqueModel].
      */
     private fun modelsOf(vararg models: Int?) = ScenarioData(
         "models",
         Demo.Builder(Demo.connection).apply {
             hello(Demo.session, Demo.at(0))
             models.forEachIndexed { index, n ->
-                observed(Demo.taskList, index.toLong(), Demo.at(100L + index), VIEObjectKind.Model, Demo.TaskListModel, n?.let { buildJsonObject { put("n", JsonPrimitive(it)) } })
+                val at = Demo.at(100L + index)
+                if (n == null) observed(Demo.taskList, index.toLong(), at, VIEObjectKind.Model, Demo.TaskListModel, json = null, asString = opaqueModel)
+                else observed(Demo.taskList, index.toLong(), at, VIEObjectKind.Model, Demo.TaskListModel, buildJsonObject { put("n", JsonPrimitive(n)) })
             }
         }.events,
     )
@@ -282,6 +287,20 @@ class TimelineContentTest {
             row(0).assert(hasText("initial"))
             row(1).assert(hasText("unchanged"))
             for (sequence in listOf(0L, 2L, 3L, 4L)) row(sequence).assert(!hasText("unchanged"))
+        }
+    }
+
+    @Test
+    fun `a Model that was not compared shows its toString in its row, as the first Model does`() {
+        // #2 came without its JSON, so neither it nor #3 was compared: their rows have no difference to list.
+        val vie = mock(timeline(taskList, modelsOf(1, 1, null, 1, 2)))
+        contentTest(content = { vie.Rendered { TimelineContent(taskList, it, selectedRow = { null }) } }) {
+            row(0).assert(hasText("Model{\"n\":1}"))
+            row(2).assert(hasText(opaqueModel))
+            row(3).assert(hasText("Model{\"n\":1}"))
+            // The row of a Model that was compared lists its differences, or says it has none: not its toString.
+            row(1).assert(!hasText("Model{\"n\":1}"))
+            row(4).assert(!hasText("Model{\"n\":2}"))
         }
     }
 
