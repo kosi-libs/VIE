@@ -21,9 +21,9 @@ import androidx.compose.ui.unit.dp
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.ui.common.LocalCompact
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorPane
-import org.kodein.arch.vie.timemachine.server.ui.core.LocalInspector
-import org.kodein.arch.vie.timemachine.server.ui.core.LocalInspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane
+import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.HorizontalRule
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.IconAction
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph

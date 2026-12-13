@@ -31,7 +31,7 @@ import org.kodein.arch.vie.timemachine.server.ui.common.DiffKind
 import org.kodein.arch.vie.timemachine.server.ui.common.DiffOp
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiff
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
-import org.kodein.arch.vie.timemachine.server.ui.core.Selection
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 
 
 /** The Detail tab's content on a model: what it shows of the selected row, and what its buttons post. */

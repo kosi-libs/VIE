@@ -14,9 +14,9 @@ import org.kodein.arch.vie.timemachine.server.fixtures.ScenarioData
 import org.kodein.arch.vie.timemachine.server.fixtures.demoSession
 import org.kodein.arch.vie.timemachine.server.fixtures.inspector
 import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
-import org.kodein.arch.vie.timemachine.server.ui.core.ViewModelStatus
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ViewModelStatus
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

@@ -24,10 +24,10 @@ import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
 import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.ui.common.DiffKind
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
-import org.kodein.arch.vie.timemachine.server.ui.core.RightTab
-import org.kodein.arch.vie.timemachine.server.ui.core.Selection
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 import org.kodein.arch.vie.timemachine.server.view.SessionTimelineEntry
 import kotlin.test.Test
 import kotlin.test.assertEquals

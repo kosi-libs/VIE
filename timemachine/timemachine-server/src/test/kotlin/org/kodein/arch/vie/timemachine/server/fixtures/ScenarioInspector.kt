@@ -6,10 +6,10 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import org.kodein.arch.vie.timemachine.server.model.Limits
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorSelection
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewModels
-import org.kodein.arch.vie.timemachine.server.ui.core.PaneVisibility
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorSelection
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewModels
+import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneVisibility
 
 
 /** A clock frozen on [instant]: every scenario times its events relative to it. */

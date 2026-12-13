@@ -29,9 +29,9 @@ import org.kodein.arch.vie.VIEViewScope
 import org.kodein.arch.vie.timemachine.server.ui.common.LocalCompact
 import org.kodein.arch.vie.timemachine.server.ui.common.formatTime
 import org.kodein.arch.vie.timemachine.server.ui.common.pretty
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorPane
-import org.kodein.arch.vie.timemachine.server.ui.core.LocalInspector
-import org.kodein.arch.vie.timemachine.server.ui.core.LocalInspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane
+import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.ButtonVariant
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.CopyAction
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.EmptyState

@@ -2,8 +2,8 @@ package org.kodein.arch.vie.timemachine.server.ui.sessions
 
 import org.kodein.arch.vie.timemachine.server.ui.common.splitSerialName
 import org.kodein.arch.vie.timemachine.server.ui.common.viewModelName
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
-import org.kodein.arch.vie.timemachine.server.ui.core.ViewModelStatus
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ViewModelStatus
 
 
 /** How a rail tile says whether its session is there: a filled dot, a hollow ring, or nothing. */

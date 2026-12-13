@@ -14,8 +14,8 @@ import org.kodein.arch.vie.timemachine.server.fixtures.Demo
 import org.kodein.arch.vie.timemachine.server.fixtures.ScenarioData
 import org.kodein.arch.vie.timemachine.server.fixtures.inspector
 import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import kotlin.test.Test
 import kotlin.uuid.Uuid
 import kotlin.test.assertEquals

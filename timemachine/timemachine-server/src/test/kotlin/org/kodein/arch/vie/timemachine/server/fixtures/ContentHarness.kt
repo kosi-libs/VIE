@@ -12,8 +12,8 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import org.kodein.arch.vie.VIE
 import org.kodein.arch.vie.VIEViewScope
 import org.kodein.arch.vie.test.MockVIE
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState
-import org.kodein.arch.vie.timemachine.server.ui.core.LocalInspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme
 
 

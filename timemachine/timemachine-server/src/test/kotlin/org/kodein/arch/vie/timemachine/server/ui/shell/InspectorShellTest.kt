@@ -22,9 +22,9 @@ import org.kodein.arch.vie.timemachine.server.fixtures.paneTest
 import org.kodein.arch.vie.timemachine.server.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
 import org.kodein.arch.vie.timemachine.server.fixtures.until
-import org.kodein.arch.vie.timemachine.server.ui.core.RightTab
-import org.kodein.arch.vie.timemachine.server.ui.core.holds
-import org.kodein.arch.vie.timemachine.server.ui.core.viewModel
+import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
+import org.kodein.arch.vie.timemachine.server.ui.inspector.holds
+import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModel
 import org.kodein.arch.vie.timemachine.server.ui.sessions.sessionsPane
 import org.kodein.arch.vie.timemachine.server.ui.timeline.timelinePane
 

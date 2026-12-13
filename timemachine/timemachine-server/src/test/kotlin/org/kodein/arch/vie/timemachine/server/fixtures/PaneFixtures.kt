@@ -10,8 +10,8 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.model.Limits
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 
 /** A clock over the test scheduler's virtual time, starting at [base]. */
 @OptIn(ExperimentalCoroutinesApi::class)

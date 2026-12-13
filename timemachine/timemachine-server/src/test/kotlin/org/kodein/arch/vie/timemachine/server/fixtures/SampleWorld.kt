@@ -18,7 +18,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.Demo.Builder
 import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.model.Limits
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 
 
 /**

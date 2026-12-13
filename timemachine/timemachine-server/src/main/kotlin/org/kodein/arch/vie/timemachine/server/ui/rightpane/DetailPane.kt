@@ -17,13 +17,13 @@ import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiff
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.common.interventionNumber
 import org.kodein.arch.vie.timemachine.server.ui.common.pretty
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.Pane
-import org.kodein.arch.vie.timemachine.server.ui.core.PaneViewModel
-import org.kodein.arch.vie.timemachine.server.ui.core.RightTab
-import org.kodein.arch.vie.timemachine.server.ui.core.Selection
-import org.kodein.arch.vie.timemachine.server.ui.core.current
-import org.kodein.arch.vie.timemachine.server.ui.core.whileShown
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
+import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneViewModel
+import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
+import org.kodein.arch.vie.timemachine.server.ui.inspector.current
+import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
 import kotlin.uuid.Uuid
 
 

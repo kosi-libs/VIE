@@ -17,9 +17,9 @@ import org.kodein.arch.vie.timemachine.server.fixtures.state
 import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
 import org.kodein.arch.vie.timemachine.server.ui.common.DiffKind
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.RightTab
-import org.kodein.arch.vie.timemachine.server.ui.core.Selection
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 import org.kodein.arch.vie.timemachine.server.ui.timeline.FollowState
 import org.kodein.arch.vie.timemachine.server.ui.timeline.TimelineFilter
 import org.kodein.arch.vie.timemachine.server.ui.timeline.TimelineProjector

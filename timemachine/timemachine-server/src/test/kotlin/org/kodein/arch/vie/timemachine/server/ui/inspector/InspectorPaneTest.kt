@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.core
+package org.kodein.arch.vie.timemachine.server.ui.inspector
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue

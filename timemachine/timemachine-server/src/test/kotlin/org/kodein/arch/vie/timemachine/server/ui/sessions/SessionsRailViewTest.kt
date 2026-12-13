@@ -19,7 +19,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.press
 import org.kodein.arch.vie.timemachine.server.fixtures.state
 import org.kodein.arch.vie.timemachine.server.fixtures.tabTo
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 
 
 /** The compact layout's rail on a model, driven by the keyboard: what [RailTest] reads from its items, as it is composed. */

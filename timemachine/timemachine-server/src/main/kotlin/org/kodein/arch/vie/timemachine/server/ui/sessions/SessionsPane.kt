@@ -17,14 +17,14 @@ import org.kodein.arch.vie.timemachine.server.model.SessionRecord
 import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
 import org.kodein.arch.vie.timemachine.server.ui.common.shortSessionId
 import org.kodein.arch.vie.timemachine.server.ui.common.shortViewModelId
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
-import org.kodein.arch.vie.timemachine.server.ui.core.Pane
-import org.kodein.arch.vie.timemachine.server.ui.core.PaneViewModel
-import org.kodein.arch.vie.timemachine.server.ui.core.ViewModelStatus
-import org.kodein.arch.vie.timemachine.server.ui.core.current
-import org.kodein.arch.vie.timemachine.server.ui.core.viewModelStatus
-import org.kodein.arch.vie.timemachine.server.ui.core.whileShown
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
+import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneViewModel
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ViewModelStatus
+import org.kodein.arch.vie.timemachine.server.ui.inspector.current
+import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModelStatus
+import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 

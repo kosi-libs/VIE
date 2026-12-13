@@ -4,10 +4,10 @@ import org.kodein.arch.vie.VIE
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.Pane
-import org.kodein.arch.vie.timemachine.server.ui.core.PaneViewModel
-import org.kodein.arch.vie.timemachine.server.ui.core.whileShown
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
+import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneViewModel
+import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
 
 
 internal interface StatusBarVIE : VIE<StatusBarVIE.Model, VIE.NoIntent, VIE.NoSignal> {

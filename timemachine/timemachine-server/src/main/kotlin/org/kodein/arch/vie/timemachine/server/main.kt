@@ -14,11 +14,11 @@ import kotlinx.coroutines.launch
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
 import org.kodein.arch.vie.timemachine.server.transport.TimeMachineConnections
 import org.kodein.arch.vie.timemachine.server.transport.TimeMachineServer
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorSelection
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewModels
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState
-import org.kodein.arch.vie.timemachine.server.ui.core.PaneVisibility
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorSelection
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewModels
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneVisibility
 import org.kodein.arch.vie.timemachine.server.ui.theme.AppIconPainter
 import kotlin.time.Clock
 

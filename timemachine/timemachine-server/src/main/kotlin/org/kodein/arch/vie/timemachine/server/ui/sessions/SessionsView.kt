@@ -36,11 +36,11 @@ import org.kodein.arch.vie.timemachine.server.ui.common.ScrollbarBox
 import org.kodein.arch.vie.timemachine.server.ui.common.action
 import org.kodein.arch.vie.timemachine.server.ui.common.clock
 import org.kodein.arch.vie.timemachine.server.ui.common.viewModelName
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorPane
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
-import org.kodein.arch.vie.timemachine.server.ui.core.LocalInspector
-import org.kodein.arch.vie.timemachine.server.ui.core.LocalInspectorViewState
-import org.kodein.arch.vie.timemachine.server.ui.core.ViewModelStatus
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ViewModelStatus
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.ButtonVariant
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.IconAction
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.InspectorButton

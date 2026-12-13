@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.core
+package org.kodein.arch.vie.timemachine.server.ui.inspector
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -14,11 +14,11 @@ import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiff
 import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.common.nearestNodePath
 import org.kodein.arch.vie.timemachine.server.ui.common.pretty
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
-import org.kodein.arch.vie.timemachine.server.ui.core.Pane
-import org.kodein.arch.vie.timemachine.server.ui.core.PaneViewModel
-import org.kodein.arch.vie.timemachine.server.ui.core.whileShown
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
+import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneViewModel
+import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 

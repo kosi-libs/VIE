@@ -16,7 +16,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.Demo
 import org.kodein.arch.vie.timemachine.server.fixtures.countingRecompositions
 import org.kodein.arch.vie.timemachine.server.fixtures.paneTest
 import org.kodein.arch.vie.timemachine.server.fixtures.until
-import org.kodein.arch.vie.timemachine.server.ui.core.viewModel
+import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModel
 
 
 /**

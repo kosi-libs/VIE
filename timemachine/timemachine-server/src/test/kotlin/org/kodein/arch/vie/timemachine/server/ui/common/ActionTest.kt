@@ -39,7 +39,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.assertActivatedByEnterAnd
 import org.kodein.arch.vie.timemachine.server.fixtures.assertLightened
 import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.tabTo
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.LatchedInteractionSource
 import org.kodein.arch.vie.timemachine.server.ui.theme.DarkInspectorColors
 import org.kodein.arch.vie.timemachine.server.ui.theme.LightInspectorColors

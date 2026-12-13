@@ -36,7 +36,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.assertDarkened
 import org.kodein.arch.vie.timemachine.server.fixtures.assertLightened
 import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.tabTo
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.theme.LightInspectorScheme
 
 

@@ -19,7 +19,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.Demo
 import org.kodein.arch.vie.timemachine.server.fixtures.paneTest
 import org.kodein.arch.vie.timemachine.server.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.fixtures.until
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 
 
 /**

@@ -39,7 +39,7 @@ import org.kodein.arch.vie.timemachine.server.ui.common.clock
 import org.kodein.arch.vie.timemachine.server.ui.common.style
 import org.kodein.arch.vie.timemachine.server.ui.common.type
 import org.kodein.arch.vie.timemachine.server.ui.common.viewModelName
-import org.kodein.arch.vie.timemachine.server.ui.core.ViewModelStatus
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ViewModelStatus
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.Chip
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.ChipDot
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.ChipSize

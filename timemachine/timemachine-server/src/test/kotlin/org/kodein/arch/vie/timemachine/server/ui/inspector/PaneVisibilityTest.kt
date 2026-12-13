@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.core
+package org.kodein.arch.vie.timemachine.server.ui.inspector
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

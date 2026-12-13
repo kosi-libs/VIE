@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.core
+package org.kodein.arch.vie.timemachine.server.ui.inspector
 
 import androidx.lifecycle.viewModelScope
 import kotlin.test.Test

@@ -2,7 +2,7 @@ package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorDimens
 
 

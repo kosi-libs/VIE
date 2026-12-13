@@ -20,10 +20,10 @@ import org.kodein.arch.vie.timemachine.server.fixtures.ScenarioData
 import org.kodein.arch.vie.timemachine.server.fixtures.inspectorTest
 import org.kodein.arch.vie.timemachine.server.fixtures.until
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorSelection
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState
-import org.kodein.arch.vie.timemachine.server.ui.core.RightTab
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorSelection
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.HideRightPaneDescription
 import org.kodein.arch.vie.timemachine.server.ui.sessions.CollapseSessionDescription
 import org.kodein.arch.vie.timemachine.server.ui.sessions.ExpandSessionDescription

@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.core
+package org.kodein.arch.vie.timemachine.server.ui.inspector
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider

@@ -39,10 +39,10 @@ import org.kodein.arch.vie.timemachine.server.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.fixtures.until
 import org.kodein.arch.vie.timemachine.server.fixtures.windowTest
 import org.kodein.arch.vie.timemachine.server.ui.common.clock
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorScope
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState
-import org.kodein.arch.vie.timemachine.server.ui.core.viewModel
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModel
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.HideRightPaneDescription
 import org.kodein.arch.vie.timemachine.server.ui.sessions.RailMenuDescription
 import org.kodein.arch.vie.timemachine.server.ui.sessions.sessionsPane

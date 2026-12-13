@@ -13,7 +13,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.inspector
 import org.kodein.arch.vie.timemachine.server.fixtures.newInspector
 import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
-import org.kodein.arch.vie.timemachine.server.ui.core.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

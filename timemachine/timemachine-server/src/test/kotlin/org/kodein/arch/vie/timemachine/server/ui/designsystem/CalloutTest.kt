@@ -21,7 +21,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
-import org.kodein.arch.vie.timemachine.server.ui.core.InspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.theme.DarkInspectorColors
 import org.kodein.arch.vie.timemachine.server.ui.theme.DarkInspectorScheme
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
