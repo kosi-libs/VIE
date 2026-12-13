@@ -21,7 +21,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 
-class RightPaneVMTest {
+class RightPanePaneTest {
 
     private fun rightPane(
         id: String = "main",
