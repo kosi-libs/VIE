@@ -1,8 +1,9 @@
-package org.kodein.arch.vie.timemachine.server.ui.designsystem
+package org.kodein.arch.vie.timemachine.server.ui.designsystem.gallery
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.IconAction
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 
 

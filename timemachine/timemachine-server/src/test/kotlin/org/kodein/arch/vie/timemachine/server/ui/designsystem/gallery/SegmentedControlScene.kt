@@ -1,9 +1,11 @@
-package org.kodein.arch.vie.timemachine.server.ui.designsystem
+package org.kodein.arch.vie.timemachine.server.ui.designsystem.gallery
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.SegmentedControl
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.SegmentedControlSize
 
 
 private val TreeOrRaw = listOf(false, true)

@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.designsystem
+package org.kodein.arch.vie.timemachine.server.ui.designsystem.gallery
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.size
@@ -8,6 +8,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.Banner
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.Callout
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.CalloutTone
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.LinkAction
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme
 

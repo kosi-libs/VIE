@@ -1,6 +1,9 @@
-package org.kodein.arch.vie.timemachine.server.ui.designsystem
+package org.kodein.arch.vie.timemachine.server.ui.designsystem.gallery
 
 import androidx.compose.ui.unit.dp
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.ButtonSize
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.ButtonVariant
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.InspectorButton
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 
 

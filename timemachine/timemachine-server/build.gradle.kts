@@ -87,7 +87,7 @@ tasks.register<JavaExec>("exportGalleryRenders") {
     description = "Renders the design system's gallery, in both themes, to build/gallery-render/."
     val out = layout.buildDirectory.dir("gallery-render")
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass = "org.kodein.arch.vie.timemachine.server.ui.designsystem.GalleryRenderExporterKt"
+    mainClass = "org.kodein.arch.vie.timemachine.server.ui.designsystem.gallery.GalleryRenderExporterKt"
     args(out.get().asFile.absolutePath)
     outputs.dir(out)
 }

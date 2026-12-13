@@ -1,8 +1,10 @@
-package org.kodein.arch.vie.timemachine.server.ui.designsystem
+package org.kodein.arch.vie.timemachine.server.ui.designsystem.gallery
 
 import androidx.compose.ui.unit.dp
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.server.ui.common.style
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.ChipTone
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.ToggleChip
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 
 
