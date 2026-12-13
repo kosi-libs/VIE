@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 
 
 /** What a section label is: on one line, cut with an ellipsis when it has not the room, and aligned as it is told. Sizes are in px: the harness's density is 1. */

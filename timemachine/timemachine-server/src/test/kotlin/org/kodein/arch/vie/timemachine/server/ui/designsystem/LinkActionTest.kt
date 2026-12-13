@@ -11,9 +11,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.kodein.arch.vie.timemachine.server.fixtures.assertActivatedByEnterAndSpace
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
-import org.kodein.arch.vie.timemachine.server.fixtures.tabTo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.assertActivatedByEnterAndSpace
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.tabTo
 
 
 /** What a text link is: at least as high as a link's least height whatever its line, and, disabled, a link that takes no click. Sizes are in px: the harness's density is 1. */

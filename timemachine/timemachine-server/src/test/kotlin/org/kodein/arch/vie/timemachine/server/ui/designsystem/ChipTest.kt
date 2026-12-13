@@ -15,7 +15,7 @@ import androidx.compose.ui.test.performClick
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 
 
 /** What a chip is: centred in its height and width, as high as its size, and a button only when given a click. Sizes are in px: the harness's density is 1. */

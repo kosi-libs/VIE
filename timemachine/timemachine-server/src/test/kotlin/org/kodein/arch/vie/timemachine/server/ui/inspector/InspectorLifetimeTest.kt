@@ -10,11 +10,11 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.kodein.arch.vie.test.runVMTest
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
-import org.kodein.arch.vie.timemachine.server.fixtures.Demo
-import org.kodein.arch.vie.timemachine.server.fixtures.SampleWorld
-import org.kodein.arch.vie.timemachine.server.fixtures.demoSession
-import org.kodein.arch.vie.timemachine.server.fixtures.inspector
-import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.SampleWorld
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.demoSession
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.inspector
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.taskListScope
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.composerPane
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.currentModelPane
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsVM

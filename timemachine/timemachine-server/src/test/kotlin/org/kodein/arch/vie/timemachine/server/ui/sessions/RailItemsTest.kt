@@ -3,9 +3,9 @@ package org.kodein.arch.vie.timemachine.server.ui.sessions
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.kodein.arch.vie.timemachine.server.fixtures.Demo
-import org.kodein.arch.vie.timemachine.server.fixtures.SampleWorld
-import org.kodein.arch.vie.timemachine.server.fixtures.WorldOptions
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.SampleWorld
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.WorldOptions
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 
 

@@ -1,7 +1,7 @@
 package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import org.kodein.arch.vie.test.runVMTest
-import org.kodein.arch.vie.timemachine.server.fixtures.inspector
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.inspector
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import kotlin.test.Test
 import kotlin.test.assertEquals

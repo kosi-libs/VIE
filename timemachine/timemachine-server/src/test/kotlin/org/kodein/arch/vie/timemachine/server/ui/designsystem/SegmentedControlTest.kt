@@ -15,7 +15,7 @@ import androidx.compose.ui.test.performClick
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 
 
 /** What a segmented control is: a radio group, whose unavailable option is never the chosen one and takes no click, whose disabled form takes none at all, and whose segments are as wide as each other. */

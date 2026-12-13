@@ -9,9 +9,9 @@ import kotlin.test.assertTrue
 import org.kodein.arch.vie.VIE.NoSignal
 import org.kodein.arch.vie.test.MockVIE
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
-import org.kodein.arch.vie.timemachine.server.fixtures.Rendered
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
-import org.kodein.arch.vie.timemachine.server.fixtures.shown
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.Rendered
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.TooLargeNote
 
 

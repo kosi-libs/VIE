@@ -10,8 +10,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.uuid.Uuid
-import org.kodein.arch.vie.timemachine.server.fixtures.Demo
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 
 
 /** What the banners say, and what their action does. */

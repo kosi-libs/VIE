@@ -10,8 +10,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.kodein.arch.vie.timemachine.server.fixtures.KeptClipboard
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.KeptClipboard
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 
 

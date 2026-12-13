@@ -17,11 +17,11 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineClientMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
-import org.kodein.arch.vie.timemachine.server.fixtures.Demo
-import org.kodein.arch.vie.timemachine.server.fixtures.Rendered
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
-import org.kodein.arch.vie.timemachine.server.fixtures.countingRecompositions
-import org.kodein.arch.vie.timemachine.server.fixtures.shown
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.Rendered
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.countingRecompositions
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.model.Row
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.CurrentModelContent
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.CurrentModelProjection

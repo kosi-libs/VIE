@@ -1,6 +1,6 @@
 @file:OptIn(InternalComposeTracingApi::class)
 
-package org.kodein.arch.vie.timemachine.server.fixtures
+package org.kodein.arch.vie.timemachine.server.ui.fixtures
 
 import androidx.compose.runtime.Composer
 import androidx.compose.runtime.CompositionTracer

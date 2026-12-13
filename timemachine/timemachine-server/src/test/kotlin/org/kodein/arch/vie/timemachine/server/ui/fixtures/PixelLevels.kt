@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.fixtures
+package org.kodein.arch.vie.timemachine.server.ui.fixtures
 
 import androidx.compose.ui.graphics.Color
 import kotlin.math.roundToInt

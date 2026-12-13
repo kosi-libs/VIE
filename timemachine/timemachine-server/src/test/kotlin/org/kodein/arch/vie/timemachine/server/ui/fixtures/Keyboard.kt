@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package org.kodein.arch.vie.timemachine.server.fixtures
+package org.kodein.arch.vie.timemachine.server.ui.fixtures
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsNode

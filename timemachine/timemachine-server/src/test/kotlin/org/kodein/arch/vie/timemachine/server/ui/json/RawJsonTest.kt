@@ -10,7 +10,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 
 
 /** The raw view of a long JSON text: only the lines in view are read, and they are coloured. */

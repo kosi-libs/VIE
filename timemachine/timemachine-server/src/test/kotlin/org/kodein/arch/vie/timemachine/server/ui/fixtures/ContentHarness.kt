@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package org.kodein.arch.vie.timemachine.server.fixtures
+package org.kodein.arch.vie.timemachine.server.ui.fixtures
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider

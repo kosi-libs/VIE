@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.fixtures
+package org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario
 
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant

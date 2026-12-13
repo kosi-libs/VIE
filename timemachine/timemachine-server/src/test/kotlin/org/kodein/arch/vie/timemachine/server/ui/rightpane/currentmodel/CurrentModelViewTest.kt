@@ -15,10 +15,10 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
-import org.kodein.arch.vie.timemachine.server.fixtures.Demo
-import org.kodein.arch.vie.timemachine.server.fixtures.paneTest
-import org.kodein.arch.vie.timemachine.server.fixtures.shown
-import org.kodein.arch.vie.timemachine.server.fixtures.until
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.paneTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.until
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 
 

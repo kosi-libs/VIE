@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.fixtures
+package org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario
 
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
@@ -14,7 +14,7 @@ import org.kodein.arch.vie.timemachine.protocol.VIESignalDelivery
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
-import org.kodein.arch.vie.timemachine.server.fixtures.Demo.Builder
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo.Builder
 import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.model.Limits
 import org.kodein.arch.vie.timemachine.server.model.ListenerState

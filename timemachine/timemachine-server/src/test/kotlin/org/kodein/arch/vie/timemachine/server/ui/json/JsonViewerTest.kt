@@ -16,8 +16,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
-import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
-import org.kodein.arch.vie.timemachine.server.fixtures.shown
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
 
 
 /** The JSON viewer on a small document: what it shows of it, and what its switch and its nodes ask. */

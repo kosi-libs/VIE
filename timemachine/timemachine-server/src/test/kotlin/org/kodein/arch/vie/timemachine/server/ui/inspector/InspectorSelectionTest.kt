@@ -10,11 +10,11 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
-import org.kodein.arch.vie.timemachine.server.fixtures.Demo
-import org.kodein.arch.vie.timemachine.server.fixtures.ScenarioData
-import org.kodein.arch.vie.timemachine.server.fixtures.demoSession
-import org.kodein.arch.vie.timemachine.server.fixtures.state
-import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.demoSession
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.state
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.taskListScope
 
 
 class InspectorSelectionTest {

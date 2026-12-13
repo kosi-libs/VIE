@@ -11,8 +11,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.kodein.arch.vie.timemachine.server.fixtures.inspectorTest
-import org.kodein.arch.vie.timemachine.server.fixtures.until
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.inspectorTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.until
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsVIE
 import org.kodein.arch.vie.timemachine.server.ui.sessions.sessionsPane
 import org.kodein.arch.vie.timemachine.server.ui.shell.StatusBarVIE
