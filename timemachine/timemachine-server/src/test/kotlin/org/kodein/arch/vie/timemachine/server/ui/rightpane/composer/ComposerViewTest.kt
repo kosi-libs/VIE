@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.rightpane
+package org.kodein.arch.vie.timemachine.server.ui.rightpane.composer
 
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions

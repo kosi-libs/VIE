@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.rightpane
+package org.kodein.arch.vie.timemachine.server.ui.rightpane.composer
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestResult

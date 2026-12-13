@@ -19,6 +19,7 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
 import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneViewModel
 import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.canIntervene
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 

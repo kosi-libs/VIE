@@ -29,14 +29,14 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModel
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.ComposerView
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.ComposerView
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelContent
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelProjection
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelVIE
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.DetailPaneContent
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.DetailProjection
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.DetailVIE
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.composerPane
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.composerPane
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsContent
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsVIE
 import org.kodein.arch.vie.timemachine.server.ui.sessions.sessionsModel

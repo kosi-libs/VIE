@@ -24,6 +24,7 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 import org.kodein.arch.vie.timemachine.server.ui.inspector.current
 import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.canIntervene
 import kotlin.uuid.Uuid
 
 

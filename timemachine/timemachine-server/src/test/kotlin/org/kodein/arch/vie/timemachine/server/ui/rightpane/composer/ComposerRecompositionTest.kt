@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.rightpane
+package org.kodein.arch.vie.timemachine.server.ui.rightpane.composer
 
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -65,8 +65,8 @@ class ComposerRecompositionTest {
 
     private companion object {
         /** As the compiler names them for the tracer. */
-        const val TypeField = "org.kodein.arch.vie.timemachine.server.ui.rightpane.TypeField"
-        const val ResultCard = "org.kodein.arch.vie.timemachine.server.ui.rightpane.ResultCard"
-        const val RecentInterventions = "org.kodein.arch.vie.timemachine.server.ui.rightpane.RecentInterventions"
+        const val TypeField = "org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.TypeField"
+        const val ResultCard = "org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.ResultCard"
+        const val RecentInterventions = "org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.RecentInterventions"
     }
 }

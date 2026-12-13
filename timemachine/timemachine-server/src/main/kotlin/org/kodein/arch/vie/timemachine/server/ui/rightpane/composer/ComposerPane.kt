@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.rightpane
+package org.kodein.arch.vie.timemachine.server.ui.rightpane.composer
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.viewModelScope

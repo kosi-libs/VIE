@@ -29,7 +29,7 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.ViewModelStatus
 import org.kodein.arch.vie.timemachine.server.ui.inspector.key
 import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModelStatus
 import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.canIntervene
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.canIntervene
 import org.kodein.arch.vie.timemachine.server.view.SessionTimelineEntry
 import org.kodein.arch.vie.timemachine.server.view.TimelineEntry
 import org.kodein.arch.vie.timemachine.server.view.sessionTimeline

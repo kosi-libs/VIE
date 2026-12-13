@@ -14,6 +14,7 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.EmptyState
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.TabRow
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.ComposerView
 import kotlin.uuid.Uuid
 
 /** What the button that folds the right pane away says it is; the shell has the one that unfolds it. */
