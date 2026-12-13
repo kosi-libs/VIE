@@ -10,7 +10,7 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 
 
 /** What the compact layout's rail lists, and how each tile reads. */
-class RailTest {
+class RailItemsTest {
 
     private fun rail(selected: InspectorScope?, options: WorldOptions = WorldOptions()): List<RailItem> =
         railItems(sessionsModel(SampleWorld.state(options), selected, Demo.now))

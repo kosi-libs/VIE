@@ -46,7 +46,7 @@ import kotlin.uuid.Uuid
 
 
 /** The sessions pane's content on a model: what its rows print. */
-class SessionsViewTest {
+class SessionsContentTest {
 
     private fun sessions(id: String): MockVIE<SessionsVIE.Model, SessionsVIE.Intent, NoSignal> {
         val data = ScenarioData.of(id)

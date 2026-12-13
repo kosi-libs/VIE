@@ -22,8 +22,8 @@ import org.kodein.arch.vie.timemachine.server.fixtures.tabTo
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 
 
-/** The compact layout's rail on a model, driven by the keyboard: what [RailTest] reads from its items, as it is composed. */
-class SessionsRailViewTest {
+/** The compact layout's rail on a model, driven by the keyboard: what [RailItemsTest] reads from its items, as it is composed. */
+class SessionsRailTest {
 
     private fun rail(): MockVIE<SessionsVIE.Model, SessionsVIE.Intent, NoSignal> {
         val data = ScenarioData.of("main")
