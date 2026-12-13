@@ -20,7 +20,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 
-class NoticesAndStatusPaneTest {
+class NoticesPaneTest {
 
     @Test
     fun `the empty and cannot-listen screens, and a retry that goes to the bundle`() {
@@ -119,22 +119,6 @@ class NoticesAndStatusPaneTest {
     }
 
     @Test
-    fun `the status bar shows the address, the protocol and the connected sessions`() = runVMTest(
-        newVM = {
-            val inspector = inspector("main")
-            inspector.visibility.show(StatusBarVM.Key)
-            StatusBarVM(inspector)
-        },
-        block = {
-            runCurrent()
-            val model = model
-            assertEquals(ListenerState.Listening(13229), model.listener)
-            assertEquals("ws://localhost:13229/timemachine", model.address)
-            assertEquals(1, model.connectedSessions)
-        },
-    )
-
-    @Test
     fun `the notices' first model is what the store holds, before the pane is shown`() {
         runVMTest(newVM = { NoticesVM(inspector("empty")) }) {
             assertEquals(NoticesVIE.Screen.Empty, model.screen)
@@ -147,14 +131,4 @@ class NoticesAndStatusPaneTest {
             assertEquals(taskListScope, model.scope)
         }
     }
-
-    @Test
-    fun `the status bar's first model is what the store holds, before the pane is shown`() = runVMTest(
-        newVM = { StatusBarVM(inspector("main")) },
-        block = {
-            assertEquals(ListenerState.Listening(13229), model.listener)
-            assertEquals("ws://localhost:13229/timemachine", model.address)
-            assertEquals(1, model.connectedSessions)
-        },
-    )
 }
