@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.common
+package org.kodein.arch.vie.timemachine.server.ui.json
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text

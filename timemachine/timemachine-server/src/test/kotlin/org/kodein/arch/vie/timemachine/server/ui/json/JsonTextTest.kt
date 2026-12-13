@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.common
+package org.kodein.arch.vie.timemachine.server.ui.json
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString

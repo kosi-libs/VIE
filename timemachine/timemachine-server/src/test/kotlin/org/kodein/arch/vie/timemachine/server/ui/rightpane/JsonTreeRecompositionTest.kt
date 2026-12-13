@@ -82,6 +82,6 @@ class JsonTreeRecompositionTest {
 
     private companion object {
         /** As the compiler names it for the tracer. */
-        const val TreeLineRow = "org.kodein.arch.vie.timemachine.server.ui.common.TreeLineRow"
+        const val TreeLineRow = "org.kodein.arch.vie.timemachine.server.ui.json.TreeLineRow"
     }
 }

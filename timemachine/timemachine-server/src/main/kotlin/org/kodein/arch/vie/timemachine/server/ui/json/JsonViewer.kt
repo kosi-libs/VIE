@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.designsystem
+package org.kodein.arch.vie.timemachine.server.ui.json
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,13 +16,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.JsonElement
-import org.kodein.arch.vie.timemachine.server.ui.common.JsonPath
-import org.kodein.arch.vie.timemachine.server.ui.common.JsonViewControls
 import org.kodein.arch.vie.timemachine.server.ui.common.ScrollbarBox
-import org.kodein.arch.vie.timemachine.server.ui.common.TreeRawSwitch
-import org.kodein.arch.vie.timemachine.server.ui.common.jsonTree
-import org.kodein.arch.vie.timemachine.server.ui.common.rawJson
-import org.kodein.arch.vie.timemachine.server.ui.common.treeLines
 
 
 /** How a [JsonViewer]'s lines sit on its pane. */

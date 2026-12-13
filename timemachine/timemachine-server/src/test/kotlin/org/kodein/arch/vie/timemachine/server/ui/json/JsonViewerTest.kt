@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.designsystem
+package org.kodein.arch.vie.timemachine.server.ui.json
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyListScope
@@ -18,9 +18,6 @@ import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.shown
-import org.kodein.arch.vie.timemachine.server.ui.common.JsonPath
-import org.kodein.arch.vie.timemachine.server.ui.common.JsonViewControls
-import org.kodein.arch.vie.timemachine.server.ui.common.pretty
 
 
 /** The JSON viewer on a small document: what it shows of it, and what its switch and its nodes ask. */

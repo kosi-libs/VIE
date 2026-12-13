@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.common
+package org.kodein.arch.vie.timemachine.server.ui.json
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,6 +36,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import org.kodein.arch.vie.timemachine.server.ui.common.action
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SegmentedControl
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SegmentedControlSize
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
@@ -273,7 +274,7 @@ private class CodeFrameNode(var first: Boolean, var last: Boolean, var fill: Col
 private val CodeFrameRadius = 8.dp
 
 /**
- * The Tree | Raw switch that a [org.kodein.arch.vie.timemachine.server.ui.designsystem.JsonViewer] draws
+ * The Tree | Raw switch that a [JsonViewer] draws
  * and hands to its caller: [raw] is whether the text shows rather than the tree.
  */
 @Composable

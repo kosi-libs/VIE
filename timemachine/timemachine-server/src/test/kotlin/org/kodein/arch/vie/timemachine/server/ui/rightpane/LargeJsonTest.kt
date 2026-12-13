@@ -19,8 +19,8 @@ import org.kodein.arch.vie.timemachine.server.fixtures.Demo
 import org.kodein.arch.vie.timemachine.server.fixtures.Rendered
 import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.model.Row
-import org.kodein.arch.vie.timemachine.server.ui.common.JsonViewControls
-import org.kodein.arch.vie.timemachine.server.ui.common.pretty
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewControls
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 
 
 /**

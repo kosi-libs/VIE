@@ -29,11 +29,11 @@ import org.kodein.arch.vie.VIEViewScope
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
-import org.kodein.arch.vie.timemachine.server.ui.common.DiffText
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffText
 import org.kodein.arch.vie.timemachine.server.ui.common.KindBadge
-import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiff
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiff
 import org.kodein.arch.vie.timemachine.server.ui.common.formatTime
-import org.kodein.arch.vie.timemachine.server.ui.common.pretty
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 import org.kodein.arch.vie.timemachine.server.ui.common.style
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
@@ -42,8 +42,8 @@ import org.kodein.arch.vie.timemachine.server.ui.designsystem.Callout
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.CalloutTone
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.EmptyState
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.InspectorButton
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.JsonViewer
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.JsonViewerVariant
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewer
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewerVariant
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.LinkAction
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SectionLabel
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SerialName

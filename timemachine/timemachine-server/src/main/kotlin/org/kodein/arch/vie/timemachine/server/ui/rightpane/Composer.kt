@@ -11,7 +11,7 @@ import org.kodein.arch.vie.timemachine.protocol.VIESignalDelivery
 import org.kodein.arch.vie.timemachine.server.model.SessionRecord
 import org.kodein.arch.vie.timemachine.server.model.TypeKey
 import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
-import org.kodein.arch.vie.timemachine.server.ui.common.pretty
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 import org.kodein.arch.vie.timemachine.server.ui.common.type
 
 

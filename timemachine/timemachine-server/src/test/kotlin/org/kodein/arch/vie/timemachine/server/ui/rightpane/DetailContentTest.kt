@@ -27,10 +27,10 @@ import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.fixtures.state
 import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
-import org.kodein.arch.vie.timemachine.server.ui.common.DiffKind
-import org.kodein.arch.vie.timemachine.server.ui.common.DiffOp
-import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiff
-import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffKind
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffOp
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiff
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 
 

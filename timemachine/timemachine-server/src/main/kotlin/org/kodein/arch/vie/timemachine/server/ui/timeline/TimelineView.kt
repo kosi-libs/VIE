@@ -70,14 +70,14 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineClientMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
-import org.kodein.arch.vie.timemachine.server.ui.common.DiffText
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffText
 import org.kodein.arch.vie.timemachine.server.ui.common.EdgeScrollbar
 import org.kodein.arch.vie.timemachine.server.ui.common.KindBadge
 import org.kodein.arch.vie.timemachine.server.ui.common.LocalCompact
 import org.kodein.arch.vie.timemachine.server.ui.common.action
 import org.kodein.arch.vie.timemachine.server.ui.common.formatTime
-import org.kodein.arch.vie.timemachine.server.ui.common.pretty
-import org.kodein.arch.vie.timemachine.server.ui.common.rememberJsonLines
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
+import org.kodein.arch.vie.timemachine.server.ui.json.rememberJsonLines
 import org.kodein.arch.vie.timemachine.server.ui.common.splitSerialName
 import org.kodein.arch.vie.timemachine.server.ui.common.style
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane

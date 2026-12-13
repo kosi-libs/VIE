@@ -22,8 +22,8 @@ import org.kodein.arch.vie.timemachine.server.fixtures.inspector
 import org.kodein.arch.vie.timemachine.server.fixtures.state
 import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
 import org.kodein.arch.vie.timemachine.server.model.ConnectionId
-import org.kodein.arch.vie.timemachine.server.ui.common.DiffKind
-import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffKind
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab

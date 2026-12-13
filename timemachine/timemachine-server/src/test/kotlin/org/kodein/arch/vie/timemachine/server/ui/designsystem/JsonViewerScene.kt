@@ -16,9 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
-import org.kodein.arch.vie.timemachine.server.ui.common.JsonPath
-import org.kodein.arch.vie.timemachine.server.ui.common.JsonViewControls
-import org.kodein.arch.vie.timemachine.server.ui.common.pretty
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonPath
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewControls
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewer
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewerVariant
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 
 
 /** A task list as the demo's TaskListModel has it: an array of one task, then two values. */

@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.common
+package org.kodein.arch.vie.timemachine.server.ui.inspector
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -20,6 +20,8 @@ import org.kodein.arch.vie.timemachine.server.fixtures.t0
 import org.kodein.arch.vie.timemachine.server.fixtures.vm
 import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.model.Limits
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffKind
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffOp
 
 
 class ModelDiffsTest {

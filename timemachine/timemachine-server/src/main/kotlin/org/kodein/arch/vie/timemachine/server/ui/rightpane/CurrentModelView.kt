@@ -28,7 +28,7 @@ import org.kodein.arch.vie.VIE.NoSignal
 import org.kodein.arch.vie.VIEViewScope
 import org.kodein.arch.vie.timemachine.server.ui.common.LocalCompact
 import org.kodein.arch.vie.timemachine.server.ui.common.formatTime
-import org.kodein.arch.vie.timemachine.server.ui.common.pretty
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspectorViewState
@@ -38,7 +38,7 @@ import org.kodein.arch.vie.timemachine.server.ui.designsystem.EmptyState
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.HorizontalRule
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.IconAction
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.InspectorButton
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.JsonViewer
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewer
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.PaneHeader
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorDimens

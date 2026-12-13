@@ -14,8 +14,8 @@ import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.model.Row
 import org.kodein.arch.vie.timemachine.server.model.SessionRecord
 import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
-import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiff
-import org.kodein.arch.vie.timemachine.server.ui.common.ModelDiffs
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiff
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.common.interventionNumber
 import org.kodein.arch.vie.timemachine.server.ui.common.shortSessionId
 import org.kodein.arch.vie.timemachine.server.ui.common.shortViewModelId
