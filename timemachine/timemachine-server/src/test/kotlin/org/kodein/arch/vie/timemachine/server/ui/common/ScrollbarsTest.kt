@@ -33,9 +33,9 @@ import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.ComposerView
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelContent
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelProjection
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelVIE
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.DetailPaneContent
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.DetailProjection
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.DetailVIE
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailPaneContent
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailProjection
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailVIE
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.composerPane
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsContent
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsVIE

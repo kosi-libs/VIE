@@ -40,6 +40,7 @@ import org.kodein.arch.vie.timemachine.server.ui.designsystem.IconAction
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.InspectorButton
 import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewer
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.PaneHeader
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.TooLargeNote
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorDimens
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme

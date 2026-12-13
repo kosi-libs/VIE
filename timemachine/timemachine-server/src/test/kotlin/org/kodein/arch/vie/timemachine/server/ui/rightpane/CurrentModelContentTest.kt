@@ -12,6 +12,7 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.server.fixtures.Rendered
 import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.shown
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.TooLargeNote
 
 
 /** The pinned current model's content on a Model that has no JSON: why it has none. */

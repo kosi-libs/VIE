@@ -23,6 +23,9 @@ import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.fixtures.countingRecompositions
 import org.kodein.arch.vie.timemachine.server.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.model.Row
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailPaneContent
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailProjection
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailVIE
 
 
 /** What unfolding a node recomposes of a JSON tree: the node's line, and the lines it adds. */
