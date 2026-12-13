@@ -30,6 +30,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.DarkenedLevels
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.LatchedInteractionSource
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.VisibleLevels
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.assertActivatedByEnterAndSpace
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.assertDarkened
