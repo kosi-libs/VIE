@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.rightpane
+package org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel
 
 import kotlinx.coroutines.test.TestResult
 import org.kodein.arch.vie.VIE

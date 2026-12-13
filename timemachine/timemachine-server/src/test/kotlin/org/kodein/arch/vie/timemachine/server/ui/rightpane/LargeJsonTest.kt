@@ -21,6 +21,9 @@ import org.kodein.arch.vie.timemachine.server.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.model.Row
 import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewControls
 import org.kodein.arch.vie.timemachine.server.ui.json.pretty
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.CurrentModelContent
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.CurrentModelProjection
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.CurrentModelVIE
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailPaneContent
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailProjection
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailVIE

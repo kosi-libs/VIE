@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.rightpane
+package org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel
 
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged

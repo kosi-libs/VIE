@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.rightpane
+package org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -51,6 +51,9 @@ private val CompactPinnedHeight = 220.dp
 
 /** What the copy glyph of the pinned model's header says it is. */
 internal const val CopyModelDescription = "Copy the current model's JSON"
+
+/** What the button that folds the right pane away says it is; the shell has the one that unfolds it. */
+internal const val HideRightPaneDescription = "Hide the right pane"
 
 /** How long the changed-node highlight holds, then fades. */
 private const val HighlightHoldMillis = 1500L

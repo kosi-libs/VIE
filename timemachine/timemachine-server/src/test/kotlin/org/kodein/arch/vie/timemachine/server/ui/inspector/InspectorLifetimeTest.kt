@@ -16,7 +16,7 @@ import org.kodein.arch.vie.timemachine.server.fixtures.demoSession
 import org.kodein.arch.vie.timemachine.server.fixtures.inspector
 import org.kodein.arch.vie.timemachine.server.fixtures.taskListScope
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.composerPane
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentModelPane
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.currentModelPane
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsVM
 import org.kodein.arch.vie.timemachine.server.ui.sessions.sessionsPane
 import org.kodein.arch.vie.timemachine.server.ui.timeline.timelinePane

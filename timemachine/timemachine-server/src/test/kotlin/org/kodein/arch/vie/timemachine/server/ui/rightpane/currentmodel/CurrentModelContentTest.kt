@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.rightpane
+package org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import kotlin.test.Test

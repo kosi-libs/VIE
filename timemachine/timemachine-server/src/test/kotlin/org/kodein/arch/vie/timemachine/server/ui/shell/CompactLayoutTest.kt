@@ -43,7 +43,7 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModel
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.HideRightPaneDescription
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.HideRightPaneDescription
 import org.kodein.arch.vie.timemachine.server.ui.sessions.RailMenuDescription
 import org.kodein.arch.vie.timemachine.server.ui.sessions.sessionsPane
 import org.kodein.arch.vie.timemachine.server.ui.timeline.timelinePane

@@ -30,9 +30,9 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModel
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.ComposerView
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelContent
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelProjection
-import org.kodein.arch.vie.timemachine.server.ui.rightpane.CurrentModelVIE
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.CurrentModelContent
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.CurrentModelProjection
+import org.kodein.arch.vie.timemachine.server.ui.rightpane.currentmodel.CurrentModelVIE
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailPaneContent
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailProjection
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.detail.DetailVIE
