@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.common
+package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.DesktopComposeUiTest
