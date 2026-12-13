@@ -13,7 +13,6 @@ import androidx.compose.ui.test.performClick
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
-import org.kodein.arch.vie.timemachine.server.InspectorWindow
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.fixtures.Demo
 import org.kodein.arch.vie.timemachine.server.fixtures.ScenarioData

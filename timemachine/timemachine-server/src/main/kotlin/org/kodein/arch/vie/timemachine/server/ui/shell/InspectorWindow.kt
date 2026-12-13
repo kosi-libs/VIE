@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server
+package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -11,7 +11,6 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspectorViewState
-import org.kodein.arch.vie.timemachine.server.ui.shell.InspectorShell
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme
 
 

@@ -32,7 +32,7 @@ import org.kodein.arch.vie.timemachine.server.ui.theme.LightInspectorColors
 
 
 /**
- * The splitters of the real [org.kodein.arch.vie.timemachine.server.InspectorWindow]: a drag is several
+ * The splitters of the real [InspectorWindow]: a drag is several
  * movements, and those that arrive between two frames all count. The harness's density is 1, so a dp is a px.
  *
  * The window tests do not tell the fix from the code before it: the harness composes between two movements,
