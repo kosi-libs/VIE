@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.theme
+package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement

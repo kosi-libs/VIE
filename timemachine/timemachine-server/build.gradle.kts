@@ -63,7 +63,7 @@ val exportAppIcon = tasks.register<JavaExec>("exportAppIcon") {
     description = "Renders AppIcon to build/appIcon/: a 512 px .png, an .ico and an .icns."
     val out = layout.buildDirectory.dir("appIcon")
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass = "org.kodein.arch.vie.timemachine.server.ui.theme.AppIconExporterKt"
+    mainClass = "org.kodein.arch.vie.timemachine.server.ui.shell.AppIconExporterKt"
     args(out.get().asFile.absolutePath)
     outputs.dir(out)
 }

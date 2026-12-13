@@ -20,7 +20,7 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewModels
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneVisibility
 import org.kodein.arch.vie.timemachine.server.ui.shell.InspectorWindow
-import org.kodein.arch.vie.timemachine.server.ui.theme.AppIconPainter
+import org.kodein.arch.vie.timemachine.server.ui.shell.AppIconPainter
 import kotlin.time.Clock
 
 /**
