@@ -1,56 +1,20 @@
-package org.kodein.arch.vie.timemachine.server.ui.common
+package org.kodein.arch.vie.timemachine.server.ui.designsystem
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.platform.ClipEntry
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
-import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme
-import java.awt.datatransfer.StringSelection
-import kotlin.time.Instant
 
-
-/** `HH:mm:ss`: the design prints seconds in the shell, milliseconds only in the timeline. */
-internal fun clock(at: Instant): String = formatTime(at).take(8)
-
-/**
- * What copies a text to the clipboard: the window's own, which Compose provides, so that a view that
- * copies can be composed where there is no desktop, and given another clipboard.
- */
-@OptIn(ExperimentalComposeUiApi::class)
-@Composable
-internal fun rememberCopy(): (String) -> Unit {
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
-    return remember(clipboard, scope) {
-        { text: String -> scope.launch { clipboard.setClipEntry(ClipEntry(StringSelection(text))) } }
-    }
-}
 
 /**
  * What a click does here: [onClick], with the hand over it, as the [role] it has. Disabled, it keeps
@@ -95,18 +59,3 @@ internal fun Modifier.action(
             checked?.let { toggleableState = ToggleableState(it) }
         },
     )
-
-/** The presence dot: filled with a 3 dp halo when [live], a hollow ring otherwise. */
-@Composable
-internal fun LiveDot(live: Boolean, modifier: Modifier = Modifier) {
-    val dot = if (live) InspectorTheme.colors.success else Color.Transparent
-    val halo = InspectorTheme.colors.successContainer
-    val ring = MaterialTheme.colorScheme.outline
-    Box(
-        modifier
-            .size(8.dp)
-            .drawBehind { if (live) drawCircle(halo, radius = size.minDimension / 2 + 3.dp.toPx()) }
-            .background(dot, CircleShape)
-            .then(if (live) Modifier else Modifier.border(1.5.dp, ring, CircleShape)),
-    )
-}

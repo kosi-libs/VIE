@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package org.kodein.arch.vie.timemachine.server.ui.common
+package org.kodein.arch.vie.timemachine.server.ui.designsystem
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.FocusInteraction

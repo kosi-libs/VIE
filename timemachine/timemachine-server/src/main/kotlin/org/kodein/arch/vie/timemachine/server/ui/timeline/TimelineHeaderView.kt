@@ -34,7 +34,7 @@ import androidx.compose.ui.window.PopupProperties
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIETypeInfo
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
-import org.kodein.arch.vie.timemachine.server.ui.common.KindBadge
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.KindBadge
 import org.kodein.arch.vie.timemachine.server.ui.common.clock
 import org.kodein.arch.vie.timemachine.server.ui.common.style
 import org.kodein.arch.vie.timemachine.server.ui.common.type

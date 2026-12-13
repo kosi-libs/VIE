@@ -30,7 +30,7 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.server.ui.json.DiffText
-import org.kodein.arch.vie.timemachine.server.ui.common.KindBadge
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.KindBadge
 import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiff
 import org.kodein.arch.vie.timemachine.server.ui.common.formatTime
 import org.kodein.arch.vie.timemachine.server.ui.json.pretty

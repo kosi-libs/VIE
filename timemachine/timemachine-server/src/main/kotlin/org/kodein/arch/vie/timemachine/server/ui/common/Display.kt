@@ -42,6 +42,9 @@ private val TimeFormat = DateTimeFormatter.ofPattern("HH:mm:ss.SSS")
 fun formatTime(at: Instant, zone: ZoneId = ZoneId.systemDefault()): String =
     TimeFormat.withZone(zone).format(java.time.Instant.ofEpochSecond(at.epochSeconds, at.nanosecondsOfSecond.toLong()))
 
+/** `HH:mm:ss`: the design prints seconds in the shell, milliseconds only in the timeline. */
+internal fun clock(at: Instant): String = formatTime(at).take(8)
+
 /** [delay] as a sentence prints it, a space before each unit: `5 s`, `200 ms`, `1 m 30 s`. */
 fun formatDelay(delay: Duration): String = delay.toString().replace(UnitStart, " ")
 

@@ -1,4 +1,4 @@
-package org.kodein.arch.vie.timemachine.server.ui.common
+package org.kodein.arch.vie.timemachine.server.ui.designsystem
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusState

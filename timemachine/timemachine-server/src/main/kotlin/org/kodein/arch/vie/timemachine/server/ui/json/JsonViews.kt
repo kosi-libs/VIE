@@ -36,7 +36,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import org.kodein.arch.vie.timemachine.server.ui.common.action
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.action
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SegmentedControl
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SegmentedControlSize
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph

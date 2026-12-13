@@ -9,12 +9,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import kotlinx.coroutines.delay
-import org.kodein.arch.vie.timemachine.server.ui.common.rememberCopy
+import kotlinx.coroutines.launch
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme
+import java.awt.datatransfer.StringSelection
 
 
 /** How long a copy stays a check once it has copied. */
@@ -50,6 +55,20 @@ internal class CopyFeedback(private val clipboard: (String) -> Unit) {
         if (copies == 0) return
         delay(CopiedMillis)
         copied = false
+    }
+}
+
+/**
+ * What copies a text to the clipboard: the window's own, which Compose provides, so that a view that
+ * copies can be composed where there is no desktop, and given another clipboard.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+internal fun rememberCopy(): (String) -> Unit {
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
+    return remember(clipboard, scope) {
+        { text: String -> scope.launch { clipboard.setClipEntry(ClipEntry(StringSelection(text))) } }
     }
 }
 

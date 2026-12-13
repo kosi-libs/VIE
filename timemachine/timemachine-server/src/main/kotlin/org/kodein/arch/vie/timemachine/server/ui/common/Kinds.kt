@@ -1,23 +1,11 @@
 package org.kodein.arch.vie.timemachine.server.ui.common
 
-import androidx.compose.foundation.layout.width
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIETypeInfo
 import org.kodein.arch.vie.timemachine.protocol.VIEViewModelInfo
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.Chip
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.ChipTone
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorColors
-import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorDimens
-
-/** A kind's name on its colours, as wide as the timeline's KIND column, the name centred in it. */
-@Composable
-internal fun KindBadge(kind: VIEObjectKind) {
-    Chip(kind.name, ChipTone.Kind(kind.style()), Modifier.width(InspectorDimens.kindBadgeWidth))
-}
 
 /**
  * How the inspector shows a kind of VIE object: its colours, its words and its glyphs. [VIEObjectKind.style]

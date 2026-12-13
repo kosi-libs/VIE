@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -24,8 +25,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.server.ui.common.KindStyle
-import org.kodein.arch.vie.timemachine.server.ui.common.action
+import org.kodein.arch.vie.timemachine.server.ui.common.style
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorChipShape
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorDimens
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTextStyles
@@ -135,6 +137,12 @@ internal fun Chip(
         )
         trailing?.invoke()
     }
+}
+
+/** A kind's name on its colours, as wide as the timeline's KIND column, the name centred in it. */
+@Composable
+internal fun KindBadge(kind: VIEObjectKind) {
+    Chip(kind.name, ChipTone.Kind(kind.style()), Modifier.width(InspectorDimens.kindBadgeWidth))
 }
 
 /** The dot a chip leads with: a status's, a kind's; [shape] a circle, or [ChipSquareDot] for what is over. */

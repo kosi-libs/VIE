@@ -72,9 +72,9 @@ import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.server.ui.json.DiffText
 import org.kodein.arch.vie.timemachine.server.ui.common.EdgeScrollbar
-import org.kodein.arch.vie.timemachine.server.ui.common.KindBadge
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.KindBadge
 import org.kodein.arch.vie.timemachine.server.ui.common.LocalCompact
-import org.kodein.arch.vie.timemachine.server.ui.common.action
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.action
 import org.kodein.arch.vie.timemachine.server.ui.common.formatTime
 import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 import org.kodein.arch.vie.timemachine.server.ui.json.rememberJsonLines
