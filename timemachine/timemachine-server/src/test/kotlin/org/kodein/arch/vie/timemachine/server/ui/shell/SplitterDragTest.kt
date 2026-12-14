@@ -1,0 +1,171 @@
+@file:OptIn(ExperimentalTestApi::class)
+
+package org.kodein.arch.vie.timemachine.server.ui.shell
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.moveBy
+import androidx.compose.ui.test.moveTo
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.countingRecompositions
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.described
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.press
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.tabTo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.until
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.windowTest
+import org.kodein.arch.vie.timemachine.server.ui.sessions.RailMenuDescription
+import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorDimens
+import org.kodein.arch.vie.timemachine.server.ui.theme.LightInspectorColors
+
+
+/**
+ * The splitters of the real [InspectorWindow]: a drag is several
+ * movements, and those that arrive between two frames all count. The harness's density is 1, so a dp is a px.
+ *
+ * The window tests do not tell the fix from the code before it: the harness composes between two movements,
+ * which a real pointer, faster than the frames, does not leave time for. What a callback holds from the last
+ * composition is what [PaneWidthsTest], on the functions the callbacks call, pins.
+ */
+class SplitterDragTest {
+
+    /** [actual] is nearer [expected] than [other]: a rounded grip's pixels are anti-aliased, a few levels off its colour. */
+    private fun assertNearer(expected: Color, other: Color, actual: Color, message: String) {
+        fun distance(a: Color, b: Color) = kotlin.math.abs(a.red - b.red) + kotlin.math.abs(a.green - b.green) + kotlin.math.abs(a.blue - b.blue)
+        assertTrue(distance(expected, actual) < distance(other, actual), "$message: $actual is nearer $other than $expected")
+    }
+
+    /** Presses at [x] over the splitter, moves by each of [steps] in turn, all before the next frame, and releases. */
+    private fun DesktopComposeUiTest.drag(x: Dp, vararg steps: Float) {
+        onRoot().performMouseInput {
+            moveTo(Offset(x.value + InspectorDimens.dividerHitArea.value / 2, 450f))
+            press()
+            steps.forEach { moveBy(Offset(it, 0f)) }
+            release()
+        }
+        waitForIdle()
+    }
+
+    @Test
+    fun `movements that arrive between two frames all move the sessions splitter`() = windowTest(width = 1440.dp) { _, viewState, _ ->
+        until { shown("Clear disconnected") }
+        val start = viewState.sessionsWidth
+
+        drag(start, 40f)
+        val once = viewState.sessionsWidth
+        assertTrue(once > start, "the splitter did not move: $start, $once")
+
+        viewState.sessionsWidth = start
+        waitForIdle()
+        drag(start, 10f, 10f, 10f, 10f)
+
+        assertEquals(once, viewState.sessionsWidth, "four movements of 10 gave another width than one of 40")
+    }
+
+    @Test
+    fun `movements that arrive between two frames all move the right splitter`() = windowTest(width = 1440.dp) { _, viewState, _ ->
+        until { shown("Clear disconnected") }
+        val start = viewState.rightWidth
+        val splitterX = 1440.dp - start - InspectorDimens.dividerHitArea
+
+        drag(splitterX, -40f)
+        val once = viewState.rightWidth
+        assertTrue(once > start, "the splitter did not move: $start, $once")
+
+        viewState.rightWidth = start
+        waitForIdle()
+        drag(splitterX, -10f, -10f, -10f, -10f)
+
+        assertEquals(once, viewState.rightWidth, "four movements of 10 gave another width than one of 40")
+    }
+
+    @Test
+    fun `movements that arrive between two frames all move the right splitter of the compact layout`() = windowTest(width = 1000.dp) { _, viewState, _ ->
+        until { described(RailMenuDescription) }
+        waitForIdle()
+        val start = viewState.compactRightWidth
+        val splitterX = 1000.dp - start - InspectorDimens.dividerHitArea
+
+        drag(splitterX, -40f)
+        val once = viewState.compactRightWidth
+        assertTrue(once > start, "the splitter did not move: $start, $once")
+
+        viewState.compactRightWidth = start
+        waitForIdle()
+        drag(splitterX, -10f, -10f, -10f, -10f)
+
+        assertEquals(once, viewState.compactRightWidth, "four movements of 10 gave another width than one of 40")
+    }
+
+    // ---- The keyboard ----------------------------------------------------------------------------------
+
+    @Test
+    fun `Tab reaches each splitter of the window, and the arrow keys move it`() = windowTest(width = 1440.dp) { _, viewState, _ ->
+        until { shown("Clear disconnected") }
+        waitForIdle()
+
+        // The grip is at the middle of the splitter's width and of the window's height: in the ring's colour once it has the focus.
+        fun grip() = onRoot().captureToImage().toPixelMap()[viewState.sessionsWidth.value.toInt() + 4, 450]
+        assertNearer(LightInspectorColors.strongOutline, LightInspectorColors.focusRing, grip(), "the grip at rest")
+        val sessions = tabTo(onNodeWithContentDescription("Resize the sessions pane"))
+        assertNearer(LightInspectorColors.focusRing, LightInspectorColors.strongOutline, grip(), "the grip with the focus")
+        val sessionsStart = viewState.sessionsWidth
+        press(Key.DirectionRight)
+        assertEquals(sessionsStart + 16.dp, viewState.sessionsWidth, "Right moves the splitter to the right: the sessions pane grows")
+        press(Key.DirectionLeft)
+        press(Key.DirectionLeft)
+        assertEquals(sessionsStart - 16.dp, viewState.sessionsWidth)
+        sessions.assertExists()
+
+        tabTo(onNodeWithContentDescription("Resize the right pane"))
+        val rightStart = viewState.rightWidth
+        press(Key.DirectionLeft)
+        assertEquals(rightStart + 16.dp, viewState.rightWidth, "Left moves the splitter to the left: the right pane grows")
+    }
+
+    // ---- What a drag recomposes ----------------------------------------------------------------------
+
+    @Test
+    fun `dragging a splitter lays the panes out again and composes none of the layout`() = countingRecompositions(PanesLayout, CompactPanes) { recompositions ->
+        windowTest(width = 1440.dp) { _, viewState, _ ->
+            until { shown("Clear disconnected") }
+            waitForIdle()
+            val start = viewState.sessionsWidth
+            recompositions.reset()
+
+            drag(start, 10f, 10f, 10f, 10f)
+
+            assertTrue(viewState.sessionsWidth > start, "the splitter did not move")
+            assertEquals(0, recompositions[PanesLayout], "the width is read in composition: each movement composes the three panes' roots")
+        }
+        windowTest(width = 1000.dp) { _, viewState, _ ->
+            until { described(RailMenuDescription) }
+            waitForIdle()
+            val start = viewState.compactRightWidth
+            recompositions.reset()
+
+            drag(1000.dp - start - InspectorDimens.dividerHitArea, -10f, -10f, -10f, -10f)
+
+            assertTrue(viewState.compactRightWidth > start, "the splitter did not move")
+            assertEquals(0, recompositions[CompactPanes], "the width is read in composition: each movement composes the panes' roots")
+        }
+    }
+
+    private companion object {
+        /** As the compiler names them for the tracer. */
+        const val PanesLayout = "org.kodein.arch.vie.timemachine.server.ui.shell.PanesLayout"
+        const val CompactPanes = "org.kodein.arch.vie.timemachine.server.ui.shell.CompactPanes"
+    }
+}
