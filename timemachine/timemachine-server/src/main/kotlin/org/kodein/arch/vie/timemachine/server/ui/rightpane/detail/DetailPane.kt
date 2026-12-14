@@ -11,19 +11,19 @@ import org.kodein.arch.vie.timemachine.protocol.VIEObservation
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.model.Row
 import org.kodein.arch.vie.timemachine.server.ui.common.IdentityMemo
-import org.kodein.arch.vie.timemachine.server.ui.json.JsonPath
-import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewControls
+import org.kodein.arch.vie.timemachine.server.ui.common.interventionNumber
+import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiff
 import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
-import org.kodein.arch.vie.timemachine.server.ui.common.interventionNumber
-import org.kodein.arch.vie.timemachine.server.ui.json.pretty
-import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
 import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneViewModel
 import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 import org.kodein.arch.vie.timemachine.server.ui.inspector.current
 import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonPath
+import org.kodein.arch.vie.timemachine.server.ui.json.JsonViewControls
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.composer.canIntervene
 import kotlin.uuid.Uuid
 

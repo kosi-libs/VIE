@@ -26,11 +26,11 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.newInspector
-import org.kodein.arch.vie.timemachine.server.ui.shell.InspectorWindow
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspectorViewState
+import org.kodein.arch.vie.timemachine.server.ui.shell.InspectorWindow
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme
 
 

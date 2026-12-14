@@ -14,14 +14,14 @@ import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.model.Row
 import org.kodein.arch.vie.timemachine.server.model.SessionRecord
 import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
-import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiff
-import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.common.interventionNumber
 import org.kodein.arch.vie.timemachine.server.ui.common.shortSessionId
 import org.kodein.arch.vie.timemachine.server.ui.common.shortViewModelId
 import org.kodein.arch.vie.timemachine.server.ui.common.viewModelLabel
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiff
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
 import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneViewModel
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection

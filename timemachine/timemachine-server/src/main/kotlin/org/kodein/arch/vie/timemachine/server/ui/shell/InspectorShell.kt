@@ -34,14 +34,14 @@ import kotlinx.coroutines.flow.map
 import org.kodein.arch.vie.timemachine.server.ui.common.CompactBelow
 import org.kodein.arch.vie.timemachine.server.ui.common.LocalCompact
 import org.kodein.arch.vie.timemachine.server.ui.common.ProvideCompact
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.EmptyState
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.IconAction
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.VerticalRule
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.inspector.releaseDroppedScopes
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.EmptyState
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.IconAction
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.VerticalRule
 import org.kodein.arch.vie.timemachine.server.ui.rightpane.RightPane
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsPresentation
 import org.kodein.arch.vie.timemachine.server.ui.sessions.SessionsVIE

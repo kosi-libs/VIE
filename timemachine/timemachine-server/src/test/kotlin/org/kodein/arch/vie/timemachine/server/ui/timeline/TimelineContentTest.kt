@@ -35,15 +35,15 @@ import org.kodein.arch.vie.test.MockVIE
 import org.kodein.arch.vie.test.pendingIntents
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.Rendered
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.SampleWorld
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.state
-import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 

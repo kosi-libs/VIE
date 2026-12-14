@@ -12,9 +12,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.countingRecompositions
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.paneTest
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.until
 import org.kodein.arch.vie.timemachine.server.ui.inspector.viewModel
 

@@ -31,13 +31,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.common.clock
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.described
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.press
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.until
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.windowTest
-import org.kodein.arch.vie.timemachine.server.ui.common.clock
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState

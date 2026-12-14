@@ -6,13 +6,13 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import org.kodein.arch.vie.test.runVMTest
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.FixedClock
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.inspector
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.newInspector
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.taskListScope
-import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import kotlin.test.Test
 import kotlin.test.assertEquals

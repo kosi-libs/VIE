@@ -19,8 +19,8 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorSelection
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewModels
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneVisibility
-import org.kodein.arch.vie.timemachine.server.ui.shell.InspectorWindow
 import org.kodein.arch.vie.timemachine.server.ui.shell.AppIconPainter
+import org.kodein.arch.vie.timemachine.server.ui.shell.InspectorWindow
 import kotlin.time.Clock
 
 /**

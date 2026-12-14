@@ -15,11 +15,11 @@ import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.inspector
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.state
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.taskListScope
-import org.kodein.arch.vie.timemachine.server.ui.json.DiffKind
-import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
+import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.RightTab
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffKind
 import org.kodein.arch.vie.timemachine.server.ui.timeline.FollowState
 import org.kodein.arch.vie.timemachine.server.ui.timeline.TimelineFilter
 import org.kodein.arch.vie.timemachine.server.ui.timeline.TimelineProjector

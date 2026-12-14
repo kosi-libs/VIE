@@ -67,14 +67,10 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineInterventionResult
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
 import org.kodein.arch.vie.timemachine.server.ui.common.ScrollbarBox
-import org.kodein.arch.vie.timemachine.server.ui.designsystem.action
-import org.kodein.arch.vie.timemachine.server.ui.json.colorJsonLine
 import org.kodein.arch.vie.timemachine.server.ui.common.formatDelay
 import org.kodein.arch.vie.timemachine.server.ui.common.formatTime
 import org.kodein.arch.vie.timemachine.server.ui.common.splitSerialName
 import org.kodein.arch.vie.timemachine.server.ui.common.style
-import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane
-import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.ButtonSize
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.Callout
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.CalloutTone
@@ -86,6 +82,10 @@ import org.kodein.arch.vie.timemachine.server.ui.designsystem.LinkAction
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SectionLabel
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SegmentedControl
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.SerialName
+import org.kodein.arch.vie.timemachine.server.ui.designsystem.action
+import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorPane
+import org.kodein.arch.vie.timemachine.server.ui.inspector.LocalInspector
+import org.kodein.arch.vie.timemachine.server.ui.json.colorJsonLine
 import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorAlpha
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorColors

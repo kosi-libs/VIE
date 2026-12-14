@@ -10,10 +10,10 @@ import org.kodein.arch.vie.test.runVMTest
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
+import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.inspector
-import org.kodein.arch.vie.timemachine.server.model.InterventionStatus
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import kotlin.test.Test

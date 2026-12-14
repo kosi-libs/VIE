@@ -11,8 +11,8 @@ import org.kodein.arch.vie.timemachine.protocol.VIESignalDelivery
 import org.kodein.arch.vie.timemachine.server.model.SessionRecord
 import org.kodein.arch.vie.timemachine.server.model.TypeKey
 import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
-import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 import org.kodein.arch.vie.timemachine.server.ui.common.type
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 
 
 /** Why nothing can be sent to a ViewModel, in the priority order a reason is given. */

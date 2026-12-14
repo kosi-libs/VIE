@@ -10,13 +10,13 @@ import org.kodein.arch.vie.VIE.NoSignal
 import org.kodein.arch.vie.test.MockVIE
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.Rendered
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.SampleWorld
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.countingRecompositions
-import org.kodein.arch.vie.timemachine.server.model.ConnectionId
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.SampleWorld
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 
 

@@ -19,19 +19,19 @@ import org.kodein.arch.vie.test.MockVIE
 import org.kodein.arch.vie.test.pendingIntents
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.Rendered
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.SampleWorld
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.Rendered
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.state
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.taskListScope
-import org.kodein.arch.vie.timemachine.server.ui.json.DiffKind
-import org.kodein.arch.vie.timemachine.server.ui.json.DiffOp
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.shown
 import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiff
 import org.kodein.arch.vie.timemachine.server.ui.inspector.ModelDiffs
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffKind
+import org.kodein.arch.vie.timemachine.server.ui.json.DiffOp
 
 
 /** The Detail tab's content on a model: what it shows of the selected row, and what its buttons post. */

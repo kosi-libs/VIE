@@ -33,14 +33,14 @@ import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.LatchedInteractionSource
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.VisibleLevels
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.assertDarkened
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.assertActivatedByEnterAndSpace
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.assertDarkened
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.assertLightened
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.tabTo
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.LatchedInteractionSource
 import org.kodein.arch.vie.timemachine.server.ui.theme.DarkInspectorColors
 import org.kodein.arch.vie.timemachine.server.ui.theme.LightInspectorColors
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorPillShape

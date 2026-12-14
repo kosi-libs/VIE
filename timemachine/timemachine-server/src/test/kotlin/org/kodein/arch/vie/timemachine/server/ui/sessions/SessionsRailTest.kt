@@ -11,12 +11,12 @@ import kotlin.test.assertEquals
 import org.kodein.arch.vie.VIE.NoSignal
 import org.kodein.arch.vie.test.MockVIE
 import org.kodein.arch.vie.test.pendingIntents
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.Rendered
-import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.assertActivatedByEnterAndSpace
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.press
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.state
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.tabTo
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope

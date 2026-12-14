@@ -20,7 +20,6 @@ import org.kodein.arch.vie.timemachine.server.model.SessionRecord
 import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
 import org.kodein.arch.vie.timemachine.server.ui.common.IdentityMemo
 import org.kodein.arch.vie.timemachine.server.ui.common.clock
-import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 import org.kodein.arch.vie.timemachine.server.ui.common.shortViewModelId
 import org.kodein.arch.vie.timemachine.server.ui.common.type
 import org.kodein.arch.vie.timemachine.server.ui.common.viewModelLabel
@@ -33,6 +32,7 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneViewModel
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Selection
 import org.kodein.arch.vie.timemachine.server.ui.inspector.current
 import org.kodein.arch.vie.timemachine.server.ui.inspector.whileShown
+import org.kodein.arch.vie.timemachine.server.ui.json.pretty
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
