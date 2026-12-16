@@ -57,8 +57,8 @@ A screen reads `LocalAppModule.current` and hands the container to its ViewModel
 [#inara]
 == With Inara
 
-https://kosi-libs.org/inara/0.1.0/index.html[Inara] generates such a container from an interface, and one factory per ViewModel, so that no constructor call is written by hand.
-Follow https://kosi-libs.org/inara/0.1.0/core/setup.html[its setup], then declare the module:
+https://kosi-libs.org/inara/0.5/index.html[Inara] generates such a container from an interface, and one factory per ViewModel, so that no constructor call is written by hand.
+Follow https://kosi-libs.org/inara/0.5/core/setup.html[its setup], then declare the module:
 
 [source,kotlin]
 .AppModule.kt
@@ -78,7 +78,7 @@ fun AppModule.Companion.business(debug: Boolean) = AppModule(
 ----
 
 One `@DIFactory` per ViewModel generates a function that builds it from the module.
-A screen argument is declared with `with`, or `withNullable` when it can be absent (see https://kosi-libs.org/inara/0.1.0/core/arguments.html[Inara's arguments]):
+A screen argument is declared with `with`, or `withNullable` when it can be absent (see https://kosi-libs.org/inara/0.5/core/arguments.html[Inara's arguments]):
 
 [source,kotlin]
 .VMFactory.kt
