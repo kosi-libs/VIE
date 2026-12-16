@@ -6,9 +6,6 @@ You need it only to write a probe or an inspector of your own, or to understand 
 The messages are in `vie-timemachine-shared`, and their KDoc documents every field.
 Frames are shown indented below; on the wire, each is a single line.
 
-NOTE: The protocol types expose `kotlin.uuid.Uuid` and `kotlin.time.Instant`, which are still experimental in Kotlin.
-Code that uses them, such as an inspector reading `VIEObservation`, must opt in with `-opt-in=kotlin.uuid.ExperimentalUuidApi` and `-opt-in=kotlin.time.ExperimentalTime`.
-
 
 [#transport]
 == Transport
