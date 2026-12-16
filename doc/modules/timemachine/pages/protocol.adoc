@@ -387,10 +387,10 @@ The probe answers at once with `intervention-result`, which says whether it acce
 | Failure reason | Meaning
 
 | `UnknownViewModel`
-| The probe knows no live ViewModel with that identifier, and a closed one is not known any more.
+| The probe knows no live ViewModel with that identifier: it never knew one, or the ViewModel was closed before the request arrived.
 
 | `ClosedViewModel`
-| The ViewModel can no longer receive anything: it was closed, possibly while the request was handled, or garbage-collected without having been cleared.
+| The ViewModel was closed while the probe handled the request: cleared, or garbage-collected without having been cleared.
 
 | `NotSerializable`
 | The ViewModel's type for that kind was reported as not `@Serializable`.
