@@ -1,6 +1,7 @@
 .TimeMachine
 * xref:index.adoc[]
 * xref:setup.adoc[]
+** xref:setup.adoc#install[Adding the dependency]
 ** xref:setup.adoc#start[Starting the probe]
 ** xref:setup.adoc#host[Reaching the inspector]
 ** xref:setup.adoc#middleware[Installing the middleware]

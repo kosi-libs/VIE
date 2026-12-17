@@ -3,6 +3,32 @@
 The probe has two parts: `TimeMachine.start`, called once when your application starts, and `TimeMachine.middleware()`, installed in each ViewModel you want to observe.
 
 
+[#install]
+== Adding the dependency
+
+The probe is the `vie-timemachine-client` artifact.
+Add it to the module that builds the middleware lists of your ViewModels, for `TimeMachine.middleware()`, and to each module that holds an entry point of your application, for `TimeMachine.start`:
+
+[source,kotlin,subs="verbatim,attributes"]
+.build.gradle.kts
+----
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("org.kodein.arch.vie:vie-timemachine-client:{version}")
+        }
+    }
+}
+----
+
+A module of a single platform, such as an Android application, adds it to its `dependencies`, as it does xref:core:setup.adoc#jvm-or-android-only[VIE itself].
+In a SwiftUI application, the module that builds the framework takes it, without exporting it (see <<swiftui>>).
+The demo adds it to `demo-shared`, which builds the lists, and to each of its applications.
+
+With that alone, the inspector shows each object as its `toString()`.
+To show its JSON, and to send objects back, the module that declares the contracts also applies the kotlinx-serialization plugin (see <<serializable>>).
+
+
 [#start]
 == Starting the probe
 
