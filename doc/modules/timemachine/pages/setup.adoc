@@ -190,6 +190,36 @@ fun newCounterVM(store: CounterStore, debug: Boolean) = CounterVM(
 )
 ----
 
+Give that parameter no default when a dependency-injection framework builds the ViewModel.
+Inara's `@DIFactory`, and Koin's compiler plugin under its `skipDefaultValues` option, prefer a default to what the module provides.
+The ViewModel then gets the default list, without the probe, and nothing says so: it is only missing from the inspector.
+
+With xref:guides:dependency-injection.adoc#inara[Inara], give the module one member per screen, typed by its contract:
+
+[source,kotlin]
+.AppModule.kt
+----
+@DIModule
+interface AppModule {
+    // ...
+    fun counterMiddlewares(): List<VIEMiddleware<CounterVIE.Model, CounterVIE.Intent, CounterVIE.Signal>> // <1>
+
+    companion object
+}
+
+fun AppModule.Companion.business(debug: Boolean) = AppModule(
+    // ...
+    counterMiddlewares = Binding.provider { // <2>
+        listOfNotNull(
+            if (debug) VIELoggingMiddleware("Counter") else null,
+            TimeMachine.middleware(),
+        )
+    },
+)
+----
+<1> `@DIFactory` hands it to the `middlewares` parameter of `CounterVM`, which has its type.
+<2> `provider`, not `single`: each ViewModel gets a list of its own.
+
 `TimeMachine.middleware()` takes its Model, Intent and Signal types from the list it is put in.
 Where nothing gives the call an expected type, such as a local `val`, name them: `TimeMachine.middleware<Model, Intent, Signal>()`.
 
