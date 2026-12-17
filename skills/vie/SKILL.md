@@ -62,8 +62,11 @@ for — apply it in three ways:
 
 1. Read `references/bad-practices.md`.
 2. Read every file that declares or touches a VIE contract, ViewModel, or view in scope.
-3. For each anti-pattern in the checklist, decide if it actually applies — don't flag something
-   the checklist doesn't cover, and don't invent stylistic complaints VIE has no opinion on.
+3. Run each anti-pattern's **Grep** over the whole scope, not only over the files of step 2: the
+   TimeMachine rules match files that touch no contract, the entry points that start the probe
+   (#19) and the DI modules or factories that build the middleware lists (#20, #21). Then, for
+   each anti-pattern in the checklist, decide if it actually applies — don't flag something the
+   checklist doesn't cover, and don't invent stylistic complaints VIE has no opinion on.
 4. Report findings grouped by severity, each with `file:line`, what's wrong, why it matters, and
    the concrete fix (a short snippet, not a lecture). If nothing is wrong, say so plainly.
 
