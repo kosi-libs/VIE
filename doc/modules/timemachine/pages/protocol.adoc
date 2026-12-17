@@ -452,7 +452,7 @@ A late row turns any of the last four into _success_, _failed_ included, as afte
 A late result turns _timed out_ into _failed_ or into _accepted, not observed_.
 Eviction never changes a status.
 
-The probe can drive its ViewModel at all because a middleware is handed the ViewModel it is installed on, through `onAttached` (see xref:core:middlewares.adoc[]).
+The probe can drive its ViewModel at all because a middleware is handed the ViewModel it is installed on, through `onAttached` (see xref:core:middlewares.adoc#on-attached[Knowing the ViewModel]).
 
 
 [#compatibility]
