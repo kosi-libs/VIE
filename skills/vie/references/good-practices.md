@@ -378,6 +378,14 @@ is built:
 ```kotlin
 TimeMachine.start(TimeMachineConfig(appName = "MyApp", enabled = isDebug))   // once, early
 
+// CounterVM as above, taking its list from whoever builds it instead of `debug`:
+class CounterVM(
+    private val store: CounterStore,
+    middlewares: List<VIEMiddleware<Model, Intent, Signal>>,   // no default: see below
+) : CounterVIE, VIEViewModel<Model, Intent, Signal>(Model(count = 0), middlewares) {
+    // process() as above
+}
+
 CounterVM(
     store = store,
     middlewares = listOf(
