@@ -28,6 +28,17 @@ The demo adds it to `demo-shared`, which builds the lists, and to each of its ap
 With that alone, the inspector shows each object as its `toString()`.
 To show its JSON, and to send objects back, the module that declares the contracts also applies the kotlinx-serialization plugin (see <<serializable>>).
 
+An Android application needs the `android.permission.INTERNET` permission, even to reach the inspector through `localhost`, and the probe does not bring it: without it, the probe never connects.
+An application that has no other use for the permission, and only enables the probe in its debug builds, can declare it for them alone:
+
+[source,xml]
+.src/debug/AndroidManifest.xml
+----
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>
+----
+
 
 [#start]
 == Starting the probe
