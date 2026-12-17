@@ -397,4 +397,5 @@ CounterVM(
 
 Build one list per ViewModel — the probe serves exactly one — so a DI module provides it with a
 per-ViewModel binding, never a singleton, and the ViewModel takes it as a `middlewares` parameter
-with no default: a default outranks what the module provides.
+with no default: with Inara's `@DIFactory`, or Koin's compiler plugin under its `skipDefaultValues`
+option, a default outranks what the module provides (see `bad-practices.md` #22).
