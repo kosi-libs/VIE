@@ -283,11 +283,14 @@ Navigation out of the screen arrives either as a plain callback parameter (`goBa
 supplied by the caller, or as a `Signal.Effect` handled inside `SignalEffect { }` — not by the view
 reaching into the ViewModel or a navigation singleton directly.
 
-A ViewModel is identified, under its owner, by its concrete class and its `key`. Several instances
-of one ViewModel class (e.g. a list of detail screens) need a distinct `key` each, or they share
-one ViewModel; views of different classes need none, and the same `key` on two classes is fine.
-Type `newVM`'s lambda with the concrete class: one typed `VIEViewModel<…>` gets no class
-discrimination, so such views are told apart by their `key` alone.
+A ViewModel is identified, under its owner, by its concrete class and its `key`, and with a `key`,
+or on the web, by the class's simple name only. Several instances of one ViewModel class (e.g. a
+list of detail screens) need a distinct `key` each, or they share one ViewModel; views of different
+classes need none, and the same `key` on two classes is fine unless they share a simple name
+(`feature.list.ListVM` and `feature.picker.ListVM`): those collide, each replacing and clearing the
+other's ViewModel, and on the web even without a `key`. Type `newVM`'s lambda with the concrete
+class: one typed `VIEViewModel<…>` gets no class discrimination, so such views are told apart by
+their `key` alone.
 
 ### Signals in the view
 

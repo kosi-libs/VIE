@@ -250,10 +250,11 @@ class with no distinct `key` — instances in a loop, for example. Or a `newVM` 
 **Grep:** every `VIEView(` with no `key` inside `items(...)`/`forEach`, and every `newVM` lambda
 whose return type is written out as `VIEViewModel<`.
 
-**Why:** a ViewModel is identified under its owner by its concrete class and its `key`. Two views
-of one class and one `key` (or none) get one ViewModel, so instances collapse onto the first. A
-lambda typed `VIEViewModel<…>` is filed under `VIEViewModel` whatever it builds, so two such views
-of different classes with the same `key` collide, and the second fails with a `ClassCastException`.
+**Why:** a ViewModel is identified under its owner by its concrete class and its `key` (with a
+`key`, or on the web, by the class's simple name). Two views of one class and one `key` (or none)
+get one ViewModel, so instances collapse onto the first. A lambda typed `VIEViewModel<…>` is filed
+under `VIEViewModel` whatever it builds, so two such views of different classes with the same `key`
+collide, and the second fails with a `ClassCastException`.
 
 **Fix:** pass a distinct `key` to each instance: derived from the item's identity for a list
 (`key = id.toString()`). Let `newVM` return the concrete class.
