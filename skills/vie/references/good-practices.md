@@ -388,12 +388,16 @@ class CounterVM(
 
 CounterVM(
     store = store,
-    middlewares = listOf(
-        VIELoggingMiddleware("Counter"),
+    middlewares = listOfNotNull(
+        if (isDebug) VIELoggingMiddleware("Counter") else null,
         TimeMachine.middleware(),   // last: nearest the source, sees what the view posted
     ),
 )
 ```
+
+`VIELoggingMiddleware` is built in debug builds only — with `if … else null`, not `takeIf`, since
+it prints `START` as soon as it is built — while `TimeMachine.middleware()` needs no guard: it does
+nothing while the probe does not run.
 
 Build one list per ViewModel — the probe serves exactly one — so a DI module provides it with a
 per-ViewModel binding, never a singleton, and the ViewModel takes it as a `middlewares` parameter

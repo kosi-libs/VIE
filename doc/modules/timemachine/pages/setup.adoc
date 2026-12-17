@@ -125,10 +125,11 @@ Install `TimeMachine.middleware()` in each ViewModel you want to observe, _last_
 ----
 class CounterVM(
     private val store: CounterStore,
+    debug: Boolean,
 ) : CounterVIE, VIEViewModel<Model, Intent, Signal>(
     firstModel = Model(count = 0),
-    middlewares = listOf(
-        VIELoggingMiddleware("Counter"),
+    middlewares = listOfNotNull(
+        if (debug) VIELoggingMiddleware("Counter") else null,
         TimeMachine.middleware(), // <1>
     ),
 ) {
@@ -138,6 +139,9 @@ class CounterVM(
 <1> Last, so nearest the source: it reports models as `update { }` produced them, intents as the view posted them and signals as the ViewModel emitted them, before any other middleware filters or transforms them.
 
 Models go through the middlewares in the same order as intents and signals: a middleware installed after the probe can change or drop the models it reports.
+
+The logging middleware is built in debug builds only, as xref:core:middlewares.adoc#logging[its page] advises.
+`TimeMachine.middleware()` needs no such guard: while the probe does not run, it returns a middleware that does nothing.
 
 When the ViewModel takes its `middlewares` as a constructor parameter, install the middleware wherever the ViewModel is built, such as a dependency-injection definition or a factory:
 
@@ -151,8 +155,13 @@ class CounterVM(
     // ...
 }
 
-fun newCounterVM(store: CounterStore) =
-    CounterVM(store, listOf(VIELoggingMiddleware("Counter"), TimeMachine.middleware()))
+fun newCounterVM(store: CounterStore, debug: Boolean) = CounterVM(
+    store,
+    listOfNotNull(
+        if (debug) VIELoggingMiddleware("Counter") else null,
+        TimeMachine.middleware(),
+    ),
+)
 ----
 
 `TimeMachine.middleware()` takes its Model, Intent and Signal types from the list it is put in.
