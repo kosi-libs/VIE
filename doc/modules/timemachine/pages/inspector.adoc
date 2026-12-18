@@ -6,10 +6,13 @@ The inspector is the desktop app that shows what the probes stream, and sends ob
 [#running]
 == Running the inspector
 
-The inspector is a Compose Desktop app, run from a checkout of VIE:
+The inspector is a Compose Desktop app, run from a checkout of VIE.
+Check out the tag of the version of VIE your probe uses, so that the two speak the same protocol (see xref:protocol.adoc#handshake[the handshake]):
 
-[source,bash]
+[source,bash,subs="verbatim,attributes"]
 ----
+git clone --branch v{version} https://github.com/kosi-libs/VIE.git
+cd VIE
 ./gradlew :timemachine:timemachine-server:run
 ----
 
