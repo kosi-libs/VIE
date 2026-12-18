@@ -153,8 +153,8 @@ Brings `ViewModel` and coroutines along.
 Brings the Compose runtime along.
 A SwiftUI app leaves it out.
 
-For the requirements, the test helpers, single-platform projects and the supported platforms, see the https://kosi-libs.org/vie/0.2/core/setup.html[setup page].
-For SwiftUI, see the https://kosi-libs.org/vie/0.2/guides/swiftui.html[SwiftUI guide].
+For the requirements, the test helpers, single-platform projects and the supported platforms, see the https://kosi-libs.org/vie/latest/core/setup.html[setup page].
+For SwiftUI, see the https://kosi-libs.org/vie/latest/guides/swiftui.html[SwiftUI guide].
 
 
 == Documentation
@@ -175,7 +175,7 @@ Install it in a project that uses VIE:
 npx skills add kosi-libs/VIE
 ----
 
-For the Claude Code plugin and the other ways to install it, see the https://kosi-libs.org/vie/0.2/ai-skill.html[agent skill guide].
+For the Claude Code plugin and the other ways to install it, see the https://kosi-libs.org/vie/latest/ai-skill.html[agent skill guide].
 
 == Developed by
 
