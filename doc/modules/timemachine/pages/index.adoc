@@ -4,8 +4,9 @@ TimeMachine is a live inspector for VIE ViewModels.
 A _probe_ in your application streams every Model, Intent and Signal of the ViewModels it observes to the _inspector_, a desktop app that shows them as a timeline per ViewModel.
 The inspector can also send an object back into a live ViewModel, to drive it into a state that is hard to reach by hand.
 
-IMPORTANT: TimeMachine is not published yet.
-Its modules build from a checkout of VIE, where the task-list demo in `demo/` has the probe wired in.
+WARNING: TimeMachine is experimental: its API and its protocol may change from one minor version to the next.
+The probe is published with VIE, as `vie-timemachine-client`.
+The inspector is not: it runs from a checkout of VIE (see xref:inspector.adoc#running[Running the inspector]), where the task-list demo in `demo/` has the probe wired in.
 
 
 [#scope]

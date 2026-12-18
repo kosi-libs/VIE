@@ -2,9 +2,7 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.kotlin.plugin.serialization)
-    // TimeMachine is still in development: these modules keep the published-module naming and
-    // will be published once they are ready.
-//    alias(libs.plugins.mavenPublish)
+    alias(libs.plugins.mavenPublish)
 }
 
 kotlin {
@@ -46,11 +44,9 @@ kotlin {
     }
 }
 
-// TimeMachine is still in development: these modules keep the published-module naming and
-// will be published once they are ready.
-//mavenPublishing {
-//    pom {
-//        name = "vie-timemachine-shared"
-//        description = "VIE TimeMachine shared components between client and server"
-//    }
-//}
+mavenPublishing {
+    pom {
+        name = "vie-timemachine-shared"
+        description = "VIE TimeMachine shared components between client and server"
+    }
+}

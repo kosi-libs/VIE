@@ -1,6 +1,6 @@
 = Setup
 
-VIE ships three artifacts:
+VIE ships four artifacts:
 
 [cols="2,3"]
 |===
@@ -15,6 +15,9 @@ It has no Compose in it.
 
 | `org.kodein.arch.vie:vie-test`
 | The test helpers: `MockVIE` to test a view, `runVMTest` to test a ViewModel.
+
+| `org.kodein.arch.vie:vie-timemachine-client`
+| The probe of xref:timemachine:index.adoc[TimeMachine], the live inspector for ViewModels: see xref:timemachine:setup.adoc#install[Adding the dependency].
 |===
 
 A project that writes its views in Compose needs `vie-mvi` and `vie-compose`.
