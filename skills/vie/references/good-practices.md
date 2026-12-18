@@ -283,9 +283,14 @@ Navigation out of the screen arrives either as a plain callback parameter (`goBa
 supplied by the caller, or as a `Signal.Effect` handled inside `SignalEffect { }` — not by the view
 reaching into the ViewModel or a navigation singleton directly.
 
-If several instances of the same ViewModel need to coexist in one composition (e.g. a list of
-detail screens), pass a distinct `key` to each `VIEView` call — without it, every `VIEView` of
-the same ViewModel class shares a single ViewModel under one `ViewModelStoreOwner`.
+A ViewModel is identified, under its owner, by its concrete class and its `key`, and with a `key`,
+or on the web, by the class's simple name only. Several instances of one ViewModel class (e.g. a
+list of detail screens) need a distinct `key` each, or they share one ViewModel; views of different
+classes need none, and the same `key` on two classes is fine unless they share a simple name
+(`feature.list.ListVM` and `feature.picker.ListVM`): those collide, each replacing and clearing the
+other's ViewModel, and on the web even without a `key`. Type `newVM`'s lambda with the concrete
+class: one typed `VIEViewModel<…>` gets no class discrimination, so such views are told apart by
+their `key` alone.
 
 ### Signals in the view
 
@@ -343,12 +348,17 @@ it on virtual time (`post`, `advanceUntilIdle()`), and asserts on `model`, `pend
 
 ## Middlewares
 
-`VIEMiddleware` intercepts the three flows as plain `Flow` transformations; every method defaults
-to identity, so override only what you need. When several are supplied, the *last* middleware is
-closest to where values come from and sees them first; the *first* is closest to where they go and
-sees whatever every other middleware already passed through. Models and signals go from the
-ViewModel to the view; intents go from the view to `process`, so the same order holds for all three
-flows.
+`VIEMiddleware` intercepts the three flows as plain `Flow` transformations; every `intercept…`
+method defaults to identity, so override only what you need. `onAttached(vm)` is the one
+non-flow method: a no-op by default, called once from `VIEViewModel`'s `init` with the ViewModel
+the middleware is installed on, for a middleware that has to drive it rather than only observe it.
+A middleware that keeps state from it serves one ViewModel only, so build one instance per
+ViewModel and never share it (a DI singleton, a top-level `val`).
+
+When several are supplied, the *last* middleware is closest to where values come from and sees them
+first; the *first* is closest to where they go and sees whatever every other middleware already
+passed through. Models and signals go from the ViewModel to the view; intents go from the view to
+`process`, so the same order holds for all three flows.
 
 ```kotlin
 middlewares = listOf(
@@ -360,3 +370,39 @@ middlewares = listOf(
 Order the list by what each middleware needs to see, not by habit — a middleware that must
 observe the truly raw values (before any other middleware can filter or transform them) goes
 last; one that should reflect what actually reaches the view (or `process`) goes first.
+
+`TimeMachine.middleware()` — the probe that streams a ViewModel to the TimeMachine inspector — is
+the example of a middleware that goes last: it reports models as `update {}` produced them, intents
+as the view posted them and signals as the ViewModel emitted them, before any other middleware can
+filter or transform them. Start the
+probe once, early, with `enabled` tied to a debug flag, then build the list wherever the ViewModel
+is built:
+
+```kotlin
+TimeMachine.start(TimeMachineConfig(appName = "MyApp", enabled = isDebug))   // once, early
+
+// CounterVM as above, taking its list from whoever builds it instead of `debug`:
+class CounterVM(
+    private val store: CounterStore,
+    middlewares: List<VIEMiddleware<Model, Intent, Signal>>,   // no default: see below
+) : CounterVIE, VIEViewModel<Model, Intent, Signal>(Model(count = 0), middlewares) {
+    // process() as above
+}
+
+CounterVM(
+    store = store,
+    middlewares = listOfNotNull(
+        if (isDebug) VIELoggingMiddleware("Counter") else null,
+        TimeMachine.middleware(),   // last: nearest the source, sees what the view posted
+    ),
+)
+```
+
+`VIELoggingMiddleware` is built in debug builds only — with `if … else null`, not `takeIf`, since
+it prints `START` as soon as it is built — while `TimeMachine.middleware()` needs no guard: it does
+nothing while the probe does not run.
+
+Build one list per ViewModel — the probe serves exactly one — so a DI module provides it with a
+per-ViewModel binding, never a singleton, and the ViewModel takes it as a `middlewares` parameter
+with no default: with Inara's `@DIFactory`, or Koin's compiler plugin under its `skipDefaultValues`
+option, a default outranks what the module provides (see `bad-practices.md` #22).
