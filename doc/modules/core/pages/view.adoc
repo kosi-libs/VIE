@@ -66,7 +66,7 @@ Within one owner, it is identified by its class and by `key`:
 * Without `key`, every `VIEView` of the same ViewModel class shares one ViewModel.
 * With a `key`, each key gets its own ViewModel.
 * Two ViewModels of different classes never share one: the class is the one `newVM` is typed to return, so type it with the concrete class, not with `VIEViewModel<...>`.
-* Two classes with the same simple name, under the same owner and with the same key, collide.
+* Two classes with the same simple name, such as `feature.list.ListVM` and `feature.picker.ListVM`, collide under the same owner when they have the same key, and on the web even without one, where androidx only knows a class by its simple name: each view replaces, and clears, the other's ViewModel.
 
 A key tells apart two screens of the same kind under one owner:
 

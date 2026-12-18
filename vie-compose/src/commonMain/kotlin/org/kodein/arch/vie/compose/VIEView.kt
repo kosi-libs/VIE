@@ -29,7 +29,8 @@ import org.kodein.arch.vie.VIEViewScope
  * @param Signal The one-offs the view reacts to but does not render.
  * @param VM The ViewModel's class, inferred from what [newVM] returns. It is part of the ViewModel's
  *   identity beside [key]: views of two classes under one owner get two ViewModels, as long as [newVM] is
- *   typed with each concrete class.
+ *   typed with each concrete class. Two classes with one simple name can collide: see the ViewModel
+ *   identity section of the documentation.
  * @param newVM Creates the ViewModel instance for this composition, with the owner's [CreationExtras]
  *   as receiver, so `createSavedStateHandle()` is available. Type the lambda with the
  *   concrete class: a lambda typed `VIEViewModel<…>` gets no class discrimination.
@@ -51,7 +52,8 @@ public inline fun <reified Model : VIE.Model, Intent : VIE.Intent, Signal : VIE.
 
 /**
  * The key a ViewModel is filed under in its owner: `<simple name>:<key>`, the [key] alone when the
- * class has no simple name, and `null` without a [key], so that androidx derives its per-class default.
+ * class has no simple name, and `null` without a [key], so that androidx derives its default from the
+ * class's canonical name.
  */
 @PublishedApi
 internal fun viewModelKey(simpleName: String?, key: String?): String? =
