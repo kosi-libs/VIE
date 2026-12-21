@@ -39,17 +39,27 @@ kotlin {
             // public signatures.
             api(projects.vieMvi)
 
-            // Core holds the WebSockets plugin: ktor-client-websockets is an empty shim.
+            // Core holds the WebSockets plugin and the Js engine, which the web targets use:
+            // ktor-client-websockets and ktor-client-js are empty shims. The web is not on CIO, which
+            // ktor lists for it too: there CIO only runs under Node, and fails in a browser.
             //
-            // The probe names its engine (timeMachineEngine) rather than let ktor discover the host
-            // app's, whatever its WebSocket support. An engine dependency also registers itself for the
-            // host app's own HttpClient(), and CIO's priority (0.0) is below every other engine's: it
-            // never replaces the app's default.
+            // Every other platform uses CIO, added below. Every platform names its engine
+            // (timeMachineEngine): ktor would otherwise discover the host app's, whatever its WebSocket
+            // support. An engine dependency also registers itself for the host app's own HttpClient(),
+            // and CIO's priority (0.0) is below every other engine's: it never replaces the app's default.
             implementation(libs.ktor.client.core)
-            implementation(libs.ktor.client.cio)
 
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.kotlinx.coroutines)
+        }
+        jvmMain.dependencies {
+            implementation(libs.ktor.client.cio)
+        }
+        androidMain.dependencies {
+            implementation(libs.ktor.client.cio)
+        }
+        iosMain.dependencies {
+            implementation(libs.ktor.client.cio)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
