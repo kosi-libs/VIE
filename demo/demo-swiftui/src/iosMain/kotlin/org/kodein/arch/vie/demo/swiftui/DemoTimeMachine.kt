@@ -12,7 +12,7 @@ import kotlin.native.Platform
  * It has to run before the first ViewModel is built: a probe started later only observes the
  * ViewModels built after it. A debug binary stands for the debug build, which is what Xcode's Debug
  * configuration links. The simulator reaches an inspector on this Mac as `localhost`; a device needs
- * the Mac's address, as the config's `host`.
+ * the inspector opened to the network, and the Mac's address as the config's `host`.
  */
 @OptIn(ExperimentalNativeApi::class)
 fun startTimeMachine() {

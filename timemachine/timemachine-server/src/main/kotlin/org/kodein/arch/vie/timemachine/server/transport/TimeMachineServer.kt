@@ -3,6 +3,8 @@ package org.kodein.arch.vie.timemachine.server.transport
 import io.ktor.server.application.install
 import io.ktor.server.application.serverConfig
 import io.ktor.server.cio.CIO
+import io.ktor.server.cio.CIOApplicationEngine
+import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.connector
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.routing.routing
@@ -16,11 +18,14 @@ import io.ktor.websocket.Frame
 import io.ktor.websocket.FrameTooBigException
 import io.ktor.websocket.readText
 import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -34,11 +39,18 @@ import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.model.DefaultMaxChars
 import org.kodein.arch.vie.timemachine.server.model.Limits
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
+import org.kodein.arch.vie.timemachine.server.model.Reach
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
+import java.io.IOException
 import java.net.BindException
+import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.net.ServerSocket
+import java.net.Socket
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.time.Clock
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 
@@ -46,9 +58,14 @@ import kotlin.time.Duration.Companion.seconds
  * The inspector's WebSocket server: turns each probe connection's frames into [TimeMachineEvent]s
  * posted to [store], whose commands [connections] executes.
  *
- * Bound to all interfaces, so that a probe on a device can reach it. Every connection is pinged
- * every [pingPeriod], and closed when a pong takes longer than [timeout], so that a half-open one is
- * noticed.
+ * Bound to the loopback addresses only, until [setReach] opens it to the network, so that a probe on a
+ * device can reach it. Every connection is pinged every [pingPeriod], and closed when a pong takes longer
+ * than [timeout], so that a half-open one is noticed.
+ *
+ * A change of reach or of port builds another engine, and closes every connection: a probe that can still
+ * reach the listener connects again. A change that fails leaves the listener as it was, and says so in
+ * [ListenerState.Listening.refused]. A change of port that fails closes nothing; a change of reach has to
+ * stop the listener to try it.
  *
  * A connection's first frame must be a text frame holding a [TimeMachineClientMessage.Hello], within
  * [handshakeTimeout]; otherwise the connection is closed with a reason saying what arrived instead,
@@ -66,6 +83,8 @@ import kotlin.time.Duration.Companion.seconds
  * 12 Mi characters of three bytes each. Only the defaults are tied: the server does not know the
  * limits its store was given.
  *
+ * @param port The port [start] listens on. 0 lets the system pick one, on the IPv4 loopback alone.
+ * @param rememberPort Told the port asked of [setPort], once it is listened on.
  * @param pingPeriod How often each connection is pinged.
  * @param timeout How long a pong may take before its connection is closed. An application a debugger
  *   suspends whole, as IDEs do by default on a breakpoint, answers no ping: its connection is closed
@@ -78,7 +97,8 @@ import kotlin.time.Duration.Companion.seconds
 class TimeMachineServer(
     private val store: TimeMachineStore,
     private val connections: TimeMachineConnections,
-    private val port: Int = TimeMachineConnection.port,
+    port: Int = TimeMachineConnection.port,
+    private val rememberPort: (Int) -> Unit = {},
     private val pingPeriod: Duration = 5.seconds,
     private val timeout: Duration = 10.seconds,
     private val handshakeTimeout: Duration = 10.seconds,
@@ -87,11 +107,17 @@ class TimeMachineServer(
 
     private val nextId = AtomicLong()
 
-    /** Held by each attempt to listen, so that two retries cannot build two engines. */
+    /** Held by each change of the listener, so that two cannot build two engines. */
     private val listening = Mutex()
 
-    /** Whether the last attempt failed, read under [listening]: the store's state may not show it yet. */
+    // What is listened on, or was last tried, and how that went: read and written under [listening], for the
+    // store's state may not show it yet.
+    private var port = port
+    private var reach = Reach.ThisComputer
     private var failed = false
+
+    /** Whether [port] was asked of [setPort] and has not been listened on yet. */
+    private var unsaved = false
 
     /**
      * The engine's own coroutines fail on their own, besides [start] throwing: a failed bind is one. Left
@@ -103,10 +129,11 @@ class TimeMachineServer(
         e.printStackTrace()
     }
 
+    /** The engine that listens, or the last one that tried. */
     @Volatile
-    private var server = engine()
+    private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? = null
 
-    private fun engine() = embeddedServer(
+    private fun engine(reach: Reach, port: Int) = embeddedServer(
         CIO,
         serverConfig {
             parentCoroutineContext = engineFailures
@@ -122,10 +149,22 @@ class TimeMachineServer(
             }
         },
     ) {
-        connector {
-            host = "0.0.0.0"
-            port = this@TimeMachineServer.port
+        val listenPort = port
+        for (address in hosts(reach, listenPort)) {
+            connector {
+                host = address
+                this.port = listenPort
+            }
         }
+    }
+
+    /**
+     * The addresses a listener of [reach] binds. A probe's `localhost` may resolve to either loopback, so
+     * both are bound where the computer has both; the system would pick a port for each when asked for 0.
+     */
+    private fun hosts(reach: Reach, port: Int): List<String> = when (reach) {
+        Reach.Network -> listOf("0.0.0.0")
+        Reach.ThisComputer -> if (port != 0 && hasIpv6Loopback()) listOf("127.0.0.1", "::1") else listOf("127.0.0.1")
     }
 
     /**
@@ -133,12 +172,11 @@ class TimeMachineServer(
      * never throws, except the cancellation of the calling coroutine, which reports nothing.
      */
     suspend fun start() {
-        listening.withLock { listen() }
+        listening.withLock { report(open(reach, port)) }
     }
 
     /**
-     * Listens again after a failure, on a new engine, since one cannot start twice: reports
-     * [ListenerState.Starting], then the outcome, as [start] does.
+     * Listens again after a failure: reports [ListenerState.Starting], then the outcome, as [start] does.
      *
      * Does nothing unless the listener has failed, so a listening server's connections are never
      * cut off.
@@ -146,32 +184,112 @@ class TimeMachineServer(
     suspend fun retry() {
         listening.withLock {
             if (!failed) return
-            server.stop(0, 0)
-            server = engine()
             store.post(TimeMachineEvent.ListenerChanged(ListenerState.Starting))
-            listen()
+            report(open(reach, port))
         }
     }
 
-    private suspend fun listen() {
+    /** Listens for [reach] instead, on the same port. Does nothing when it already does. */
+    suspend fun setReach(reach: Reach) {
+        listening.withLock { move(reach, port) }
+    }
+
+    /** Listens on [port] instead, with the same reach. Does nothing when it already does. */
+    suspend fun setPort(port: Int) {
+        listening.withLock {
+            if (port == this.port && !failed) return
+            unsaved = true
+            move(reach, port)
+        }
+    }
+
+    /**
+     * Listens on [toReach] and [toPort] with another engine. When that fails, listens as before and reports
+     * what was refused; when nothing was listening, reports the failure.
+     *
+     * Another port is opened before the engine is stopped, the two not being in each other's way. The same
+     * port has to be left first.
+     */
+    private suspend fun move(toReach: Reach, toPort: Int) {
+        if (!failed && toReach == reach && toPort == port) return
+        val previous = server
+        val wasListening = !failed && previous != null
+        val samePort = toPort == port
+        if (wasListening && samePort) previous.stopSuspend(0, StopTimeoutMillis)
+        var outcome = if (wasListening && samePort) openReleased(toReach, toPort) else open(toReach, toPort)
+        if (wasListening && outcome is ListenerState.Failed) {
+            unsaved = false
+            val refused = ListenerState.Refused(toPort, toReach, outcome.reason, outcome.message)
+            val back = if (samePort) {
+                // Without asking who answers on the port: the inspector was listening there, whoever came to
+                // share it since, and binding tells whether it still can.
+                openReleased(reach, port, askFirst = false)
+            } else {
+                ListenerState.Listening(port, reach)
+            }
+            outcome = if (back is ListenerState.Listening) back.copy(refused = refused) else back
+        } else {
+            if (wasListening && !samePort) previous.stopSuspend(0, StopTimeoutMillis)
+            reach = toReach
+            port = toPort
+        }
+        report(outcome)
+    }
+
+    /** As [open], on a port the engine just stopped may not have left yet: tried again for a moment while it is in use. */
+    private suspend fun openReleased(reach: Reach, port: Int, askFirst: Boolean = true): ListenerState {
+        repeat(RebindAttempts - 1) {
+            val outcome = open(reach, port, askFirst)
+            if (outcome !is ListenerState.Failed || outcome.reason != ListenerState.Failed.Reason.PortInUse) return outcome
+            delay(RebindDelay)
+        }
+        return open(reach, port, askFirst)
+    }
+
+    /**
+     * Listens on [reach] and [port] with a new engine, since one cannot start twice: the state that ends
+     * in, [ListenerState.Listening] or [ListenerState.Failed]. A failed engine holds nothing.
+     *
+     * @param askFirst Whether a port something already answers on is left alone: see [isAnswering].
+     */
+    private suspend fun open(reach: Reach, port: Int, askFirst: Boolean = true): ListenerState {
+        if (askFirst && port != 0 && withContext(Dispatchers.IO) { isAnswering(port, reach) }) {
+            return ListenerState.Failed(ListenerState.Failed.Reason.PortInUse, "Another program answers on port $port", port, reach)
+        }
+        val before = server
+        val engine = engine(reach, port)
+        server = engine
         try {
-            server.startSuspend(wait = false)
+            engine.startSuspend(wait = false)
         } catch (e: Exception) {
+            // Some of its addresses may be bound, when another one could not be.
+            engine.stop(0, 0)
+            // What still listens, when this was another port, stays what [stop] stops.
+            server = before
             // A cancellation is reported only when it is not this coroutine's: CIO may throw the bind
             // failure wrapped in one.
             currentCoroutineContext().ensureActive()
-            failed = true
-            store.post(TimeMachineEvent.ListenerChanged(listenerFailure(e)))
-            return
+            return listenerFailure(e).copy(port = port, reach = reach)
         }
-        failed = false
         // Already complete once start returns; it would never complete after a failure.
-        val bound = server.engine.resolvedConnectors().first().port
-        store.post(TimeMachineEvent.ListenerChanged(ListenerState.Listening(bound)))
+        return ListenerState.Listening(engine.engine.resolvedConnectors().first().port, reach)
+    }
+
+    private fun report(outcome: ListenerState) {
+        failed = outcome is ListenerState.Failed
+        if (outcome is ListenerState.Listening) {
+            // A port asked as 0 is the system's choice: kept, so that a change of reach stays on it.
+            port = outcome.port
+            if (unsaved) {
+                unsaved = false
+                rememberPort(outcome.port)
+            }
+        }
+        store.post(TimeMachineEvent.ListenerChanged(outcome))
     }
 
     fun stop() {
-        server.stop(0, 0)
+        server?.stop(0, 0)
     }
 
     private suspend fun DefaultWebSocketServerSession.serve(id: ConnectionId) {
@@ -252,6 +370,41 @@ class TimeMachineServer(
     private fun String.excerpt(): String = if (length <= 100) this else "${take(100)}…"
 }
 
+/** How long a stopped engine is given to close its connections. */
+private const val StopTimeoutMillis = 2_000L
+
+private val RebindDelay = 100.milliseconds
+
+/** How many times a port just left is tried, [RebindDelay] apart. */
+private const val RebindAttempts = 10
+
+/** How long a connection to a port of this computer is given: a listener accepts at once. */
+private const val AnswerTimeoutMillis = 200
+
+/**
+ * Whether something already answers on [port] of this computer, at the addresses a listener of [reach]
+ * would be found at. A bind does not always tell: macOS lets one program listen on one address of the
+ * computer and another on every interface, on the same port, and says nothing to either.
+ */
+private fun isAnswering(port: Int, reach: Reach): Boolean {
+    val addresses = listOf("127.0.0.1", "::1") + if (reach == Reach.Network) localAddresses() else emptyList()
+    return addresses.any { address ->
+        try {
+            Socket().use { it.connect(InetSocketAddress(InetAddress.getByName(address), port), AnswerTimeoutMillis) }
+            true
+        } catch (_: IOException) {
+            false
+        }
+    }
+}
+
+private fun hasIpv6Loopback(): Boolean = try {
+    ServerSocket().use { it.bind(InetSocketAddress(InetAddress.getByName("::1"), 0)) }
+    true
+} catch (_: IOException) {
+    false
+}
+
 /**
  * The `sequence` of a frame that does not decode, read leniently: `null` unless it is a JSON
  * object holding a whole number there.
@@ -269,8 +422,8 @@ internal fun sequenceIn(text: String): TimeMachineSequence? =
  * cause, and a port in use when that cause is a [BindException].
  *
  * The type tells, not the message, which the system words in its own language. A bind also fails on
- * an address that is not the machine's and on a port the process may not take: listening on every
- * interface, on an unprivileged port, leaves the port in use.
+ * an address that is not the machine's and on a port the process may not take: listening on the
+ * loopbacks it has, or on every interface, on an unprivileged port, leaves the port in use.
  */
 internal fun listenerFailure(thrown: Throwable): ListenerState.Failed {
     val cause = generateSequence(thrown) { it.cause }.last()

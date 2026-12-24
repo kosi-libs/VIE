@@ -62,6 +62,7 @@ data class TimeMachineState(
                 ?: this
         )
         is TimeMachineEvent.ListenerChanged -> Transition(copy(listener = event.listener))
+        TimeMachineEvent.DismissRefusal -> Transition(copy(listener = (listener as? ListenerState.Listening)?.copy(refused = null) ?: listener))
         is TimeMachineEvent.Skipped -> onSkipped(event)
     }
 
