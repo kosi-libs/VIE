@@ -459,11 +459,19 @@ The probe can drive its ViewModel at all because a middleware is handed the View
 == Compatibility
 
 The protocol version is an integer, 1 for now.
-It is bumped by hand when the wire changes in a way an older peer would not understand.
+It is bumped by hand, when a change to the wire would make a peer of the previous version misread a frame, or leave either side unable to decode one it needs:
+
+* a field is removed, renamed, retyped or made nullable, or its meaning changes;
+* a field is added that has no default, since the previous version does not send it;
+* an enum gains a constant, or the result of an intervention a new kind;
+* a message is added that the other side has to understand, or that takes a sequence number, which an inspector that cannot read it leaves missing.
+
+A field added with a default does not bump it, as long as a peer that ignores it still reads the frame right.
 It is not the version of an artifact, and nothing in the build generates it.
 
-Two peers can talk when their versions are equal.
-Otherwise, the inspector answers `rejected` with its own version, and closes the connection:
+From version 2 on, an inspector accepts the probes of its own protocol version and of the one before, so that the inspector can be updated ahead of the applications: it reads what such a probe sends, and sends it only what that version understands.
+Version 1 has none before it: until version 2, two peers can talk when their versions are equal.
+An inspector that refuses a probe answers `rejected` with its own version, and closes the connection:
 
 [source,json]
 .The answer to a probe that speaks another version
@@ -473,6 +481,7 @@ Otherwise, the inspector answers `rejected` with its own version, and closes the
 
 The probe prints both versions once, however many times it retries, and names what to update: its own dependency when the inspector's version is the newer, the inspector otherwise.
 The inspector shows one notice per session, counting the attempts, which the developer can dismiss.
+It links the latest release for a probe newer than itself, and <<versions,the table of versions>> for an older one.
 
 A difference in versions is the normal case, not an edge: the probe is a library that applications ship, and the inspector runs from a checkout.
 That is why the version is checked on the wire, and not assumed.
@@ -485,7 +494,21 @@ Across all versions:
 * `rejected` stays `{"#type":"rejected","protocolVersion":<Int>}`.
 
 A later version may add fields to them, and never removes or retypes these.
-Since `TimeMachineJson` ignores unknown keys, any later `hello` decodes as a version 1 `hello`, and is rejected on its version.
+Since `TimeMachineJson` ignores unknown keys, any later `hello` decodes as a version 1 `hello`, and a version 1 inspector rejects it on its version.
 An inspector rejects for one cause per protocol version, so the two versions are enough to tell why.
 A later version that rejects for another cause bumps the protocol version, and may add a `reason`: an older probe ignores it and still reads both versions.
 A first frame that does not decode as a `hello` is closed.
+
+
+// Inspectors in use link to this section: keep its id.
+[#versions]
+=== Versions
+
+[cols="1,2,4"]
+|===
+| Protocol | VIE version of the application | Inspector
+
+| 1
+| 0.3.x
+| The one of a `v0.3.*` tag of the repository (see xref:inspector.adoc#running[Running the inspector]).
+|===

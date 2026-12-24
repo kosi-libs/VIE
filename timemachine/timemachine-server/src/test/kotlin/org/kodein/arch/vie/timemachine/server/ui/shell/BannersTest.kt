@@ -2,7 +2,11 @@
 
 package org.kodein.arch.vie.timemachine.server.ui.shell
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -10,6 +14,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.uuid.Uuid
+import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 
@@ -27,6 +32,48 @@ class BannersTest {
             assertEquals(1, onAllNodes(hasText("Rejected a connection from Demo", substring = true)).fetchSemanticsNodes().size)
             onNodeWithText("Dismiss").performClick()
             assertEquals(1, dismissed)
+        }
+    }
+
+    /** A session name as long as a developer may give one, so that the actions are seen to keep their place. */
+    private val longName = "Demo application on the integration tablet, staging backend"
+
+    @Test
+    fun `a rejection banner links a newer probe to the latest release, and an older one to the table of versions`() {
+        val opened = mutableListOf<String>()
+        val handler = object : UriHandler {
+            override fun openUri(uri: String) {
+                opened += uri
+            }
+        }
+        fun click(protocolVersion: Int, label: String, advice: String) {
+            val notice = RejectionNotice(session, longName, protocolVersion, attempts = 1, lastAttemptAt = Demo.now)
+            contentTest(content = { CompositionLocalProvider(LocalUriHandler provides handler) { RejectionBanner(notice) {} } }) {
+                assertEquals(1, onAllNodes(hasText(advice, substring = true)).fetchSemanticsNodes().size)
+                onNodeWithText("Dismiss").assertIsDisplayed()
+                onNodeWithText(label).assertIsDisplayed().performClick()
+            }
+        }
+
+        click(TimeMachineConnection.protocolVersion + 1, LatestReleaseLabel, "Update this inspector.")
+        click(TimeMachineConnection.protocolVersion - 1, CompatibleVersionsLabel, "Update the app's VIE dependency, or run an older inspector.")
+
+        assertEquals(listOf(LatestReleaseUrl, VersionsUrl), opened)
+    }
+
+    @Test
+    fun `a link that nothing can open shows its address`() {
+        val handler = object : UriHandler {
+            override fun openUri(uri: String): Unit = throw UnsupportedOperationException("No browser")
+        }
+        val notice = RejectionNotice(session, "Demo", TimeMachineConnection.protocolVersion + 1, attempts = 1, lastAttemptAt = Demo.now)
+        contentTest(content = { CompositionLocalProvider(LocalUriHandler provides handler) { RejectionBanner(notice) {} } }) {
+            assertEquals(0, onAllNodes(hasText(LatestReleaseUrl, substring = true)).fetchSemanticsNodes().size)
+
+            onNodeWithText(LatestReleaseLabel).performClick()
+            waitForIdle()
+
+            onNode(hasText(LatestReleaseUrl, substring = true)).assertIsDisplayed()
         }
     }
 
