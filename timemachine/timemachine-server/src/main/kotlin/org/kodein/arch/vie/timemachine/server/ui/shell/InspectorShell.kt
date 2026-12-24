@@ -54,7 +54,8 @@ import org.kodein.arch.vie.timemachine.server.ui.timeline.TimelineView
 
 /**
  * The window's content over what the store holds: the layout, filled with the panes that read it. The
- * rejection banners can be dismissed, and the cannot-listen screen retried.
+ * notice of a newer release and the rejection banners can be dismissed, and the cannot-listen screen
+ * retried.
  */
 @Composable
 internal fun InspectorShell() {
@@ -81,9 +82,10 @@ internal fun InspectorShell() {
 }
 
 /**
- * The window's layout: the rejection banners, then the sessions, the centre and the right pane (or the
- * empty or cannot-listen screen when there is nothing to browse), then the status bar. Each part comes
- * in as a slot, so that what fills them can be the store's panes, or anything else.
+ * The window's layout: the notice of a newer release, the rejection banners, then the sessions, the centre
+ * and the right pane (or the empty or cannot-listen screen when there is nothing to browse), then the
+ * status bar. Each part comes in as a slot, so that what fills them can be the store's panes, or anything
+ * else.
  *
  * Under [CompactBelow] of width the sessions are a rail and a drawer, and the right pane can be folded
  * away; [LocalCompact] says so to whatever the slots draw. The centre and the right pane are placed by
@@ -111,6 +113,7 @@ private fun InspectorLayout(
         val centrePane = remember { movableContentOf<Modifier> { currentCentre(it) } }
         val rightPane = remember { movableContentOf<Modifier> { currentRight(it) } }
         Column(Modifier.fillMaxSize()) {
+            notices.release?.let { release -> ReleaseBanner(release) { onIntent(NoticesVIE.Intent.DismissRelease) } }
             notices.rejections.forEach { rejection ->
                 key(rejection.sessionId) { RejectionBanner(rejection) { onIntent(NoticesVIE.Intent.DismissRejection(rejection.sessionId)) } }
             }
