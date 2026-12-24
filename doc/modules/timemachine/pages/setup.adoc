@@ -116,6 +116,14 @@ It retries within seconds at first, then every 30 s once no connection has held 
 * The `localhost` of the Android emulator, or of an Android device connected over USB, is the emulator or the device itself: forward the port with `adb reverse tcp:13229 tcp:13229`.
 * Any other physical device, such as an iPhone, needs the address of the machine the inspector runs on, as `host`.
 
+A device that reaches the inspector at such an address goes through your local network, which both mobile systems guard:
+
+* On iOS, declare `NSLocalNetworkUsageDescription` in the `Info.plist` of your application: it is the reason shown by the prompt that asks the user for that access.
+The connection fails while the access is not granted, and the probe keeps retrying.
+The iOS simulator has no such prompt, so try it on a device.
+* On Android 17 and later, an application that targets API 37 or higher also needs the `android.permission.ACCESS_LOCAL_NETWORK` permission: declare it in its manifest, next to `INTERNET`, and request it at runtime.
+Without it, the connection usually just times out.
+
 
 [#large-models]
 == Large models
