@@ -21,7 +21,8 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
  *   a middleware that does nothing.
  * @property host The inspector's host. The `localhost` default reaches an inspector on the same
  *   machine, which covers desktop apps, the Android emulator (through `adb reverse`) and the iOS
- *   simulator; a physical device on wifi needs the inspector machine's address.
+ *   simulator; a physical device on wifi needs the inspector opened to the network, and the
+ *   inspector machine's address.
  * @property port The inspector's port. Invalid outside 1..65535.
  * @property bufferSize How many messages wait for the inspector, e.g. while it is not connected, before
  *   the oldest are dropped. Dropped messages are reported to the inspector as a gap. A waiting message

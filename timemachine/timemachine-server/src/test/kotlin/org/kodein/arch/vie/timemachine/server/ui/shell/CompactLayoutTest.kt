@@ -335,12 +335,12 @@ class CompactLayoutTest {
         // Only the Detail tab's: the selected row has none of its own.
         assertEquals(1, onAllNodesWithText("Edit & intervene").fetchSemanticsNodes().size)
         assertTrue(shown(CompactSecurityReminder))
-        assertFalse(shown(SecurityReminder))
+        assertFalse(shown(LocalSecurityReminder))
         assertTrue(shown("Edit"))
         assertFalse(shown("Edit & replace"))
 
         resize(1440.dp)
-        until { shown(SecurityReminder) }
+        until { shown(LocalSecurityReminder) }
         until { onAllNodesWithText("Edit & intervene").fetchSemanticsNodes().size == 2 }
         assertFalse(shown(CompactSecurityReminder))
         assertTrue(shown("Edit & replace"))

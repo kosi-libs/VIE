@@ -36,7 +36,7 @@ class NoticesPaneTest {
             },
             block = {
                 runCurrent()
-                assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed.Reason.PortInUse, "Address already in use"), model.screen)
+                assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed(ListenerState.Failed.Reason.PortInUse, "Address already in use")), model.screen)
                 post(NoticesVIE.Intent.Retry)
                 runCurrent()
                 assertEquals(1, retried)
@@ -124,7 +124,7 @@ class NoticesPaneTest {
             assertEquals(NoticesVIE.Screen.Empty, model.screen)
         }
         runVMTest(newVM = { NoticesVM(inspector("cannotListen")) }) {
-            assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed.Reason.PortInUse, "Address already in use"), model.screen)
+            assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed(ListenerState.Failed.Reason.PortInUse, "Address already in use")), model.screen)
         }
         runVMTest(newVM = { NoticesVM(inspector("disconnected").also { it.selection.selectScope(taskListScope) }) }) {
             assertEquals("Demo", model.disconnected?.name)

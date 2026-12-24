@@ -11,7 +11,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
+import org.kodein.arch.vie.timemachine.server.transport.PortPreferences
 import org.kodein.arch.vie.timemachine.server.transport.TimeMachineConnections
 import org.kodein.arch.vie.timemachine.server.transport.TimeMachineServer
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
@@ -30,10 +32,13 @@ fun main() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val connections = TimeMachineConnections(scope)
     val store = TimeMachineStore(scope, execute = connections::execute)
-    val server = TimeMachineServer(store, connections)
+    val ports = PortPreferences()
+    val server = TimeMachineServer(store, connections, port = ports.load() ?: TimeMachineConnection.port, rememberPort = ports::save)
     val live = Inspector(
         store, InspectorSelection(), PaneVisibility(), InspectorViewModels(), Dispatchers.Default, Clock.System,
         retry = { scope.launch { server.retry() } },
+        setReach = { reach -> scope.launch { server.setReach(reach) } },
+        setPort = { port -> scope.launch { server.setPort(port) } },
     )
     scope.launch { server.start() }
     try {

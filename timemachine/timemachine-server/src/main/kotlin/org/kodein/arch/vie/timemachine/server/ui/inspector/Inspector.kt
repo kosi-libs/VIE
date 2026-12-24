@@ -11,20 +11,26 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
+import org.kodein.arch.vie.timemachine.server.model.Reach
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
+import org.kodein.arch.vie.timemachine.server.transport.localAddressChanges
 import kotlin.time.Clock
 
 
 /**
  * What lives and dies together with one [store]: its [selection] holder, the panes' [visibility],
  * the [viewModels] they live in, the dispatcher their projections run on, the clock, the
- * listener's retry, and the [modelDiffs] its panes share. It is provided at the window root through
+ * listener's controls, and the [modelDiffs] its panes share. It is provided at the window root through
  * [LocalInspector], and closed as a whole, so no ViewModel and no selection outlives the store it
  * reads. The ViewModels of a scope go sooner, with the scope: see [releaseDroppedScopes].
  *
  * @property compute `Dispatchers.Default` live, the test dispatcher in tests.
  * @property clock `Clock.System` live, a fixed or virtual-time clock in tests.
  * @property retry Listens again after a failure.
+ * @property setReach Listens for another [Reach].
+ * @property setPort Listens on another port.
+ * @property addresses What another device may reach this computer at, each time it changes: the system's
+ *   answer live, a fixed one in tests.
  */
 internal class Inspector(
     val store: TimeMachineStore,
@@ -34,6 +40,9 @@ internal class Inspector(
     val compute: CoroutineDispatcher,
     val clock: Clock,
     val retry: () -> Unit,
+    val setReach: (Reach) -> Unit = {},
+    val setPort: (Int) -> Unit = {},
+    val addresses: Flow<List<String>> = localAddressChanges(),
 ) {
 
     /** The diffs of each Model from the one before it, shared by every pane that shows them. */
