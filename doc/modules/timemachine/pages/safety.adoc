@@ -26,6 +26,7 @@ TimeMachine relies on conventions, not on access control:
 
 * the probe looks for the inspector at `localhost` unless you choose another host;
 * the inspector listens on this computer only until you open it to the network, at each launch;
+* the one thing an installed inspector asks of the internet is whether a newer one was released, from GitHub, telling it its own version and nothing of your application;
 * the probe prints a banner when it starts, saying what it streams;
 * a disabled probe opens no socket and does no work, which is how it stays inactive in a release build, though its code, Ktor and Ktor's engine still ship in the binary.
 

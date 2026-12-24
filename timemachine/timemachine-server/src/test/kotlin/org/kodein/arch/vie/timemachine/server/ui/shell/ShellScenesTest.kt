@@ -3,10 +3,13 @@
 package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasText
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 
 
 /**
@@ -24,6 +27,22 @@ class ShellScenesTest {
 
     @Test
     fun `the shell shows a selected ViewModel in both themes`() = showsItsLandmarks(ShellViewModelScenes)
+
+    @Test
+    fun `the shell tells of a newer release over its panes, in both themes`() = showsItsLandmarks(ShellReleaseScenes)
+
+    @Test
+    fun `the notice of a newer release comes above the panes and the other notices`() {
+        val compact = ShellCompactScenes.single { it.name == "compact-release" }
+        val under = ShellReleaseScenes.map { it to hasText("TaskListVM") } +
+            (compact to hasText("Rejected a connection from", substring = true))
+        for ((scene, below) in under) shellSceneTest(scene, dark = false) {
+            fun bounds(matcher: SemanticsMatcher) = onAllNodes(matcher).fetchSemanticsNodes().map { it.boundsInRoot }
+            val notice = bounds(hasText("released with VIE 0.4.0", substring = true)).single()
+            val others = bounds(below)
+            assertTrue(others.isNotEmpty() && others.all { it.top >= notice.bottom }, "${scene.name}: $notice, $others")
+        }
+    }
 
     @Test
     fun `the compact layout shows its rail, its drawer and its folded right pane in both themes`() = showsItsLandmarks(ShellCompactScenes)

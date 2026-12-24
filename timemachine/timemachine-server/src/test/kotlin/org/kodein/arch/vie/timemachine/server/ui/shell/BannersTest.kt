@@ -15,6 +15,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.uuid.Uuid
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
+import org.kodein.arch.vie.timemachine.server.model.Release
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.contentTest
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 
@@ -74,6 +75,27 @@ class BannersTest {
             waitForIdle()
 
             onNode(hasText(LatestReleaseUrl, substring = true)).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `the notice of a release says its VIE version, links its page, and can be dismissed`() {
+        val opened = mutableListOf<String>()
+        val handler = object : UriHandler {
+            override fun openUri(uri: String) {
+                opened += uri
+            }
+        }
+        var dismissed = 0
+        val release = Release("0.4.0", "https://github.com/kosi-libs/VIE/releases/tag/v0.4.0")
+        contentTest(content = { CompositionLocalProvider(LocalUriHandler provides handler) { ReleaseBanner(release) { dismissed++ } } }) {
+            onNodeWithText("A newer inspector was released with VIE 0.4.0.", substring = true).assertIsDisplayed()
+
+            onNodeWithText(ReleaseNotesLabel).performClick()
+            onNodeWithText("Dismiss").performClick()
+
+            assertEquals(listOf(release.notes), opened)
+            assertEquals(1, dismissed)
         }
     }
 

@@ -6,6 +6,7 @@ import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.model.Reach
+import org.kodein.arch.vie.timemachine.server.model.Release
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
@@ -23,12 +24,14 @@ internal interface NoticesVIE : VIE<NoticesVIE.Model, NoticesVIE.Intent, VIE.NoS
      * @property rejections The rejected probes not dismissed, one per session however often it retried.
      * @property disconnected The banner for the selected scope's session, when it is disconnected.
      * @property screen What replaces the panes when there is nothing to browse.
+     * @property release The newer release not dismissed.
      */
     data class Model(
         val scope: InspectorScope? = null,
         val rejections: List<RejectionNotice> = emptyList(),
         val disconnected: DisconnectedNotice? = null,
         val screen: Screen = Screen.None,
+        val release: Release? = null,
     ) : VIE.Model
 
     sealed interface Screen {
@@ -52,6 +55,9 @@ internal interface NoticesVIE : VIE<NoticesVIE.Model, NoticesVIE.Intent, VIE.NoS
 
         /** Listens for this computer only, after a failure of a listener open to the network. */
         data object ThisComputerOnly : Intent
+
+        /** Hides the notice of the newer release. */
+        data object DismissRelease : Intent
     }
 }
 
@@ -66,8 +72,8 @@ internal data class RejectionNotice(
 internal data class DisconnectedNotice(val sessionId: Uuid, val name: String, val disconnectedAt: Instant?)
 
 /**
- * What the window tells the developer apart from the panes: notices of what was turned away, and of a
- * session that is gone, and the screen when there is nothing to show; and [scope], which it resolved
+ * What the window tells the developer apart from the panes: notices of what was turned away, of a newer
+ * release, and of a session that is gone, and the screen when there is nothing to show; and [scope], which it resolved
  * to tell them, for the centre pane.
  */
 private fun noticesModel(state: TimeMachineState, scope: InspectorScope?) = NoticesVIE.Model(
@@ -81,6 +87,7 @@ private fun noticesModel(state: TimeMachineState, scope: InspectorScope?) = Noti
         state.sessions.isEmpty() -> NoticesVIE.Screen.Empty
         else -> NoticesVIE.Screen.None
     },
+    release = state.release,
 )
 
 /**
@@ -104,6 +111,7 @@ internal class NoticesVM(private val inspector: Inspector) :
             NoticesVIE.Intent.Retry -> inspector.retry()
             is NoticesVIE.Intent.SetPort -> inspector.setPort(intent.port)
             NoticesVIE.Intent.ThisComputerOnly -> inspector.setReach(Reach.ThisComputer)
+            NoticesVIE.Intent.DismissRelease -> inspector.store.post(TimeMachineEvent.DismissRelease)
         }
     }
 

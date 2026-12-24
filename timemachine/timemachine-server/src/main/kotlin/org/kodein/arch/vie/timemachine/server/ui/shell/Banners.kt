@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
+import org.kodein.arch.vie.timemachine.server.model.Release
 import org.kodein.arch.vie.timemachine.server.ui.common.clock
 import org.kodein.arch.vie.timemachine.server.ui.common.shortSessionId
 import org.kodein.arch.vie.timemachine.server.ui.designsystem.Banner
@@ -37,6 +38,46 @@ internal const val VersionsUrl = "https://kosi-libs.org/vie/latest/timemachine/p
 
 internal const val LatestReleaseLabel = "Latest release"
 internal const val CompatibleVersionsLabel = "Compatible versions"
+internal const val ReleaseNotesLabel = "Release notes"
+
+/** A link to [url] from a banner: [open] opens it in the browser, and [unopened] tells that nothing could. */
+private class BrowserLink(val url: String, val open: () -> Unit, val unopened: Boolean)
+
+@Composable
+private fun rememberBrowserLink(url: String): BrowserLink {
+    val uriHandler = LocalUriHandler.current
+    var unopened by remember(url) { mutableStateOf(false) }
+    return BrowserLink(url, { unopened = runCatching { uriHandler.openUri(url) }.isFailure }, unopened)
+}
+
+/** The address of [link] once nothing could open it, as on a desktop with no browser set: to be copied. */
+@Composable
+private fun UnopenedAddress(link: BrowserLink) {
+    if (!link.unopened) return
+    SelectionContainer {
+        Text("No browser could open ${link.url}", style = InspectorTheme.text.note, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** A newer inspector was released: [onDismiss] hides the notice until the next launch. */
+@Composable
+internal fun ReleaseBanner(release: Release, onDismiss: () -> Unit) {
+    val link = rememberBrowserLink(release.notes)
+    val actions: @Composable () -> Unit = {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            LinkAction(ReleaseNotesLabel, onClick = link.open)
+            LinkAction("Dismiss", onClick = onDismiss)
+        }
+    }
+    Banner(CalloutTone.Neutral, Glyph.Campaign, action = actions) {
+        Text(
+            "A newer inspector was released with VIE ${release.vie}.",
+            style = InspectorTheme.text.bodyEmphasis,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        UnopenedAddress(link)
+    }
+}
 
 /**
  * A probe that speaks another protocol was turned away: [onDismiss] hides it until a new session does the
@@ -48,16 +89,13 @@ internal fun RejectionBanner(notice: RejectionNotice, onDismiss: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val colors = InspectorTheme.colors
     val mono = InspectorTheme.fonts.mono
-    val uriHandler = LocalUriHandler.current
     val newer = notice.protocolVersion > TimeMachineConnection.protocolVersion
-    val url = if (newer) LatestReleaseUrl else VersionsUrl
-    // The address is shown when nothing could open it, as on a desktop with no browser set.
-    var unopened by remember(url) { mutableStateOf(false) }
+    val link = rememberBrowserLink(if (newer) LatestReleaseUrl else VersionsUrl)
     val actions: @Composable () -> Unit = {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             LinkAction(
                 if (newer) LatestReleaseLabel else CompatibleVersionsLabel,
-                onClick = { unopened = runCatching { uriHandler.openUri(url) }.isFailure },
+                onClick = link.open,
                 color = colors.error,
             )
             LinkAction("Dismiss", onClick = onDismiss, color = colors.error)
@@ -92,7 +130,7 @@ internal fun RejectionBanner(notice: RejectionNotice, onDismiss: () -> Unit) {
                 },
                 style = InspectorTheme.text.note, color = scheme.onSurfaceVariant,
             )
-            if (unopened) SelectionContainer { Text("No browser could open $url", style = InspectorTheme.text.note, color = scheme.onSurfaceVariant) }
+            UnopenedAddress(link)
         }
     }
 }

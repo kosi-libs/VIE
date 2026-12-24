@@ -23,12 +23,15 @@ import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewState
 import org.kodein.arch.vie.timemachine.server.ui.inspector.PaneVisibility
 import org.kodein.arch.vie.timemachine.server.ui.shell.AppIconPainter
 import org.kodein.arch.vie.timemachine.server.ui.shell.InspectorWindow
+import org.kodein.arch.vie.timemachine.server.update.announceNewerRelease
 import kotlin.time.Clock
 
 /**
  * The window's title is the packaged app's name (`packageName` in the build), and its icon the app's.
  */
 fun main() {
+    // Before anything goes on the network: Java otherwise ignores the proxy the system is set to.
+    System.setProperty("java.net.useSystemProxies", "true")
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val connections = TimeMachineConnections(scope)
     val store = TimeMachineStore(scope, execute = connections::execute)
@@ -41,6 +44,7 @@ fun main() {
         setPort = { port -> scope.launch { server.setPort(port) } },
     )
     scope.launch { server.start() }
+    scope.launch { announceNewerRelease(store) }
     try {
         // Opened whatever the listener's outcome: a failure is shown, not thrown.
         application {
