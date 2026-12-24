@@ -145,6 +145,11 @@ internal val ShellCompactScenes = listOf(
         "compact-refused", ScenarioData("main", ScenarioData.of("main").events + refusedPort), width = 1000, height = 700, select = intervened,
         landmarks = listOf(hasContentDescription(RailMenuDescription), textWith("still on 13229"), text(NetworkToggleLabel)),
     ),
+    // A probe turned away, its banner and both actions in the narrowest window.
+    ShellScene(
+        "compact-rejected", ScenarioData.of("rejected"), width = 1000, height = 700, select = intervened,
+        landmarks = listOf(textWith("Rejected a connection from"), text(LatestReleaseLabel), text("Dismiss")),
+    ),
     ShellScene(
         "compact-network", ScenarioData("empty", listOf(openToTheNetwork)), width = 1000, height = 700,
         landmarks = listOf(text(NetworkWarning), text("host = \"$ScenarioAddress\"")),
