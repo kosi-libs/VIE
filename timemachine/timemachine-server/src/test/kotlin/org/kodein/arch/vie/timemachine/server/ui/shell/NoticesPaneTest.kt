@@ -5,6 +5,7 @@ package org.kodein.arch.vie.timemachine.server.ui.shell
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import org.kodein.arch.vie.test.runVMTest
+import org.kodein.arch.vie.timemachine.server.model.Release
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
@@ -75,6 +76,31 @@ class NoticesPaneTest {
                 post(NoticesVIE.Intent.DismissRejection(notice.sessionId))
                 runCurrent()
                 assertTrue(model.rejections.isEmpty())
+            },
+        )
+    }
+
+    @Test
+    fun `a newer release is a notice until it is dismissed`() {
+        val release = Release("0.4.0", "https://github.com/kosi-libs/VIE/releases/tag/v0.4.0")
+        lateinit var inspector: Inspector
+        runVMTest(
+            newVM = {
+                inspector = inspector("main")
+                inspector.visibility.show(NoticesVM.Key)
+                NoticesVM(inspector)
+            },
+            block = {
+                runCurrent()
+                assertNull(model.release)
+
+                inspector.store.post(TimeMachineEvent.ReleaseFound(release))
+                runCurrent()
+                assertEquals(release, model.release)
+
+                post(NoticesVIE.Intent.DismissRelease)
+                runCurrent()
+                assertNull(model.release)
             },
         )
     }

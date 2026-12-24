@@ -19,6 +19,9 @@ cd VIE
 It listens on port 13229, on this computer only: an application running here reaches it, as do the iOS simulator and, through `adb reverse`, an Android emulator or an Android device connected over USB.
 With no probe connected, its window says where it listens, and shows the code that adds the probe to an application.
 
+An installed inspector asks GitHub, at each launch, whether a newer one was released, and says so at the top of its window.
+Run from the sources, it asks nothing.
+
 The inspector keeps everything it hears in memory: closing it forgets every session.
 Compose's `package…` tasks, such as `packageDmg`, build an installer.
 

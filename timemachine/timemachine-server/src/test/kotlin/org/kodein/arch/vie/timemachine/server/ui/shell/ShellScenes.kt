@@ -4,6 +4,7 @@ package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
 import org.kodein.arch.vie.timemachine.server.model.Reach
+import org.kodein.arch.vie.timemachine.server.model.Release
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioAddress
 import androidx.compose.ui.graphics.asSkiaBitmap
 import androidx.compose.ui.test.ComposeTimeoutException
@@ -13,6 +14,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSequence
@@ -69,6 +72,9 @@ private val refusedPort = TimeMachineEvent.ListenerChanged(
         refused = ListenerState.Refused(13230, Reach.ThisComputer, ListenerState.Failed.Reason.PortInUse, "Address already in use"),
     ),
 )
+
+/** A newer inspector than the one running. */
+private val aRelease = TimeMachineEvent.ReleaseFound(Release("0.4.0", "https://github.com/kosi-libs/VIE/releases/tag/v0.4.0"))
 
 /** Row #208 of TaskListVM, a Model. */
 private val aModel: InspectorSelection.() -> Unit = { selectScope(taskList); selectRow(TimeMachineSequence(208)) }
@@ -129,6 +135,15 @@ internal val ShellViewModelScenes = listOf(
     ),
 )
 
+/** The notice of a newer release over the full layout, at its usual width and at a narrower one. */
+internal val ShellReleaseScenes = listOf("release" to DpSize(1440.dp, 900.dp), "release-narrow" to DpSize(1200.dp, 800.dp)).map { (name, size) ->
+    ShellScene(
+        name, ScenarioData("main", ScenarioData.of("main").events + aRelease),
+        width = size.width.value.toInt(), height = size.height.value.toInt(), select = aModel,
+        landmarks = listOf(textWith("released with VIE 0.4.0"), text(ReleaseNotesLabel), text("TaskListVM")),
+    )
+}
+
 /** The compact layout: its rail, its drawer, its folded right pane, and its empty screen. */
 internal val ShellCompactScenes = listOf(
     ShellScene(
@@ -153,6 +168,11 @@ internal val ShellCompactScenes = listOf(
         "compact-rejected", ScenarioData.of("rejected"), width = 1000, height = 700, select = intervened,
         landmarks = listOf(textWith("Rejected a connection from"), text(LatestReleaseLabel), text("Dismiss")),
     ),
+    // Both kinds of notice at once, the release's first.
+    ShellScene(
+        "compact-release", ScenarioData("rejected", ScenarioData.of("rejected").events + aRelease), width = 1000, height = 700, select = intervened,
+        landmarks = listOf(textWith("released with VIE 0.4.0"), textWith("Rejected a connection from"), text(ReleaseNotesLabel)),
+    ),
     ShellScene(
         "compact-network", ScenarioData("empty", listOf(openToTheNetwork)), width = 1000, height = 700,
         landmarks = listOf(text(NetworkWarning), text("host = \"$ScenarioAddress\"")),
@@ -163,7 +183,7 @@ internal val ShellCompactScenes = listOf(
     ),
 )
 
-internal val ShellScenes = ShellScreens + ShellViewModelScenes + ShellCompactScenes
+internal val ShellScenes = ShellScreens + ShellViewModelScenes + ShellReleaseScenes + ShellCompactScenes
 
 /** The landmarks of [scene] that nothing composed matches. */
 private fun DesktopComposeUiTest.missing(scene: ShellScene): List<SemanticsMatcher> =
