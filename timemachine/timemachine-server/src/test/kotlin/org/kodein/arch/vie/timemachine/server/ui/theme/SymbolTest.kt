@@ -50,7 +50,9 @@ class SymbolTest {
 
     @Test
     fun `a glyph is drawn by its ligature`() {
-        // inventory_2 is a box 42 px wide.
-        assertEquals(42, inkWidth(Glyph.Inventory2))
+        // inventory_2 is a box 40 px wide, plus what a system's antialiasing bleeds on either side. A name drawn
+        // letter by letter would fill the 48 px of the box, or nothing.
+        val width = inkWidth(Glyph.Inventory2)
+        assertTrue(width in 40..42, "inventory_2 is $width px wide")
     }
 }

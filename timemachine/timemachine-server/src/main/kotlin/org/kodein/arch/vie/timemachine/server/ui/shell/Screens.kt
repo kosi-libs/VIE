@@ -185,7 +185,7 @@ private fun SnippetCard(port: Int) {
 }
 
 /** Whether the inspector runs on Windows, whose commands differ. */
-private val onWindows = System.getProperty("os.name").orEmpty().startsWith("Windows")
+internal val onWindows = System.getProperty("os.name").orEmpty().startsWith("Windows")
 
 /** The command that tells what holds [port]. */
 internal fun portHolderCommand(port: Int, windows: Boolean): String =

@@ -1,4 +1,5 @@
 import java.util.zip.ZipFile
+import org.gradle.jvm.toolchain.JvmVendorSpec
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {
@@ -96,23 +97,42 @@ tasks.register<JavaExec>("exportGalleryRenders") {
 // task for whatever reads it: `flatMap` would drop it, and the packaging would find no icon.
 fun appIcon(name: String): Provider<File> = exportAppIcon.map { File(it.outputs.files.singleFile, name) }
 
+// The application's name, which is also the window's title in `main.kt`.
+val appName = "VIE TimeMachine"
+
+// The application's version is the library's with its major number raised by one: jpackage refuses a version that
+// starts with 0 on macOS. `-Pvie.inspectorVersion=` replaces it, to try what one build does about a newer one.
+val appVersion: String = providers.gradleProperty("vie.inspectorVersion").orNull
+    ?: project.version.toString().substringBefore('-').split('.').let { numbers ->
+        fun number(index: Int) = numbers.getOrNull(index)?.toIntOrNull() ?: 0
+        "${number(0) + 1}.${number(1)}.${number(2)}"
+    }
+
 compose {
     desktop {
         application {
             mainClass = "org.kodein.arch.vie.timemachine.server.MainKt"
 
+            // Installers run on the JetBrains Runtime. Opt-in, with `-Pvie.installers=true`: naming a JDK here makes
+            // every build that configures this module look for it, and download it when it is not there.
+            if (providers.gradleProperty("vie.installers").orNull == "true") {
+                javaHome = javaToolchains.launcherFor {
+                    languageVersion = JavaLanguageVersion.of(25)
+                    vendor = JvmVendorSpec.JETBRAINS
+                }.get().metadata.installationPath.asFile.absolutePath
+            }
+            // Skiko loads its native library, which recent JDKs warn about without this.
+            jvmArgs += "--enable-native-access=ALL-UNNAMED"
+
             nativeDistributions {
                 targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-                // The window's title, in `main.kt`.
-                packageName = "VIE TimeMachine"
-                // Not the root's 0.1.0: jpackage refuses a version that starts with 0 on macOS, and the plugin's
-                // own validation lets it through, so `createDistributable` would fail late.
-                packageVersion = "1.0.0"
+                packageName = appName
+                packageVersion = appVersion
                 description = "Live inspector for VIE ViewModels"
                 vendor = "Kodein Koders"
                 // The app runs on a runtime image cut from the JDK, which only has the modules it is told to: these are
                 // the ones `suggestRuntimeModules` finds the jars using, and the app fails late without them.
-                modules("java.instrument", "java.management", "java.prefs", "jdk.unsupported")
+                modules("java.instrument", "java.management", "java.net.http", "java.prefs", "jdk.unsupported")
 
                 macOS {
                     bundleID = "org.kodein.arch.vie.timemachine"
@@ -120,7 +140,11 @@ compose {
                     iconFile.fileProvider(appIcon("AppIcon.icns"))
                 }
                 windows {
+                    menu = true
                     menuGroup = "Kodein"
+                    // Installed in the user's profile, with no administrator asked for. To settle before the first
+                    // installer is given out: one installed for a user does not replace one installed for all.
+                    perUserInstall = true
                     // Fixed once: it is what lets a newer installer replace an older one.
                     upgradeUuid = "7cc10cda-95bf-4fe2-b916-775b6672651c"
                     iconFile.fileProvider(appIcon("AppIcon.ico"))

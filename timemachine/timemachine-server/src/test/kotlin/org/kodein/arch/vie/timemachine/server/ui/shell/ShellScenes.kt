@@ -84,7 +84,10 @@ internal val ShellScreens = listOf(
     ShellScene("empty", ScenarioData.of("empty"), landmarks = listOf(text("Waiting for an app to connect"), text("No sessions"))),
     ShellScene(
         "cannot-listen", ScenarioData.of("cannotListen"),
-        landmarks = listOf(text("Close the other inspector window."), text("lsof -i :13229"), text("Not listening — port 13229 is in use")),
+        landmarks = listOf(
+            text("Close the other inspector window."), text(portHolderCommand(TimeMachineConnection.port, onWindows)),
+            text("Not listening — port 13229 is in use"),
+        ),
     ),
     ShellScene(
         "cannot-listen-other", ScenarioData("cannotListen", listOf(notAPortInUse)),
