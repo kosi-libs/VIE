@@ -61,15 +61,6 @@ private fun inspectors(block: suspend Inspectors.() -> Unit) = runBlocking {
     }
 }
 
-private fun freePort(): Int = ServerSocket(0).use { it.localPort }
-
-private fun answers(address: String, port: Int): Boolean = try {
-    Socket().use { it.connect(InetSocketAddress(InetAddress.getByName(address), port), 500) }
-    true
-} catch (_: IOException) {
-    false
-}
-
 private suspend fun TimeMachineStore.listener(predicate: (ListenerState) -> Boolean = { it != ListenerState.Starting }): ListenerState =
     state.first { predicate(it.listener) }.listener
 
@@ -214,7 +205,7 @@ class ListenerTest {
     @Test
     fun aPortAskedOfAFailedListenerIsRememberedOnceItListens() = inspectors {
         ServerSocket(0).use { taken ->
-            ServerSocket(0).use { wanted ->
+            ServerSocket(freePort()).use { wanted ->
                 val (store, server) = new(taken.localPort)
                 server.start()
                 store.listener { it is ListenerState.Failed }
@@ -269,7 +260,7 @@ class ListenerTest {
     fun aPortNothingAnswersOnAndThatCannotBeBoundIsInUse() = inspectors {
         val loopback = if (hasIpv6()) "::1" else "127.0.0.1"
         Socket().use { holder ->
-            holder.bind(InetSocketAddress(InetAddress.getByName(loopback), 0))
+            holder.bind(InetSocketAddress(InetAddress.getByName(loopback), freePort()))
             val (store, server) = new(holder.localPort)
 
             server.start()

@@ -405,7 +405,7 @@ class TimeMachineServerTest {
 
     @Test
     fun aFailedListenerListensOnRetryOnceThePortIsFree() {
-        ServerSocket(0).use { taken ->
+        ServerSocket(freePort()).use { taken ->
             inspector(port = taken.localPort) { store, server ->
                 server.start()
                 assertIs<ListenerState.Failed>(store.state.first { it.listener != ListenerState.Starting }.listener)
