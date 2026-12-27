@@ -14,6 +14,8 @@ The inspector listens on this computer only.
 That keeps it off the network, not away from what runs here: any program on the computer, and possibly a web page open in its browser, can reach the port and pose as a probe to feed the inspector fake sessions.
 Once you turn on xref:inspector.adoc#network[*Network*], it binds its port on every network interface: anyone on the network path can then read your application's state, and anything that reaches the port can pose as a probe.
 Either way, a probe pointed at a hostile host hands that host full power over your application.
+The host does not have to be wrong for that: the probe takes whatever welcomes it for the inspector, so a program that answers at its `host` and `port` in the inspector's place, as when the inspector is closed or was beaten to the port, receives the whole stream and can drive your ViewModels.
+With the `localhost` default, such a program runs on this computer or, for an Android emulator or a physical device whose port is not forwarded, on the emulator or the device itself.
 
 The inspector bounds each ViewModel's timeline, but not the number of ViewModels or sessions: anything posing as a probe can open as many as it likes, until the inspector runs out of memory.
 Your own debugging loop does the same, slowly: each run of your application leaves one disconnected session, until you clear it.
