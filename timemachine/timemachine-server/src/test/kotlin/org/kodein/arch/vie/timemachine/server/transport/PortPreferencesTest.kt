@@ -1,30 +1,71 @@
 package org.kodein.arch.vie.timemachine.server.transport
 
-import java.util.prefs.Preferences
+import java.util.prefs.AbstractPreferences
+import java.util.prefs.BackingStoreException
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
-import kotlin.uuid.Uuid
 
 
-/** The port kept from one run to the next, in a node of the system's preferences made for the test. */
+/** The port kept from one run to the next, in preferences kept in memory. */
 class PortPreferencesTest {
 
     @Test
     fun aPortIsKeptAndOneNoUserCanAskForIsNotRead() {
-        val name = "org/kodein/arch/vie/timemachine-test-${Uuid.random()}"
-        val node = { Preferences.userRoot().node(name) }
-        try {
-            val preferences = PortPreferences(node)
-            assertNull(preferences.load())
+        val root = MemoryPreferences()
+        val preferences = PortPreferences(root)
+        assertNull(preferences.load())
 
-            preferences.save(4000)
-            assertEquals(4000, PortPreferences(node).load())
+        preferences.save(4000)
+        assertEquals(4000, PortPreferences(root).load())
 
-            preferences.save(80)
-            assertNull(PortPreferences(node).load())
-        } finally {
-            node().removeNode()
-        }
+        preferences.save(80)
+        assertNull(PortPreferences(root).load())
+    }
+
+    @Test
+    fun readingAPortThatWasNeverSavedCreatesNothing() {
+        val root = MemoryPreferences()
+
+        assertNull(PortPreferences(root).load())
+
+        assertFalse(root.nodeExists("org/kodein/arch/vie/timemachine"))
+        assertEquals(emptyList(), root.childrenNames().toList())
+    }
+}
+
+/**
+ * Preferences kept in memory, down from the root a test makes. Each node counts its flushes, and a [failing]
+ * tree is a store that can be neither listed nor written.
+ */
+private class MemoryPreferences(
+    private val failing: Boolean = false,
+    parent: MemoryPreferences? = null,
+    name: String = "",
+) : AbstractPreferences(parent, name) {
+
+    private val values = mutableMapOf<String, String>()
+
+    var flushes = 0
+        private set
+
+    // Not left to the JDK, which asks for the user's own root to compare it with this one.
+    override fun isUserNode() = true
+
+    override fun putSpi(key: String, value: String) { values[key] = value }
+    override fun getSpi(key: String): String? = values[key]
+    override fun removeSpi(key: String) { values -= key }
+    override fun removeNodeSpi() = Unit
+    override fun keysSpi(): Array<String> = values.keys.toTypedArray()
+    override fun childSpi(name: String): AbstractPreferences = MemoryPreferences(failing, this, name)
+    override fun syncSpi() = Unit
+
+    override fun childrenNamesSpi(): Array<String> =
+        if (failing) throw BackingStoreException("The store cannot be listed") else emptyArray()
+
+    override fun flushSpi() {
+        if (failing) throw BackingStoreException("The store cannot be written")
+        flushes++
     }
 }
