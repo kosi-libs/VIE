@@ -3,6 +3,7 @@
 package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
@@ -11,8 +12,10 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -128,6 +131,25 @@ class CannotListenTest {
             waitForIdle()
             onNodeWithText(UseThisPort).performClick()
 
+            assertEquals(listOf(13230), asked)
+        }
+    }
+
+    @Test
+    fun `a port with too many digits is refused, not cut to another one`() {
+        val asked = mutableListOf<Int>()
+        contentTest(content = { CannotListenScreen(portInUse, onRetry = {}, onSetPort = { asked += it }, windows = false) }) {
+            onNodeWithContentDescription(PortFieldDescription).performTextReplacement("100000")
+            waitForIdle()
+            onNodeWithText(UseThisPort).assertIsNotEnabled()
+            assertTrue(shown("1024 – 65535"))
+            onNodeWithContentDescription(PortFieldDescription).performKeyInput { pressKey(Key.Enter) }
+            assertEquals(emptyList(), asked)
+
+            // Enter does reach the field: it asks for a port that is one.
+            onNodeWithContentDescription(PortFieldDescription).performTextReplacement("13230")
+            waitForIdle()
+            onNodeWithContentDescription(PortFieldDescription).performKeyInput { pressKey(Key.Enter) }
             assertEquals(listOf(13230), asked)
         }
     }

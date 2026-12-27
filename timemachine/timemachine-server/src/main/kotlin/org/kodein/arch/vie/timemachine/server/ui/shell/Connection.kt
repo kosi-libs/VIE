@@ -155,7 +155,7 @@ internal fun PortField(current: Int, action: String, onSet: (Int) -> Unit, modif
         Text("Port", style = InspectorTheme.text.note, color = scheme.onSurfaceVariant)
         BasicTextField(
             value = text,
-            onValueChange = { value -> text = value.filter { it in '0'..'9' }.take(5) },
+            onValueChange = { value -> text = value.filter { it in '0'..'9' } },
             singleLine = true,
             textStyle = InspectorTheme.text.code.copy(color = scheme.onSurface),
             cursorBrush = SolidColor(scheme.primary),
