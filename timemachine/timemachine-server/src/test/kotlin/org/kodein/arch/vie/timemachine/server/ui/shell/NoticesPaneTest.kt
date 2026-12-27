@@ -131,4 +131,23 @@ class NoticesPaneTest {
             assertEquals(taskListScope, model.scope)
         }
     }
+
+    @Test
+    fun `a port asked from the cannot-listen screen is passed on only when the developer may ask for it`() {
+        val ports = mutableListOf<Int>()
+        runVMTest(
+            newVM = {
+                val inspector = ScenarioData.of("cannotListen").newInspector(
+                    backgroundScope, StandardTestDispatcher(testScheduler), setPort = { ports += it },
+                )
+                inspector.visibility.show(NoticesVM.Key)
+                NoticesVM(inspector)
+            },
+            block = {
+                for (port in listOf(0, 80, 1023, 65536, 1024, 65535)) post(NoticesVIE.Intent.SetPort(port))
+                runCurrent()
+                assertEquals(listOf(1024, 65535), ports)
+            },
+        )
+    }
 }

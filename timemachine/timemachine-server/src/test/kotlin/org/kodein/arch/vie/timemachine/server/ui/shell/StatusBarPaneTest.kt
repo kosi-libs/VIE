@@ -92,6 +92,25 @@ class StatusBarPaneTest {
     }
 
     @Test
+    fun `a port the developer may not ask for is not passed on`() {
+        val ports = mutableListOf<Int>()
+        runVMTest(
+            newVM = {
+                val inspector = ScenarioData.of("empty").newInspector(
+                    backgroundScope, StandardTestDispatcher(testScheduler), setPort = { ports += it },
+                )
+                inspector.visibility.show(StatusBarVM.Key)
+                StatusBarVM(inspector)
+            },
+            block = {
+                for (port in listOf(0, 80, 1023, 65536, 1024, 65535)) post(StatusBarVIE.Intent.SetPort(port))
+                runCurrent()
+                assertEquals(listOf(1024, 65535), ports)
+            },
+        )
+    }
+
+    @Test
     fun `a refusal is forgotten once dismissed`() {
         val refused = ListenerState.Refused(4000, Reach.ThisComputer, ListenerState.Failed.Reason.PortInUse, "Address already in use")
         lateinit var inspector: Inspector
