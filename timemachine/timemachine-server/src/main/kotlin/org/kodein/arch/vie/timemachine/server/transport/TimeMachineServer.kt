@@ -211,7 +211,8 @@ class TimeMachineServer(
 
     /**
      * Listens on [toReach] and [toPort] with another engine. When that fails, listens as before and reports
-     * what was refused; when nothing was listening, reports the failure.
+     * what was refused; when nothing was listening, reports the failure. That holds both ways: a listener
+     * that cannot be closed to the network is opened to it again, and says so.
      *
      * Another port is opened before the engine is stopped, the two not being in each other's way. The same
      * port has to be left first.

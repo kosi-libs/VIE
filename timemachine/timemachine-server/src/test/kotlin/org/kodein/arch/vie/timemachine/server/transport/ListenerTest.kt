@@ -335,6 +335,28 @@ class ListenerTest {
     }
 
     @Test
+    fun aRefusedClosingLeavesTheListenerOpenToTheNetworkAndSaysSo() = inspectors {
+        // Tried on macOS only: there, another program can take the IPv4 loopback of a port that is bound
+        // on every interface.
+        assumeTrue("Tried on macOS only", System.getProperty("os.name").startsWith("Mac"))
+        val (store, server) = new(freePort())
+        server.start()
+        server.setReach(Reach.Network)
+        val open = store.listening { it.reach == Reach.Network }
+        ServerSocket(open.port, 50, InetAddress.getByName("127.0.0.1")).use {
+            server.setReach(Reach.ThisComputer)
+
+            // The one state the change ends in, whatever it is.
+            val listening = assertIs<ListenerState.Listening>(store.listener { it != open })
+            assertEquals(Reach.Network, listening.reach)
+            assertEquals(Reach.ThisComputer, listening.refused?.reach)
+            assertEquals(ListenerState.Failed.Reason.PortInUse, listening.refused?.reason)
+            // The other program holds `127.0.0.1` alone: what answers at `::1` is the inspector, open again.
+            if (hasIpv6()) assertTrue(answers("::1", open.port))
+        }
+    }
+
+    @Test
     fun aPortNothingAnswersOnAndThatCannotBeBoundIsInUse() = inspectors {
         val loopback = if (hasIpv6()) "::1" else "127.0.0.1"
         Socket().use { holder ->
