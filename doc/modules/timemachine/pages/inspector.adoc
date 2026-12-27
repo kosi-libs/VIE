@@ -29,6 +29,8 @@ Compose's `package…` tasks, such as `packageDmg`, build an installer.
 A device on Wi-Fi needs the inspector to listen on the network: turn on *Network*, in the status bar.
 The inspector then shows what to give your application as `host`, one line for each IPv4 address of the computer.
 Your system may ask whether to let the inspector receive connections: allow it.
+An application that was already running, and could not reach the inspector until then, may take up to 30 s to connect (see xref:setup.adoc#host[Reaching the inspector]).
+Turning *Network* on or off cuts the connected applications: those that still reach the inspector connect again, usually within seconds.
 The inspector does not remember this choice: it starts on this computer only.
 
 
@@ -39,8 +41,8 @@ The connection settings, beside the *Network* toggle, change the port.
 When the port is taken at launch, usually by a second inspector, the window says so, offers to retry, and lets you choose another one.
 The inspector remembers the port you choose: give your application the same `port` (see xref:setup.adoc#host[Reaching the inspector]).
 
-A change of port or of the toggle cuts the connected applications, which connect again if they still reach the inspector.
-An application may take up to 30 s to do so.
+A change of port cuts the connected applications, which keep looking for the inspector on the port they were given.
+An application that was already waiting on the new port may take up to 30 s to connect.
 
 
 [#timeline]
