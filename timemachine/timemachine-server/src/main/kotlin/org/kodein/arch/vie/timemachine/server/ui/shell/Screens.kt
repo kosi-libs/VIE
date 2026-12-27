@@ -118,7 +118,7 @@ internal const val CopyCommandDescription = "Copy the command"
 
 /** What the empty screen says of a listener open to the network. */
 internal const val NetworkWarning =
-    "The connection is unencrypted and unauthenticated. The inspector listens on all network interfaces: anyone on the network path can read your app's state, and anything that reaches the port can pose as an app. Use it on trusted networks."
+    "The connection is unencrypted and unauthenticated. The inspector listens on all network interfaces, over IPv4 and, where this computer has it, IPv6: anyone on the network path can read your app's state, and anything that reaches the port can pose as an app. Use it on trusted networks."
 
 /** What it says of a listener bound to this computer. */
 internal const val LocalWarning =

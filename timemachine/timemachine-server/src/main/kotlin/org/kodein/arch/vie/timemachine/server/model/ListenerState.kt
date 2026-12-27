@@ -9,7 +9,10 @@ enum class Reach {
     /** This computer only: the listener is bound to its loopback addresses. */
     ThisComputer,
 
-    /** Whoever can route to this computer: the listener is bound to every network interface. */
+    /**
+     * Whoever can route to this computer: the listener is bound to every network interface, over IPv4
+     * and, where the computer has it, IPv6.
+     */
     Network,
 }
 

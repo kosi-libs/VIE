@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
+import org.junit.Assume.assumeTrue
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
@@ -117,6 +118,20 @@ class ListenerTest {
         assertEquals(port, store.listening { it.reach == Reach.ThisComputer }.port)
         assertFalse(answers(address, port))
         assertNull(store.listening().refused)
+    }
+
+    @Test
+    fun openedToTheNetworkItAlsoAnswersOverIpv6() = inspectors {
+        assumeTrue("This computer has no IPv6 loopback", hasIpv6())
+        val (store, server) = new(freePort())
+        server.start()
+        val port = store.listening().port
+
+        server.setReach(Reach.Network)
+        store.listening { it.reach == Reach.Network }
+
+        // Its one address is `0.0.0.0`: what answers at `::1` is that socket, taking both families.
+        assertTrue(answers("::1", port))
     }
 
     @Test

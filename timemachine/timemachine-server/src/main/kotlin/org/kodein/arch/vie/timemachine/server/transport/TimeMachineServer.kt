@@ -161,6 +161,8 @@ class TimeMachineServer(
     /**
      * The addresses a listener of [reach] binds. A probe's `localhost` may resolve to either loopback, so
      * both are bound where the computer has both; the system would pick a port for each when asked for 0.
+     * The one address of [Reach.Network] takes both families: asked for `0.0.0.0`, the JDK opens a socket
+     * that also accepts IPv6 connections, where the computer has IPv6.
      */
     private fun hosts(reach: Reach, port: Int): List<String> = when (reach) {
         Reach.Network -> listOf("0.0.0.0")

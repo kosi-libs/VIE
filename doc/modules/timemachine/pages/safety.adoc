@@ -12,8 +12,9 @@ There is no encryption, and no secret in the handshake.
 
 The inspector listens on this computer only.
 That keeps it off the network, not away from what runs here: any program on the computer, and possibly a web page open in its browser, can reach the port and pose as a probe to feed the inspector fake sessions.
-Once you turn on xref:inspector.adoc#network[*Network*], it binds its port on every network interface: anyone on the network path can then read your application's state, and anything that reaches the port can pose as a probe.
-Either way, a probe pointed at a hostile host hands that host full power over your application.
+Once you turn on xref:inspector.adoc#network[*Network*], it binds its port on every network interface, over IPv4 and, where the computer has it, IPv6: anyone on the network path can then read your application's state, and anything that reaches the port can pose as a probe.
+Hosts beyond the local network may reach the port unless a firewall stops them: an IPv6 address often has no address translation in front of it.
+Whether the inspector is open to the network or not, a probe pointed at a hostile host hands that host full power over your application.
 The host does not have to be wrong for that: the probe takes whatever welcomes it for the inspector, so a program that answers at its `host` and `port` in the inspector's place, as when the inspector is closed or was beaten to the port, receives the whole stream and can drive your ViewModels.
 With the `localhost` default, such a program runs on this computer or, for an Android emulator or a physical device whose port is not forwarded, on the emulator or the device itself.
 
