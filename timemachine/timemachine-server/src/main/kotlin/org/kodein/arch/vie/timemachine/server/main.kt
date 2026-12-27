@@ -16,6 +16,7 @@ import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
 import org.kodein.arch.vie.timemachine.server.transport.PortPreferences
 import org.kodein.arch.vie.timemachine.server.transport.TimeMachineConnections
 import org.kodein.arch.vie.timemachine.server.transport.TimeMachineServer
+import org.kodein.arch.vie.timemachine.server.transport.localAddressChanges
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorSelection
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorViewModels
@@ -39,6 +40,7 @@ fun main() {
         retry = { scope.launch { server.retry() } },
         setReach = { reach -> scope.launch { server.setReach(reach) } },
         setPort = { port -> scope.launch { server.setPort(port) } },
+        addresses = localAddressChanges(),
     )
     scope.launch { server.start() }
     try {

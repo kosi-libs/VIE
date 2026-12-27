@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.map
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.model.Reach
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
-import org.kodein.arch.vie.timemachine.server.transport.localAddressChanges
 import kotlin.time.Clock
 
 
@@ -40,9 +39,9 @@ internal class Inspector(
     val compute: CoroutineDispatcher,
     val clock: Clock,
     val retry: () -> Unit,
-    val setReach: (Reach) -> Unit = {},
-    val setPort: (Int) -> Unit = {},
-    val addresses: Flow<List<String>> = localAddressChanges(),
+    val setReach: (Reach) -> Unit,
+    val setPort: (Int) -> Unit,
+    val addresses: Flow<List<String>>,
 ) {
 
     /** The diffs of each Model from the one before it, shared by every pane that shows them. */
