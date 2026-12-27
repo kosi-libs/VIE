@@ -26,7 +26,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
+import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
+import org.kodein.arch.vie.timemachine.server.fixtures.seq
+import org.kodein.arch.vie.timemachine.server.fixtures.started
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.model.Reach
 import org.kodein.arch.vie.timemachine.server.store.TimeMachineStore
@@ -238,6 +241,29 @@ class ListenerTest {
                 assertTrue(store.state.value.sessions.getValue(session.id).isConnected)
             }
         }
+    }
+
+    @Test
+    fun theReachAndThePortItHasAskedAgainCutNoProbe() = inspectors {
+        val (store, server) = new(freePort())
+        server.start()
+        server.setReach(Reach.Network)
+        val listener = store.listening { it.reach == Reach.Network }
+        FakeProbe(listener.port).use { probe ->
+            val connection = probe.welcomed(session)
+
+            server.setReach(Reach.Network)
+            server.setPort(listener.port)
+
+            // The same connection still: what the probe sends on it is acknowledged.
+            connection.send(started(Uuid.random(), 0))
+            assertEquals(TimeMachineServerMessage.Received(seq(0)), connection.receive())
+            assertEquals(listener, store.state.value.listener)
+        }
+        // A port that was no change is not remembered with the next one.
+        server.setReach(Reach.ThisComputer)
+        store.listening { it.reach == Reach.ThisComputer }
+        assertEquals(emptyList(), remembered)
     }
 
     @Test
