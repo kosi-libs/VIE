@@ -320,7 +320,7 @@ class ListenerTest {
     @Test
     fun aRefusedChangeOfReachGoesBackEvenWhenAnotherProgramHasSinceSharedThePort() = inspectors {
         // macOS alone lets another program listen on every interface of a port bound on the loopback.
-        if (!System.getProperty("os.name").startsWith("Mac")) return@inspectors
+        assumeTrue("Tried on macOS only", System.getProperty("os.name").startsWith("Mac"))
         val (store, server) = new(freePort())
         server.start()
         val port = store.listening().port
