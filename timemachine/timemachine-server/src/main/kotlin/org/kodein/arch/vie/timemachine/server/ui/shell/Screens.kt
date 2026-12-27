@@ -210,7 +210,7 @@ internal fun CannotListenScreen(
     val colors = InspectorTheme.colors
     val port = failure.port
     val command = portHolderCommand(port, windows)
-    val bound = "${if (failure.reach == Reach.Network) "0.0.0.0" else "127.0.0.1"}:$port"
+    val bound = "${if (failure.reach == Reach.Network) "0.0.0.0" else "localhost"}:$port"
     val body = MaterialTheme.typography.bodyMedium.copy(color = scheme.onSurface)
     Box(Modifier.fillMaxSize().padding(40.dp), contentAlignment = Alignment.Center) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(18.dp)) {

@@ -42,7 +42,7 @@ class CannotListenTest {
 
             assertTrue(shown(closeTheOther))
             assertTrue(shown("lsof -i :13229"))
-            assertTrue(shown("Address already in use · 127.0.0.1:13229"))
+            assertTrue(shown("Address already in use · localhost:13229"))
         }
 
     @Test
@@ -88,13 +88,19 @@ class CannotListenTest {
         }
 
     @Test
-    fun `the screen names the port and the addresses the listener tried`() =
+    fun `the screen names the port and the addresses the listener tried`() {
+        contentTest(content = { CannotListenScreen(portInUse.copy(port = 4000), onRetry = {}, onSetPort = {}, windows = false) }) {
+            waitForIdle()
+
+            assertTrue(shown("Address already in use · localhost:4000"))
+        }
         contentTest(content = { CannotListenScreen(portInUse.copy(port = 4000, reach = Reach.Network), onRetry = {}, onSetPort = {}, windows = false) }) {
             waitForIdle()
 
             assertTrue(shown("lsof -i :4000"))
             assertTrue(shown("Address already in use · 0.0.0.0:4000"))
         }
+    }
 
     @Test
     fun `a listener open to the network can be asked to listen on this computer only`() {
