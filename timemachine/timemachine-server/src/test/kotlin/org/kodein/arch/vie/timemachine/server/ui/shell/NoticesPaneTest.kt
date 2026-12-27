@@ -7,6 +7,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import org.kodein.arch.vie.test.runVMTest
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
+import org.kodein.arch.vie.timemachine.server.model.Reach
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.FixedClock
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
@@ -23,13 +24,16 @@ import kotlin.test.assertTrue
 class NoticesPaneTest {
 
     @Test
-    fun `the empty and cannot-listen screens, and a retry that goes to the bundle`() {
+    fun `the cannot-listen screen, and a retry, a port and a way back to this computer that go to the bundle`() {
         var retried = 0
+        val reaches = mutableListOf<Reach>()
+        val ports = mutableListOf<Int>()
         lateinit var inspector: Inspector
         runVMTest(
             newVM = {
                 inspector = ScenarioData.of("cannotListen").newInspector(
-                    backgroundScope, StandardTestDispatcher(testScheduler), FixedClock(Demo.now), retry = { retried++ },
+                    backgroundScope, StandardTestDispatcher(testScheduler), FixedClock(Demo.now),
+                    retry = { retried++ }, setReach = { reaches += it }, setPort = { ports += it },
                 )
                 inspector.visibility.show(NoticesVM.Key)
                 NoticesVM(inspector)
@@ -38,8 +42,12 @@ class NoticesPaneTest {
                 runCurrent()
                 assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed(ListenerState.Failed.Reason.PortInUse, "Address already in use")), model.screen)
                 post(NoticesVIE.Intent.Retry)
+                post(NoticesVIE.Intent.SetPort(4000))
+                post(NoticesVIE.Intent.ThisComputerOnly)
                 runCurrent()
                 assertEquals(1, retried)
+                assertEquals(listOf(4000), ports)
+                assertEquals(listOf(Reach.ThisComputer), reaches)
             },
         )
     }
