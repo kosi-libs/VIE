@@ -99,6 +99,36 @@ class StatusBarContentTest {
     }
 
     @Test
+    fun `the empty screen warns of what each reach leaves the listener open to`() {
+        contentTest(content = { EmptyContent(listening) }) {
+            assertTrue(shown(LocalWarning))
+            assertFalse(shown(NetworkWarning))
+        }
+        contentTest(content = { EmptyContent(listening.copy(listener = ListenerState.Listening(13229, Reach.Network))) }) {
+            assertTrue(shown(NetworkWarning))
+            assertFalse(shown(LocalWarning))
+        }
+    }
+
+    @Test
+    fun `an open listener says that a running app takes a moment, and when the computer has no address`() {
+        val open = listening.copy(listener = ListenerState.Listening(13229, Reach.Network))
+        val moment = "An app that is already running may take up to 30 s to connect."
+        val none = "No network address found on this computer."
+        contentTest(content = { ReachHelp(open.copy(addresses = emptyList())) }) {
+            assertTrue(shown(none))
+            assertTrue(shown(moment))
+        }
+        contentTest(content = { ReachHelp(open.copy(addresses = listOf("10.0.0.2"))) }) {
+            assertFalse(shown(none))
+            assertTrue(shown(moment))
+        }
+        contentTest(content = { ReachHelp(listening) }) {
+            assertFalse(shown(moment))
+        }
+    }
+
+    @Test
     fun `the toggle opens the listener to the network and shows what another device is given`() {
         val intents = mutableListOf<StatusBarVIE.Intent>()
         var model by mutableStateOf(listening)
@@ -151,6 +181,16 @@ class StatusBarContentTest {
             onNodeWithText(CloseToTheNetwork).performClick()
 
             assertEquals<List<StatusBarVIE.Intent>>(listOf(StatusBarVIE.Intent.SetReach(Reach.ThisComputer)), intents)
+        }
+    }
+
+    @Test
+    fun `the connection settings open a listener on this computer to the network`() {
+        val intents = mutableListOf<StatusBarVIE.Intent>()
+        contentTest(content = { ConnectionPanel(listening, onIntent = { intents += it }) }) {
+            onNodeWithText(OpenToTheNetwork).performClick()
+
+            assertEquals<List<StatusBarVIE.Intent>>(listOf(StatusBarVIE.Intent.SetReach(Reach.Network)), intents)
         }
     }
 
