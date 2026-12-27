@@ -6,7 +6,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -14,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.text.TextLayoutResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -29,18 +32,26 @@ class StatusBarContentTest {
 
     private val listening = StatusBarVIE.Model(
         listener = ListenerState.Listening(13229),
-        address = "ws://localhost:13229/vie-timemachine",
+        address = "ws://localhost:13229/timemachine",
         connectedSessions = 1,
         sessions = 2,
     )
 
     private fun failed(reason: ListenerState.Failed.Reason, message: String) = StatusBarVIE.Model(listener = ListenerState.Failed(reason, message))
 
+    /** The layout of the text of [this]: where its line ends, and what of it is read once it is cut. */
+    private fun SemanticsNodeInteraction.layout(): TextLayoutResult {
+        val results = mutableListOf<TextLayoutResult>()
+        fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+        return results.single()
+    }
+
     @Test
     fun `the status bar says where it listens, and how many sessions are connected`() =
         contentTest(content = { StatusBarContent(listening, dark = false, onToggleTheme = {}) }) {
             assertTrue(shown("Listening on"))
-            assertTrue(shown("ws://localhost:13229/vie-timemachine"))
+            assertTrue(shown("ws://localhost:13229/timemachine"))
+            assertTrue(shown("· protocol ${listening.protocolVersion}"))
             assertTrue(shown("1 of 2 sessions connected"))
             assertTrue(shown(LocalSecurityReminder))
         }
@@ -80,7 +91,7 @@ class StatusBarContentTest {
             assertTrue(shown("Starting the listener…"))
         }
         contentTest(content = { EmptyContent(listening) }) {
-            assertTrue(shown("ws://localhost:13229/vie-timemachine"))
+            assertTrue(shown("ws://localhost:13229/timemachine"))
             assertFalse(shown("Starting the listener…"))
         }
     }
@@ -194,17 +205,33 @@ class StatusBarContentTest {
         }
     }
 
-    /** What was refused, and the theme's glyph after it, are read on screen, not only by accessibility. */
+    /**
+     * What was refused is cut where the bar has not the room for it. Its first clause and the dash that ends
+     * it are still read on screen, whatever the listener's reach, and so is the theme's glyph after it. The
+     * bar is a busy one: each run of an app leaves a session, and their count takes room from the refusal.
+     */
     @Test
-    fun `what was refused is said beside the toggle, at the narrowest full layout too, until dismissed`() {
-        val refused = ListenerState.Refused(13230, Reach.ThisComputer, ListenerState.Failed.Reason.PortInUse, "Address already in use")
-        val model = listening.copy(listener = ListenerState.Listening(13229, refused = refused), sessions = 2)
+    fun `what was refused keeps its first clause beside the toggle, at the narrowest full layout too, until dismissed`() {
+        fun refused(port: Int, asked: Reach) = ListenerState.Refused(port, asked, ListenerState.Failed.Reason.PortInUse, "Address already in use")
+        val cases = listOf(
+            Triple(ListenerState.Listening(13229, Reach.ThisComputer, refused(13230, Reach.ThisComputer)), "Port 13230 is in use — still on 13229", "Port 13230 is in use"),
+            Triple(ListenerState.Listening(13229, Reach.Network, refused(13230, Reach.Network)), "Port 13230 is in use — still on 13229", "Port 13230 is in use"),
+            Triple(ListenerState.Listening(13229, Reach.ThisComputer, refused(13229, Reach.Network)), "Port 13229 is in use — still closed to the network", "Port 13229 is in use"),
+            Triple(ListenerState.Listening(13229, Reach.Network, refused(13229, Reach.ThisComputer)), "Still open to the network — Port 13229 is in use", "Still open to the network"),
+        )
+        val busy = listening.copy(connectedSessions = 119, sessions = 120)
+        val protocol = "· protocol ${listening.protocolVersion}"
         val intents = mutableListOf<StatusBarVIE.Intent>()
-        for (width in listOf(1200, 1280, 1440)) {
+        // Every case is tried before any is reported: the first one cut does not hide the others.
+        val cut = mutableListOf<String>()
+        for ((listener, summary, clause) in cases) for (width in listOf(1200, 1280, 1440)) {
+            assertTrue(summary.startsWith(clause), "\"$clause\" does not start \"$summary\"")
             intents.clear()
-            contentTest(width = width, content = { StatusBarContent(model, dark = false, onToggleTheme = {}, onIntent = { intents += it }) }) {
-                val summary = onNodeWithText("Port 13230 is in use — still on 13229").fetchSemanticsNode()
-                assertTrue(summary.boundsInRoot.width > 150f, "At $width, the refusal is ${summary.boundsInRoot.width} px wide")
+            contentTest(width = width, content = { StatusBarContent(busy.copy(listener = listener), dark = false, onToggleTheme = {}, onIntent = { intents += it }) }) {
+                val read = onNodeWithText(summary).layout().getLineEnd(0, visibleEnd = true)
+                if (read < clause.length + 2) cut += "At $width, ${listener.reach}: only \"${summary.take(read)}\" is read of \"$summary\""
+                // The room comes from the protocol's version, left out while a refusal is shown.
+                if (shown(protocol)) cut += "At $width, ${listener.reach}: the protocol's version is still shown"
                 val theme = onNodeWithContentDescription(DarkThemeDescription).fetchSemanticsNode()
                 assertTrue(theme.boundsInRoot.width > 0f, "At $width, the theme's glyph has no width")
 
@@ -212,6 +239,21 @@ class StatusBarContentTest {
 
                 assertEquals<List<StatusBarVIE.Intent>>(listOf(StatusBarVIE.Intent.DismissRefusal), intents)
             }
+        }
+        assertEquals(emptyList(), cut)
+    }
+
+    @Test
+    fun `the connection settings say whole what the bar may cut`() {
+        val summary = "Still open to the network — Port 13229 is in use"
+        val refused = ListenerState.Refused(13229, Reach.ThisComputer, ListenerState.Failed.Reason.PortInUse, "Address already in use")
+        val model = listening.copy(listener = ListenerState.Listening(13229, Reach.Network, refused), addresses = listOf("10.0.0.2"))
+        contentTest(content = { ConnectionPanel(model, onIntent = {}) }) {
+            // Not only held by the node, which holds a cut text whole: laid out to its last character, within its width.
+            val layout = onNodeWithText(summary).layout()
+            val last = layout.lineCount - 1
+            assertEquals(summary.length, layout.getLineEnd(last, visibleEnd = true))
+            assertTrue(layout.getLineRight(last) <= layout.size.width, "The settings cut \"$summary\"")
         }
     }
 

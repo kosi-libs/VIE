@@ -72,7 +72,7 @@ internal const val ConnectionSettingsDescription = "Connection settings"
 /**
  * The bottom bar: where the inspector listens, the security reminder, the connection controls, the key hints,
  * the sessions and the theme. In the compact layout ([LocalCompact]) the reminder is shortened and the key
- * hints are left out.
+ * hints are left out. What was refused takes the place of the key hints, and of the protocol's version.
  */
 @Composable
 internal fun StatusBarContent(
@@ -198,7 +198,9 @@ private fun Listening(status: StatusBarVIE.Model) {
             is ListenerState.Listening -> {
                 Text("Listening on", style = StatusText, color = scheme.onSurfaceVariant, maxLines = 1)
                 Text(status.address.orEmpty(), style = InspectorTheme.text.monoSecondary, color = scheme.onSurface, maxLines = 1)
-                Text("· protocol ${status.protocolVersion}", style = StatusText, color = scheme.outline, maxLines = 1)
+                // Left out while a refusal is shown: at the narrowest full layout, an open listener's reminder
+                // would not leave the refusal the room for its first clause.
+                if (listener.refused == null) Text("· protocol ${status.protocolVersion}", style = StatusText, color = scheme.outline, maxLines = 1)
             }
         }
     }
