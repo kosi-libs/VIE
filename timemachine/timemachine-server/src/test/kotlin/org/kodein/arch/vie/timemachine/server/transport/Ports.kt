@@ -1,10 +1,13 @@
 package org.kodein.arch.vie.timemachine.server.transport
 
 import java.io.IOException
+import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.InetSocketAddress
+import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
+import org.junit.AssumptionViolatedException
 
 
 /** Whether something accepts a connection at [address] on [port]. */
@@ -34,6 +37,19 @@ internal fun freePort(): Int {
     }
     error("Something answers on each of the $FreePortAttempts ports the system handed out")
 }
+
+/**
+ * An IPv4 address of this computer other than the loopback's, read from the system and not from the
+ * inspector's own list: where a test asks whether the listener answers. The test that asks is skipped
+ * where there is none.
+ */
+internal fun networkAddress(): String =
+    NetworkInterface.getNetworkInterfaces().asSequence()
+        .filter { it.isUp && !it.isLoopback }
+        .flatMap { it.inetAddresses.asSequence() }
+        .filterIsInstance<Inet4Address>()
+        .firstOrNull { !it.isLinkLocalAddress }?.hostAddress
+        ?: throw AssumptionViolatedException("This computer has no network address")
 
 /** How many ports [freePort] asks the system for before it gives up. */
 private const val FreePortAttempts = 100

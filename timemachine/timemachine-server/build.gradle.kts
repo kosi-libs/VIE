@@ -53,6 +53,11 @@ dependencies {
     testImplementation(libs.ktor.client.cio)
 }
 
+// A test skipped for what the computer lacks says so in the build's output.
+tasks.test {
+    testLogging { events("skipped") }
+}
+
 // The package the Compose resources are generated in, which is also the folder they have in a jar.
 val resourcesPackageName = "org.kodein.arch.vie.timemachine.server.resources"
 

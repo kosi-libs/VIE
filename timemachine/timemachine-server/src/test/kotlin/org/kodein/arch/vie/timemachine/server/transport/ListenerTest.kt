@@ -81,23 +81,23 @@ class ListenerTest {
         assertEquals(Reach.ThisComputer, listening.reach)
         assertTrue(answers("127.0.0.1", listening.port))
         if (hasIpv6()) assertTrue(answers("::1", listening.port))
-        // Skipped where the computer has no network.
-        localAddresses().firstOrNull()?.let { assertFalse(answers(it, listening.port)) }
+        assertFalse(answers(networkAddress(), listening.port))
     }
 
     @Test
     fun openedToTheNetworkItAnswersAtItsAddressUntilItIsClosedAgain() = inspectors {
+        val address = networkAddress()
         val (store, server) = new(freePort())
         server.start()
         val port = store.listening().port
 
         server.setReach(Reach.Network)
         assertEquals(port, store.listening { it.reach == Reach.Network }.port)
-        localAddresses().firstOrNull()?.let { assertTrue(answers(it, port)) }
+        assertTrue(answers(address, port))
 
         server.setReach(Reach.ThisComputer)
         assertEquals(port, store.listening { it.reach == Reach.ThisComputer }.port)
-        localAddresses().firstOrNull()?.let { assertFalse(answers(it, port)) }
+        assertFalse(answers(address, port))
         assertNull(store.listening().refused)
     }
 
