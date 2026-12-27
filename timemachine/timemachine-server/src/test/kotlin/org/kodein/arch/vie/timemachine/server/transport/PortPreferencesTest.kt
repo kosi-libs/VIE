@@ -6,6 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 
 /** The port kept from one run to the next, in preferences kept in memory. */
@@ -33,11 +34,33 @@ class PortPreferencesTest {
         assertFalse(root.nodeExists("org/kodein/arch/vie/timemachine"))
         assertEquals(emptyList(), root.childrenNames().toList())
     }
+
+    @Test
+    fun aSavedPortIsWrittenAtOnceUnderTheInspectorsNodeAndKey() {
+        val root = MemoryPreferences()
+
+        PortPreferences(root).save(4000)
+
+        // Spelled out: a port saved by one run is looked for at the same place by the next.
+        assertTrue(root.nodeExists("org/kodein/arch/vie/timemachine"))
+        val node = root.node("org/kodein/arch/vie/timemachine") as MemoryPreferences
+        assertEquals("4000", node.get("port", null))
+        assertEquals(1, node.flushes)
+        // The port was in what the flush wrote: a flush done before the port is put loses it when the window closes.
+        assertEquals("4000", node.flushed["port"])
+    }
+
+    @Test
+    fun preferencesThatFailCostNoMoreThanThePort() {
+        assertNull(PortPreferences(MemoryPreferences(failing = true)).load())
+
+        PortPreferences(MemoryPreferences(failing = true)).save(4000)
+    }
 }
 
 /**
- * Preferences kept in memory, down from the root a test makes. Each node counts its flushes, and a [failing]
- * tree is a store that can be neither listed nor written.
+ * Preferences kept in memory, down from the root a test makes. Each node counts its flushes and keeps what
+ * the last one wrote, and a [failing] tree is a store that can be neither listed nor written.
  */
 private class MemoryPreferences(
     private val failing: Boolean = false,
@@ -48,6 +71,10 @@ private class MemoryPreferences(
     private val values = mutableMapOf<String, String>()
 
     var flushes = 0
+        private set
+
+    /** What the node held the last time it was flushed. */
+    var flushed: Map<String, String> = emptyMap()
         private set
 
     // Not left to the JDK, which asks for the user's own root to compare it with this one.
@@ -67,5 +94,6 @@ private class MemoryPreferences(
     override fun flushSpi() {
         if (failing) throw BackingStoreException("The store cannot be written")
         flushes++
+        flushed = values.toMap()
     }
 }
