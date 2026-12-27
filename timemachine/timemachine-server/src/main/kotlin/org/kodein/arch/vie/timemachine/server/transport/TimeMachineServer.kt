@@ -65,7 +65,9 @@ import kotlin.time.Duration.Companion.seconds
  * A change of reach or of port builds another engine, and closes every connection: a probe that can still
  * reach the listener connects again. A change that fails leaves the listener as it was, and says so in
  * [ListenerState.Listening.refused]. A change of port that fails closes nothing; a change of reach has to
- * stop the listener to try it.
+ * stop the listener to try it, and to open it again as it was when the change is refused. When that fails
+ * too, nothing listens: the state is a [ListenerState.Failed] on the previous reach and port, and what was
+ * refused is not reported.
  *
  * A connection's first frame must be a text frame holding a [TimeMachineClientMessage.Hello], within
  * [handshakeTimeout]; otherwise the connection is closed with a reason saying what arrived instead,
@@ -129,7 +131,10 @@ class TimeMachineServer(
         e.printStackTrace()
     }
 
-    /** The engine that listens, or the last one that tried. */
+    /**
+     * The engine that listens, or the one that is starting. A start that fails puts back the one before it,
+     * which may have been stopped to make room, or `null`.
+     */
     @Volatile
     private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? = null
 
@@ -215,7 +220,9 @@ class TimeMachineServer(
      * that cannot be closed to the network is opened to it again, and says so.
      *
      * Another port is opened before the engine is stopped, the two not being in each other's way. The same
-     * port has to be left first.
+     * port has to be left first, and taken again when the change fails. When it cannot be taken again,
+     * nothing listens: what is reported is that failure, on the previous reach and port, and what was
+     * refused is dropped.
      */
     private suspend fun move(toReach: Reach, toPort: Int) {
         if (!failed && toReach == reach && toPort == port) return
