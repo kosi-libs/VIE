@@ -5,6 +5,7 @@ import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.net.Socket
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -28,6 +29,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
 import org.kodein.arch.vie.timemachine.protocol.TimeMachineSession
+import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.fixtures.seq
 import org.kodein.arch.vie.timemachine.server.fixtures.started
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
@@ -42,9 +44,22 @@ private class Inspectors(private val scope: CoroutineScope) {
     /** The ports each server was asked to remember, in order. */
     val remembered = mutableListOf<Int>()
 
+    /**
+     * Every state the stores were told their listener is in, in order: a store publishes its state once
+     * per batch of events, and may never show a state the next one replaced.
+     */
+    val reported: MutableList<ListenerState> = CopyOnWriteArrayList()
+
     fun new(port: Int): Pair<TimeMachineStore, TimeMachineServer> {
         val connections = TimeMachineConnections(scope, closeTimeout = 1.seconds)
-        val store = TimeMachineStore(scope, interventionTimeout = 200.milliseconds, execute = connections::execute)
+        val store = TimeMachineStore(
+            scope, interventionTimeout = 200.milliseconds,
+            reduce = { events ->
+                events.filterIsInstance<TimeMachineEvent.ListenerChanged>().forEach { reported += it.listener }
+                on(events)
+            },
+            execute = connections::execute,
+        )
         val server = TimeMachineServer(store, connections, port = port, rememberPort = { remembered += it }, handshakeTimeout = 500.milliseconds)
         servers += server
         return store to server
@@ -64,7 +79,7 @@ private fun inspectors(block: suspend Inspectors.() -> Unit) = runBlocking {
     }
 }
 
-private suspend fun TimeMachineStore.listener(predicate: (ListenerState) -> Boolean = { it != ListenerState.Starting }): ListenerState =
+private suspend fun TimeMachineStore.listener(predicate: (ListenerState) -> Boolean = { it !is ListenerState.Starting }): ListenerState =
     state.first { predicate(it.listener) }.listener
 
 private suspend fun TimeMachineStore.listening(predicate: (ListenerState.Listening) -> Boolean = { true }): ListenerState.Listening =
@@ -223,6 +238,27 @@ class ListenerTest {
                 assertEquals(failed.port, store.listening().port)
                 assertEquals(listOf(failed.port), remembered)
             }
+        }
+    }
+
+    @Test
+    fun aListenerThatStartsSaysThePortAndTheReachItTries() = inspectors {
+        ServerSocket(freePort()).use { taken ->
+            val port = taken.localPort
+            val (store, server) = new(port)
+            server.start()
+            store.listener { it is ListenerState.Failed }
+            server.setReach(Reach.Network)
+            store.listener { it is ListenerState.Failed && it.reach == Reach.Network }
+            taken.close()
+
+            server.retry()
+
+            store.listening { it.reach == Reach.Network }
+            assertEquals(
+                listOf(ListenerState.Starting(port), ListenerState.Starting(port, Reach.Network)),
+                reported.filterIsInstance<ListenerState.Starting>(),
+            )
         }
     }
 

@@ -86,6 +86,19 @@ class StatusBarContentTest {
     }
 
     @Test
+    fun `the empty screen of a listener that starts shows the port and the reach it tries`() {
+        contentTest(content = { EmptyContent(StatusBarVIE.Model(listener = ListenerState.Starting(4000))) }) {
+            assertTrue(shown("Starting the listener…"))
+            assertTrue(onAllNodesWithText("port = 4000", substring = true).fetchSemanticsNodes().isNotEmpty())
+            assertTrue(shown("adb reverse tcp:4000 tcp:4000"))
+        }
+        contentTest(content = { EmptyContent(StatusBarVIE.Model(listener = ListenerState.Starting(4000, Reach.Network))) }) {
+            assertTrue(shown(NetworkWarning))
+            assertFalse(shown("adb reverse tcp:4000 tcp:4000"))
+        }
+    }
+
+    @Test
     fun `the toggle opens the listener to the network and shows what another device is given`() {
         val intents = mutableListOf<StatusBarVIE.Intent>()
         var model by mutableStateOf(listening)

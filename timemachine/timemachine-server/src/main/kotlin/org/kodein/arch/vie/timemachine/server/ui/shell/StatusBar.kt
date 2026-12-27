@@ -187,7 +187,7 @@ private fun Listening(status: StatusBarVIE.Model) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(7.dp).background(if (status.listener is ListenerState.Failed) colors.error else colors.success, CircleShape))
         when (val listener = status.listener) {
-            ListenerState.Starting -> Text("Starting…", style = StatusText, color = scheme.onSurfaceVariant)
+            is ListenerState.Starting -> Text("Starting…", style = StatusText, color = scheme.onSurfaceVariant)
             is ListenerState.Failed -> {
                 val why = when (listener.reason) {
                     ListenerState.Failed.Reason.PortInUse -> "is in use"

@@ -28,7 +28,7 @@ internal interface StatusBarVIE : VIE<StatusBarVIE.Model, StatusBarVIE.Intent, V
      *   network: `null` until they are read, and while it is not.
      */
     data class Model(
-        val listener: ListenerState = ListenerState.Starting,
+        val listener: ListenerState = ListenerState.Starting(),
         val address: String? = null,
         val protocolVersion: Int = TimeMachineConnection.protocolVersion,
         val connectedSessions: Int = 0,
@@ -36,20 +36,20 @@ internal interface StatusBarVIE : VIE<StatusBarVIE.Model, StatusBarVIE.Intent, V
         val addresses: List<String>? = null,
     ) : VIE.Model {
 
-        /** The port listened on, or last tried; the usual one while the first attempt is on its way. */
+        /** The port listened on, being tried, or last tried. */
         val port: Int
             get() = when (listener) {
                 is ListenerState.Listening -> listener.port
                 is ListenerState.Failed -> listener.port
-                ListenerState.Starting -> TimeMachineConnection.port
+                is ListenerState.Starting -> listener.port
             }
 
-        /** Who can connect, or would have. */
+        /** Who can connect, will be able to, or would have. */
         val reach: Reach
             get() = when (listener) {
                 is ListenerState.Listening -> listener.reach
                 is ListenerState.Failed -> listener.reach
-                ListenerState.Starting -> Reach.ThisComputer
+                is ListenerState.Starting -> listener.reach
             }
     }
 

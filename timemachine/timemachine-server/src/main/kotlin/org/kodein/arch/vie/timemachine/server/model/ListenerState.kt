@@ -18,7 +18,14 @@ val UserPorts: IntRange = 1024..65535
 
 /** The state of the inspector's WebSocket listener. */
 sealed interface ListenerState {
-    data object Starting : ListenerState
+
+    /**
+     * The listener is starting.
+     *
+     * @property port The port it tries.
+     * @property reach Who will be able to connect.
+     */
+    data class Starting(val port: Int = TimeMachineConnection.port, val reach: Reach = Reach.ThisComputer) : ListenerState
 
     /**
      * @property refused The last change of reach or of port that was asked for and could not be made, the

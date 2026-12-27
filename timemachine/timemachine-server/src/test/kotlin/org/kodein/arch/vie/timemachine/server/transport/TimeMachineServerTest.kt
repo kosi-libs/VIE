@@ -96,7 +96,7 @@ private fun withInspector(
     block: suspend Inspector.() -> Unit,
 ) = inspector(port = 0, maxFrameSize, pingPeriod, timeout) { store, server ->
     server.start()
-    val listener = assertIs<ListenerState.Listening>(store.state.first { it.listener != ListenerState.Starting }.listener)
+    val listener = assertIs<ListenerState.Listening>(store.state.first { it.listener !is ListenerState.Starting }.listener)
     FakeProbe(listener.port).use { Inspector(store, server, it).block() }
 }
 
@@ -383,7 +383,7 @@ class TimeMachineServerTest {
         ServerSocket(0).use { taken ->
             inspector(port = taken.localPort) { store, server ->
                 server.start()
-                val failed = assertIs<ListenerState.Failed>(store.state.first { it.listener != ListenerState.Starting }.listener)
+                val failed = assertIs<ListenerState.Failed>(store.state.first { it.listener !is ListenerState.Starting }.listener)
                 assertEquals(ListenerState.Failed.Reason.PortInUse, failed.reason)
             }
         }
@@ -408,7 +408,7 @@ class TimeMachineServerTest {
         ServerSocket(freePort()).use { taken ->
             inspector(port = taken.localPort) { store, server ->
                 server.start()
-                assertIs<ListenerState.Failed>(store.state.first { it.listener != ListenerState.Starting }.listener)
+                assertIs<ListenerState.Failed>(store.state.first { it.listener !is ListenerState.Starting }.listener)
                 taken.close()
 
                 server.retry()

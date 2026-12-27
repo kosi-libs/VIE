@@ -34,7 +34,7 @@ import kotlin.uuid.Uuid
  */
 data class TimeMachineState(
     val limits: Limits = Limits(),
-    val listener: ListenerState = ListenerState.Starting,
+    val listener: ListenerState = ListenerState.Starting(),
     val sessions: Map<Uuid, SessionRecord> = emptyMap(),
     val connections: Map<ConnectionId, Uuid> = emptyMap(),
     val rejections: Map<Uuid, Rejection> = emptyMap(),

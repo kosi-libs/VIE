@@ -168,11 +168,15 @@ class TimeMachineServer(
     }
 
     /**
-     * Starts listening, and reports the outcome to [store] as a [TimeMachineEvent.ListenerChanged]:
-     * never throws, except the cancellation of the calling coroutine, which reports nothing.
+     * Starts listening: reports [ListenerState.Starting] with what it tries, then the outcome, to [store],
+     * each as a [TimeMachineEvent.ListenerChanged]. Never throws, except the cancellation of the calling
+     * coroutine, which reports no outcome.
      */
     suspend fun start() {
-        listening.withLock { report(open(reach, port)) }
+        listening.withLock {
+            store.post(TimeMachineEvent.ListenerChanged(ListenerState.Starting(port, reach)))
+            report(open(reach, port))
+        }
     }
 
     /**
@@ -184,7 +188,7 @@ class TimeMachineServer(
     suspend fun retry() {
         listening.withLock {
             if (!failed) return
-            store.post(TimeMachineEvent.ListenerChanged(ListenerState.Starting))
+            store.post(TimeMachineEvent.ListenerChanged(ListenerState.Starting(port, reach)))
             report(open(reach, port))
         }
     }
