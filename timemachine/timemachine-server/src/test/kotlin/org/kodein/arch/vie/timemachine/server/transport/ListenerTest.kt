@@ -164,8 +164,9 @@ class ListenerTest {
 
         val (nextStore, next) = new(remembered.last())
         server.stop()
-        // Not at once: stopping does not wait for the port to be left.
-        while (answers("127.0.0.1", wanted)) delay(20.milliseconds)
+        // Not at once: stopping does not wait for the port to be left, and the next inspector asks
+        // both addresses.
+        while (answers("127.0.0.1", wanted) || answers("::1", wanted)) delay(20.milliseconds)
         next.start()
         assertEquals(wanted, nextStore.listening().port)
     }
