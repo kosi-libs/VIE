@@ -389,6 +389,10 @@ private const val AnswerTimeoutMillis = 200
  * Whether something already answers on [port] of this computer, at the addresses a listener of [reach]
  * would be found at. A bind does not always tell: macOS lets one program listen on one address of the
  * computer and another on every interface, on the same port, and says nothing to either.
+ *
+ * Asked before a bind, never after it: it tells a second inspector apart when the listener opens, and
+ * watches nothing once it listens. A program that comes to share the port of a listener open to the
+ * network, as macOS lets one do on the loopback addresses, is not seen.
  */
 private fun isAnswering(port: Int, reach: Reach): Boolean {
     val addresses = listOf("127.0.0.1", "::1") + if (reach == Reach.Network) localAddresses() else emptyList()
