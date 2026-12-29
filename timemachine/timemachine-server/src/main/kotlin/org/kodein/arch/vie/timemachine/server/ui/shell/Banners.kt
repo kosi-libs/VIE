@@ -2,11 +2,18 @@ package org.kodein.arch.vie.timemachine.server.ui.shell
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -22,13 +29,41 @@ import org.kodein.arch.vie.timemachine.server.ui.theme.Glyph
 import org.kodein.arch.vie.timemachine.server.ui.theme.InspectorTheme
 
 
-/** A probe that speaks another protocol was turned away: [onDismiss] hides it until a new session does the same. */
+/** Where the latest inspector is published. */
+internal const val LatestReleaseUrl = "https://github.com/kosi-libs/VIE/releases/latest"
+
+/** The documentation's table of the inspector each protocol needs. Inspectors in use link here: the address stays. */
+internal const val VersionsUrl = "https://kosi-libs.org/vie/latest/timemachine/protocol.html#versions"
+
+internal const val LatestReleaseLabel = "Latest release"
+internal const val CompatibleVersionsLabel = "Compatible versions"
+
+/**
+ * A probe that speaks another protocol was turned away: [onDismiss] hides it until a new session does the
+ * same. The banner links where to find an inspector for it: the latest release for a newer probe, the
+ * table of versions for an older one.
+ */
 @Composable
 internal fun RejectionBanner(notice: RejectionNotice, onDismiss: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val colors = InspectorTheme.colors
     val mono = InspectorTheme.fonts.mono
-    Banner(CalloutTone.Error, Glyph.Block, action = { LinkAction("Dismiss", onClick = onDismiss, color = colors.error) }) {
+    val uriHandler = LocalUriHandler.current
+    val newer = notice.protocolVersion > TimeMachineConnection.protocolVersion
+    val url = if (newer) LatestReleaseUrl else VersionsUrl
+    // The address is shown when nothing could open it, as on a desktop with no browser set.
+    var unopened by remember(url) { mutableStateOf(false) }
+    val actions: @Composable () -> Unit = {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            LinkAction(
+                if (newer) LatestReleaseLabel else CompatibleVersionsLabel,
+                onClick = { unopened = runCatching { uriHandler.openUri(url) }.isFailure },
+                color = colors.error,
+            )
+            LinkAction("Dismiss", onClick = onDismiss, color = colors.error)
+        }
+    }
+    Banner(CalloutTone.Error, Glyph.Block, action = actions) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -43,7 +78,7 @@ internal fun RejectionBanner(notice: RejectionNotice, onDismiss: () -> Unit) {
                     withStyle(SpanStyle(fontFamily = mono)) { append(notice.protocolVersion.toString()) }
                     append(", this inspector speaks ")
                     withStyle(SpanStyle(fontFamily = mono)) { append(TimeMachineConnection.protocolVersion.toString()) }
-                    append(". Update one of them.")
+                    append(if (newer) ". Update this inspector." else ". Update the app's VIE dependency, or run an older inspector.")
                 },
                 style = InspectorTheme.text.bodyEmphasis,
                 color = scheme.onSurface,
@@ -57,6 +92,7 @@ internal fun RejectionBanner(notice: RejectionNotice, onDismiss: () -> Unit) {
                 },
                 style = InspectorTheme.text.note, color = scheme.onSurfaceVariant,
             )
+            if (unopened) SelectionContainer { Text("No browser could open $url", style = InspectorTheme.text.note, color = scheme.onSurfaceVariant) }
         }
     }
 }
