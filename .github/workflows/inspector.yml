@@ -1,0 +1,63 @@
+name: check the inspector on Windows
+
+# `test.yml` builds everything on macOS. The inspector is also installed on Windows, on both processors, so
+# what touches it is tried there, unsigned.
+on:
+  pull_request:
+    paths:
+      - 'timemachine/timemachine-server/**'
+      - 'timemachine/vie-timemachine-shared/**'
+      - 'vie-compose/**'
+      - 'vie-mvi/**'
+      - 'vie-test/**'
+      - 'gradlew'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - '.github/workflows/inspector.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+      # The JDK that runs Gradle: Temurin has none for Windows on ARM64, Zulu has. The application is built
+      # on the JetBrains Runtime, which Gradle downloads. No Android SDK is needed for these tasks, and the
+      # ARM64 image has none.
+      - name: Set up JDK Zulu 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 17
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Test the inspector
+        run: ./gradlew --stacktrace :timemachine:timemachine-server:test
+        shell: bash
+      - name: Build the application and check what it carries
+        run: ./gradlew --stacktrace :timemachine:timemachine-server:checkDistributable -Pvie.installers=true
+        shell: bash
+      # What `jlink` and `jpackage` print goes to files of the build, not to the console.
+      - name: Keep the reports and logs of a failed build
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.runner }}
+          path: |
+            **/build/reports/tests/
+            **/build/test-results/
+            **/build/compose/logs/
+          retention-days: 7
+          if-no-files-found: ignore
