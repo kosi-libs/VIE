@@ -1,2 +1,3 @@
 .Migration
 * xref:0.1to0.2.adoc[]
+* xref:0.3to0.4.adoc[]

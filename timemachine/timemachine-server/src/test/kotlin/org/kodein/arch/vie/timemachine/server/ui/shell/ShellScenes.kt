@@ -2,6 +2,9 @@
 
 package org.kodein.arch.vie.timemachine.server.ui.shell
 
+import org.kodein.arch.vie.timemachine.protocol.TimeMachineConnection
+import org.kodein.arch.vie.timemachine.server.model.Reach
+import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioAddress
 import androidx.compose.ui.graphics.asSkiaBitmap
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -56,6 +59,17 @@ private val taskList = InspectorScope.ViewModel(Demo.session.id, Demo.taskList)
 /** A listener that failed for another reason than its port: the catalogue's scenario is a port in use. */
 private val notAPortInUse = TimeMachineEvent.ListenerChanged(ListenerState.Failed(ListenerState.Failed.Reason.Other, "Too many open files"))
 
+/** A listener the developer opened to the network. */
+private val openToTheNetwork = TimeMachineEvent.ListenerChanged(ListenerState.Listening(TimeMachineConnection.port, Reach.Network))
+
+/** A listener that stayed where it was, the port asked of it being taken. */
+private val refusedPort = TimeMachineEvent.ListenerChanged(
+    ListenerState.Listening(
+        TimeMachineConnection.port,
+        refused = ListenerState.Refused(13230, Reach.ThisComputer, ListenerState.Failed.Reason.PortInUse, "Address already in use"),
+    ),
+)
+
 /** Row #208 of TaskListVM, a Model. */
 private val aModel: InspectorSelection.() -> Unit = { selectScope(taskList); selectRow(TimeMachineSequence(208)) }
 
@@ -75,6 +89,10 @@ internal val ShellScreens = listOf(
     ShellScene(
         "cannot-listen-other", ScenarioData("cannotListen", listOf(notAPortInUse)),
         landmarks = listOf(text("Too many open files"), text("Retry"), text("Not listening — port 13229 could not be opened")),
+    ),
+    ShellScene(
+        "network", ScenarioData("empty", listOf(openToTheNetwork)),
+        landmarks = listOf(text(NetworkWarning), text("host = \"$ScenarioAddress\""), text(SecurityReminder)),
     ),
 )
 
@@ -97,6 +115,15 @@ internal val ShellViewModelScenes = listOf(
         },
         landmarks = listOf(hasContentDescription(ExpandSessionDescription), textWith("· 4 ViewModels"), text("Clear session"), textWith("#208 · ")),
     ),
+    // Open to the network, with the connection settings over the panes.
+    ShellScene(
+        "connection", ScenarioData("main", ScenarioData.of("main").events + openToTheNetwork), select = aModel,
+        act = {
+            until { onAllNodes(hasContentDescription(ConnectionSettingsDescription)).fetchSemanticsNodes().isNotEmpty() }
+            onNode(hasContentDescription(ConnectionSettingsDescription)).performClick()
+        },
+        landmarks = listOf(text("Connection"), text("host = \"$ScenarioAddress\""), hasContentDescription(PortFieldDescription)),
+    ),
 )
 
 /** The compact layout: its rail, its drawer, its folded right pane, and its empty screen. */
@@ -112,6 +139,15 @@ internal val ShellCompactScenes = listOf(
     ShellScene(
         "compact-collapsed", ScenarioData.of("main"), width = 1000, height = 700, view = { rightCollapsed = true }, select = intervened,
         landmarks = listOf(hasContentDescription(RailMenuDescription), text("TaskListVM"), hasContentDescription(ShowRightPaneDescription)),
+    ),
+    // The narrowest window with what takes the most room in the status bar.
+    ShellScene(
+        "compact-refused", ScenarioData("main", ScenarioData.of("main").events + refusedPort), width = 1000, height = 700, select = intervened,
+        landmarks = listOf(hasContentDescription(RailMenuDescription), textWith("still on 13229"), text(NetworkToggleLabel)),
+    ),
+    ShellScene(
+        "compact-network", ScenarioData("empty", listOf(openToTheNetwork)), width = 1000, height = 700,
+        landmarks = listOf(text(NetworkWarning), text("host = \"$ScenarioAddress\"")),
     ),
     ShellScene(
         "compact-empty", ScenarioData.of("empty"), width = 1000, height = 700,

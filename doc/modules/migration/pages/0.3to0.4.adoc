@@ -1,0 +1,26 @@
+= 0.3 to 0.4
+
+Version 0.4 makes the TimeMachine inspector listen on this computer only, until you open it to the network.
+That does not affect an application that reaches the inspector through `localhost` (see xref:timemachine:setup.adoc#host[Reaching the inspector]).
+
+
+[#what-changes]
+== What changes
+
+* Up to the `v0.3.0` tag, the inspector listens on every network interface, and has no *Network* toggle.
+* From version 0.4, it listens on this computer only, until you turn on xref:timemachine:inspector.adoc#network[*Network*], in its status bar.
+It does not remember that choice: each launch starts on this computer only.
+* An application on another device, which is given the address of the inspector's computer as `host`, no longer reaches the inspector while *Network* is off.
+* The port, always 13229 up to the `v0.3.0` tag, can be changed in the inspector's window (see xref:timemachine:inspector.adoc#port[Changing the port]).
+It is still 13229 until you choose another one.
+
+
+[#migrating]
+== Migrating an application that is given the inspector's address
+
+An application that is given the address of the inspector's computer as `host` has two ways to reach it again:
+
+* Turn on *Network* each time you launch the inspector (see xref:timemachine:inspector.adoc#network[Opening it to the network]): the application keeps the `host` it has.
+* On an Android emulator, or an Android device connected over USB, go back to the `localhost` default instead, and forward the port with `adb reverse` (see xref:timemachine:setup.adoc#host[Reaching the inspector]).
+
+TIP: What an inspector opened to the network exposes is described in xref:timemachine:safety.adoc#exposure[What the probe exposes].

@@ -5,6 +5,7 @@ import org.kodein.arch.vie.VIE
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineState
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
+import org.kodein.arch.vie.timemachine.server.model.Reach
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Inspector
 import org.kodein.arch.vie.timemachine.server.ui.inspector.InspectorScope
 import org.kodein.arch.vie.timemachine.server.ui.inspector.Pane
@@ -36,8 +37,8 @@ internal interface NoticesVIE : VIE<NoticesVIE.Model, NoticesVIE.Intent, VIE.NoS
         /** No session yet, and the listener is on its way or listening. */
         data object Empty : Screen
 
-        /** Nothing can connect: [reason] says what to do about it, and [message] what the failure says of itself. */
-        data class CannotListen(val reason: ListenerState.Failed.Reason, val message: String) : Screen
+        /** Nothing can connect: [failure] says what stopped the listener, and where it tried. */
+        data class CannotListen(val failure: ListenerState.Failed) : Screen
     }
 
     sealed interface Intent : VIE.Intent {
@@ -45,6 +46,12 @@ internal interface NoticesVIE : VIE<NoticesVIE.Model, NoticesVIE.Intent, VIE.NoS
 
         /** Listens again after a failure. */
         data object Retry : Intent
+
+        /** Listens on another port, after a failure on this one. */
+        data class SetPort(val port: Int) : Intent
+
+        /** Listens for this computer only, after a failure of a listener open to the network. */
+        data object ThisComputerOnly : Intent
     }
 }
 
@@ -70,7 +77,7 @@ private fun noticesModel(state: TimeMachineState, scope: InspectorScope?) = Noti
     disconnected = scope?.let { state.sessions[it.sessionId] }?.takeIf { !it.isConnected }
         ?.let { DisconnectedNotice(it.id, it.session.name, it.disconnectedAt) },
     screen = when {
-        state.listener is ListenerState.Failed -> NoticesVIE.Screen.CannotListen(state.listener.reason, state.listener.message)
+        state.listener is ListenerState.Failed -> NoticesVIE.Screen.CannotListen(state.listener)
         state.sessions.isEmpty() -> NoticesVIE.Screen.Empty
         else -> NoticesVIE.Screen.None
     },
@@ -95,6 +102,8 @@ internal class NoticesVM(private val inspector: Inspector) :
         when (intent) {
             is NoticesVIE.Intent.DismissRejection -> inspector.store.post(TimeMachineEvent.DismissRejection(intent.sessionId))
             NoticesVIE.Intent.Retry -> inspector.retry()
+            is NoticesVIE.Intent.SetPort -> inspector.setPort(intent.port)
+            NoticesVIE.Intent.ThisComputerOnly -> inspector.setReach(Reach.ThisComputer)
         }
     }
 

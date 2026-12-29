@@ -82,4 +82,7 @@ sealed interface TimeMachineEvent {
 
     /** The WebSocket listener changed state. */
     data class ListenerChanged(val listener: ListenerState) : TimeMachineEvent
+
+    /** The developer read why the last change of the listener was refused. */
+    data object DismissRefusal : TimeMachineEvent
 }

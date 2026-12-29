@@ -53,6 +53,11 @@ dependencies {
     testImplementation(libs.ktor.client.cio)
 }
 
+// A test skipped for what the computer lacks says so in the build's output.
+tasks.test {
+    testLogging { events("skipped") }
+}
+
 // The package the Compose resources are generated in, which is also the folder they have in a jar.
 val resourcesPackageName = "org.kodein.arch.vie.timemachine.server.resources"
 
@@ -112,7 +117,7 @@ compose {
                 vendor = "Kodein Koders"
                 // The app runs on a runtime image cut from the JDK, which only has the modules it is told to: these are
                 // the ones `suggestRuntimeModules` finds the jars using, and the app fails late without them.
-                modules("java.instrument", "java.management", "jdk.unsupported")
+                modules("java.instrument", "java.management", "java.prefs", "jdk.unsupported")
 
                 macOS {
                     bundleID = "org.kodein.arch.vie.timemachine"

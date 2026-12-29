@@ -7,6 +7,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import org.kodein.arch.vie.test.runVMTest
 import org.kodein.arch.vie.timemachine.server.core.TimeMachineEvent
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
+import org.kodein.arch.vie.timemachine.server.model.Reach
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.Demo
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.FixedClock
 import org.kodein.arch.vie.timemachine.server.ui.fixtures.scenario.ScenarioData
@@ -23,23 +24,30 @@ import kotlin.test.assertTrue
 class NoticesPaneTest {
 
     @Test
-    fun `the empty and cannot-listen screens, and a retry that goes to the bundle`() {
+    fun `the cannot-listen screen, and a retry, a port and a way back to this computer that go to the bundle`() {
         var retried = 0
+        val reaches = mutableListOf<Reach>()
+        val ports = mutableListOf<Int>()
         lateinit var inspector: Inspector
         runVMTest(
             newVM = {
                 inspector = ScenarioData.of("cannotListen").newInspector(
-                    backgroundScope, StandardTestDispatcher(testScheduler), FixedClock(Demo.now), retry = { retried++ },
+                    backgroundScope, StandardTestDispatcher(testScheduler), FixedClock(Demo.now),
+                    retry = { retried++ }, setReach = { reaches += it }, setPort = { ports += it },
                 )
                 inspector.visibility.show(NoticesVM.Key)
                 NoticesVM(inspector)
             },
             block = {
                 runCurrent()
-                assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed.Reason.PortInUse, "Address already in use"), model.screen)
+                assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed(ListenerState.Failed.Reason.PortInUse, "Address already in use")), model.screen)
                 post(NoticesVIE.Intent.Retry)
+                post(NoticesVIE.Intent.SetPort(4000))
+                post(NoticesVIE.Intent.ThisComputerOnly)
                 runCurrent()
                 assertEquals(1, retried)
+                assertEquals(listOf(4000), ports)
+                assertEquals(listOf(Reach.ThisComputer), reaches)
             },
         )
     }
@@ -124,11 +132,30 @@ class NoticesPaneTest {
             assertEquals(NoticesVIE.Screen.Empty, model.screen)
         }
         runVMTest(newVM = { NoticesVM(inspector("cannotListen")) }) {
-            assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed.Reason.PortInUse, "Address already in use"), model.screen)
+            assertEquals(NoticesVIE.Screen.CannotListen(ListenerState.Failed(ListenerState.Failed.Reason.PortInUse, "Address already in use")), model.screen)
         }
         runVMTest(newVM = { NoticesVM(inspector("disconnected").also { it.selection.selectScope(taskListScope) }) }) {
             assertEquals("Demo", model.disconnected?.name)
             assertEquals(taskListScope, model.scope)
         }
+    }
+
+    @Test
+    fun `a port asked from the cannot-listen screen is passed on only when the developer may ask for it`() {
+        val ports = mutableListOf<Int>()
+        runVMTest(
+            newVM = {
+                val inspector = ScenarioData.of("cannotListen").newInspector(
+                    backgroundScope, StandardTestDispatcher(testScheduler), setPort = { ports += it },
+                )
+                inspector.visibility.show(NoticesVM.Key)
+                NoticesVM(inspector)
+            },
+            block = {
+                for (port in listOf(0, 80, 1023, 65536, 1024, 65535)) post(NoticesVIE.Intent.SetPort(port))
+                runCurrent()
+                assertEquals(listOf(1024, 65535), ports)
+            },
+        )
     }
 }
