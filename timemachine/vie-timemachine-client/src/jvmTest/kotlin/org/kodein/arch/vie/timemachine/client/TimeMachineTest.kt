@@ -169,17 +169,19 @@ class TimeMachineTest {
 
     @Test
     fun everythingTheProbeSaysGoesToTheLoggerOfItsConfiguration() {
-        val said = CopyOnWriteArrayList<String>()
-        TimeMachine.start(config("Logged", logger = { said += it }))
-        assertTrue("TimeMachine probe started for \"Logged\"" in said.first(), said.toString())
+        // One list each: the running probe's connection loop adds to its own, from its thread, at any time.
+        val logged = CopyOnWriteArrayList<String>()
+        TimeMachine.start(config("Logged", logger = { logged += it }))
+        assertTrue("TimeMachine probe started for \"Logged\"" in logged.first(), logged.toString())
 
-        TimeMachine.start(config("Second", logger = { said += it }))
-        assertTrue("already runs" in said.last(), said.toString())
+        val second = CopyOnWriteArrayList<String>()
+        TimeMachine.start(config("Second", logger = { second += it }))
+        assertTrue("already runs" in second.single(), second.toString())
 
         TimeMachine.stop()
-        said.clear()
-        TimeMachine.start(TimeMachineConfig(appName = "Invalid", enabled = true, port = 0, logger = { said += it }))
-        assertTrue("does not start" in said.single() && "port" in said.single(), said.toString())
+        val invalid = CopyOnWriteArrayList<String>()
+        TimeMachine.start(TimeMachineConfig(appName = "Invalid", enabled = true, port = 0, logger = { invalid += it }))
+        assertTrue("does not start" in invalid.single() && "port" in invalid.single(), invalid.toString())
     }
 
     @Test
