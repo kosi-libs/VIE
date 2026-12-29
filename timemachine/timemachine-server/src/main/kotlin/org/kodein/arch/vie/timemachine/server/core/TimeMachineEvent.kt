@@ -6,6 +6,7 @@ import org.kodein.arch.vie.timemachine.protocol.TimeMachineServerMessage
 import org.kodein.arch.vie.timemachine.protocol.VIEObjectKind
 import org.kodein.arch.vie.timemachine.server.model.ConnectionId
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
+import org.kodein.arch.vie.timemachine.server.model.Release
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 import kotlinx.serialization.json.JsonElement
@@ -85,4 +86,10 @@ sealed interface TimeMachineEvent {
 
     /** The developer read why the last change of the listener was refused. */
     data object DismissRefusal : TimeMachineEvent
+
+    /** A newer inspector than this one was released. */
+    data class ReleaseFound(val release: Release) : TimeMachineEvent
+
+    /** The developer read of the newer release. */
+    data object DismissRelease : TimeMachineEvent
 }

@@ -11,6 +11,7 @@ import org.kodein.arch.vie.timemachine.server.model.Intervention
 import org.kodein.arch.vie.timemachine.server.model.Limits
 import org.kodein.arch.vie.timemachine.server.model.ListenerState
 import org.kodein.arch.vie.timemachine.server.model.Rejection
+import org.kodein.arch.vie.timemachine.server.model.Release
 import org.kodein.arch.vie.timemachine.server.model.Row
 import org.kodein.arch.vie.timemachine.server.model.SessionRecord
 import org.kodein.arch.vie.timemachine.server.model.ViewModelRecord
@@ -28,6 +29,7 @@ import kotlin.uuid.Uuid
  *   another one evicted stays mapped until its own disconnect, so the frames already received on it
  *   are still placed. Messages from a connection not in it are ignored.
  * @property rejections The rejected probes, by session identifier.
+ * @property release The newer release the developer has not dismissed.
  * @property writer Whether the store's writer still applies events. The one property [on] never
  *   changes: the store sets it once, when its writer stops. A separate type from [listener], whose
  *   cases are the transport's.
@@ -38,6 +40,7 @@ data class TimeMachineState(
     val sessions: Map<Uuid, SessionRecord> = emptyMap(),
     val connections: Map<ConnectionId, Uuid> = emptyMap(),
     val rejections: Map<Uuid, Rejection> = emptyMap(),
+    val release: Release? = null,
     val writer: WriterState = WriterState.Running,
 ) {
 
@@ -62,6 +65,8 @@ data class TimeMachineState(
                 ?: this
         )
         is TimeMachineEvent.ListenerChanged -> Transition(copy(listener = event.listener))
+        is TimeMachineEvent.ReleaseFound -> Transition(copy(release = event.release))
+        TimeMachineEvent.DismissRelease -> Transition(copy(release = null))
         TimeMachineEvent.DismissRefusal -> Transition(copy(listener = (listener as? ListenerState.Listening)?.copy(refused = null) ?: listener))
         is TimeMachineEvent.Skipped -> onSkipped(event)
     }
